@@ -82,7 +82,7 @@ Open the Actor, paste packages into **Packages to audit** and press **Start**. R
 ### 2. Apify API
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/<USERNAME>~package-security-license-auditor/runs?token=$APIFY_TOKEN&waitForFinish=120" \
+curl -X POST "https://api.apify.com/v2/acts/roselike_nicotiana~apify-package-auditor/runs?token=$APIFY_TOKEN&waitForFinish=120" \
   -H "Content-Type: application/json" \
   -d '{"packages":["pypi:requests","pypi:urllib3==1.26.4","npm:express@4.19.2"]}'
 
@@ -92,7 +92,7 @@ curl "https://api.apify.com/v2/datasets/<DEFAULT_DATASET_ID>/items?token=$APIFY_
 
 ### 3. MCP (Claude Code, Cursor, Codex, …)
 
-The Actor is exposed as an MCP tool by the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp). Replace `<USERNAME>` with your Apify username.
+The Actor is exposed as an MCP tool by the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp).
 
 **Remote (recommended, OAuth on first connect)**
 
@@ -103,7 +103,7 @@ Claude Code — `.mcp.json` in the repository root:
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=<USERNAME>/package-security-license-auditor"
+      "url": "https://mcp.apify.com?tools=roselike_nicotiana/apify-package-auditor"
     }
   }
 }
@@ -115,7 +115,7 @@ Cursor — `~/.cursor/mcp.json` (or `.cursor/mcp.json`):
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com?tools=<USERNAME>/package-security-license-auditor"
+      "url": "https://mcp.apify.com?tools=roselike_nicotiana/apify-package-auditor"
     }
   }
 }
@@ -125,7 +125,7 @@ Codex — `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.apify]
-url = "https://mcp.apify.com?tools=<USERNAME>/package-security-license-auditor"
+url = "https://mcp.apify.com?tools=roselike_nicotiana/apify-package-auditor"
 ```
 
 Or sign in with a token instead of OAuth by adding `"headers": {"Authorization": "Bearer <APIFY_TOKEN>"}` to the server entry.
@@ -137,7 +137,7 @@ Or sign in with a token instead of OAuth by adding `"headers": {"Authorization":
   "mcpServers": {
     "apify": {
       "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--tools", "<USERNAME>/package-security-license-auditor"],
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "roselike_nicotiana/apify-package-auditor"],
       "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
     }
   }
