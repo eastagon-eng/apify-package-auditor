@@ -1,0 +1,965 @@
+{
+ "crate": {
+  "name": "time",
+  "max_version": "0.3.55",
+  "max_stable_version": "0.3.55",
+  "newest_version": "0.3.55",
+  "default_version": "0.3.55",
+  "downloads": 1186984389,
+  "recent_downloads": 295994673,
+  "num_versions": 135,
+  "repository": "https://github.com/time-rs/time",
+  "homepage": "https://time-rs.github.io",
+  "description": "Date and time library. Fully interoperable with the standard library. Mostly compatible with #![no_std].",
+  "created_at": "2014-11-13T06:52:51.369245Z",
+  "updated_at": "2026-08-01T08:08:34.139758Z",
+  "yanked": false
+ },
+ "versions": [
+  {
+   "num": "0.3.55",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-08-01T08:08:34.139758Z",
+   "downloads": 157439928
+  },
+  {
+   "num": "0.3.54",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-07-20T08:27:41.622346Z",
+   "downloads": 16299390
+  },
+  {
+   "num": "0.3.53",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-07-01T06:04:07.676650Z",
+   "downloads": 30252533
+  },
+  {
+   "num": "0.3.52",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-06-30T08:48:16.529913Z",
+   "downloads": 2674990
+  },
+  {
+   "num": "0.3.51",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-06-22T06:47:13.089463Z",
+   "downloads": 12148799
+  },
+  {
+   "num": "0.3.50",
+   "yanked": true,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-06-22T05:54:36.420287Z",
+   "downloads": 7330
+  },
+  {
+   "num": "0.3.49",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-06-13T21:46:22.143099Z",
+   "downloads": 21114128
+  },
+  {
+   "num": "0.3.48",
+   "yanked": true,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-06-12T08:14:06.592724Z",
+   "downloads": 473282
+  },
+  {
+   "num": "0.3.47",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-02-05T07:44:48.056872Z",
+   "downloads": 224255017
+  },
+  {
+   "num": "0.3.46",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-01-24T04:16:42.213525Z",
+   "downloads": 8193146
+  },
+  {
+   "num": "0.3.45",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2026-01-13T07:14:37.120791Z",
+   "downloads": 14186088
+  },
+  {
+   "num": "0.3.44",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-09-19T08:18:09.564305Z",
+   "downloads": 60059746
+  },
+  {
+   "num": "0.3.43",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-09-02T19:25:40.244332Z",
+   "downloads": 7173490
+  },
+  {
+   "num": "0.3.42",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-08-31T22:52:25.704675Z",
+   "downloads": 3812309
+  },
+  {
+   "num": "0.3.41",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-03-23T21:44:54.684907Z",
+   "downloads": 98724393
+  },
+  {
+   "num": "0.3.40",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-03-18T06:52:47.721681Z",
+   "downloads": 4146028
+  },
+  {
+   "num": "0.3.39",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-03-06T07:46:53.790200Z",
+   "downloads": 7293090
+  },
+  {
+   "num": "0.3.38",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2025-03-05T05:38:30.292786Z",
+   "downloads": 1850704
+  },
+  {
+   "num": "0.3.37",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-12-03T07:50:57.585699Z",
+   "downloads": 49223987
+  },
+  {
+   "num": "0.3.36",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-04-11T02:07:15.054309Z",
+   "downloads": 106035907
+  },
+  {
+   "num": "0.3.35",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-04-10T05:35:19.220034Z",
+   "downloads": 622042
+  },
+  {
+   "num": "0.3.34",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-02-03T22:30:48.136812Z",
+   "downloads": 14052572
+  },
+  {
+   "num": "0.3.33",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-02-03T04:54:07.260485Z",
+   "downloads": 75420
+  },
+  {
+   "num": "0.3.32",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2024-02-01T06:14:42.919693Z",
+   "downloads": 907287
+  },
+  {
+   "num": "0.3.31",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-12-19T09:54:42.744893Z",
+   "downloads": 8333301
+  },
+  {
+   "num": "0.3.30",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-10-14T00:58:43.121544Z",
+   "downloads": 15619496
+  },
+  {
+   "num": "0.3.29",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-09-24T05:35:39.070921Z",
+   "downloads": 3924362
+  },
+  {
+   "num": "0.3.28",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-08-27T07:45:51.727034Z",
+   "downloads": 5573947
+  },
+  {
+   "num": "0.3.27",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-08-22T18:18:29.761577Z",
+   "downloads": 2168288
+  },
+  {
+   "num": "0.3.26",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-08-18T23:41:18.205710Z",
+   "downloads": 704636
+  },
+  {
+   "num": "0.3.25",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-08-02T19:19:14.094203Z",
+   "downloads": 5036012
+  },
+  {
+   "num": "0.3.24",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-07-30T23:07:17.106366Z",
+   "downloads": 603392
+  },
+  {
+   "num": "0.3.23",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-07-09T04:21:13.518814Z",
+   "downloads": 7019073
+  },
+  {
+   "num": "0.3.22",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-06-07T20:43:18.096521Z",
+   "downloads": 8665843
+  },
+  {
+   "num": "0.3.21",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-05-06T01:37:14.768514Z",
+   "downloads": 9166507
+  },
+  {
+   "num": "0.3.20",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-02-25T00:37:54.808983Z",
+   "downloads": 11953049
+  },
+  {
+   "num": "0.3.19",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-02-17T02:34:24.115036Z",
+   "downloads": 850912
+  },
+  {
+   "num": "0.3.18",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2023-02-16T06:43:25.309722Z",
+   "downloads": 130848
+  },
+  {
+   "num": "0.1.45",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2022-11-26T18:20:30.572159Z",
+   "downloads": 63294931
+  },
+  {
+   "num": "0.3.17",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-11-06T04:59:26.926420Z",
+   "downloads": 15156482
+  },
+  {
+   "num": "0.3.16",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-10-24T07:09:24.418732Z",
+   "downloads": 1659259
+  },
+  {
+   "num": "0.3.15",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-10-04T03:12:24.822705Z",
+   "downloads": 2801988
+  },
+  {
+   "num": "0.3.14",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-08-25T01:49:48.967603Z",
+   "downloads": 4535835
+  },
+  {
+   "num": "0.3.13",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-08-09T07:56:52.730967Z",
+   "downloads": 3664439
+  },
+  {
+   "num": "0.3.12",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-08-01T06:59:41.198107Z",
+   "downloads": 647824
+  },
+  {
+   "num": "0.3.11",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-06-22T02:09:30.075794Z",
+   "downloads": 4712104
+  },
+  {
+   "num": "0.3.10",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-06-20T03:53:25.731423Z",
+   "downloads": 248594
+  },
+  {
+   "num": "0.3.9",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-03-22T22:14:44.886055Z",
+   "downloads": 8962853
+  },
+  {
+   "num": "0.3.8",
+   "yanked": true,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-03-22T21:44:41.416514Z",
+   "downloads": 3659
+  },
+  {
+   "num": "0.3.7",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-01-26T09:43:55.463666Z",
+   "downloads": 3438874
+  },
+  {
+   "num": "0.3.6",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2022-01-21T01:28:27.736179Z",
+   "downloads": 943161
+  },
+  {
+   "num": "0.3.5",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-11-12T06:49:35.772519Z",
+   "downloads": 3617730
+  },
+  {
+   "num": "0.3.4",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-10-26T06:50:22.698472Z",
+   "downloads": 345981
+  },
+  {
+   "num": "0.3.3",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-09-26T02:16:57.182412Z",
+   "downloads": 188977
+  },
+  {
+   "num": "0.3.2",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-08-25T21:39:56.487022Z",
+   "downloads": 244032
+  },
+  {
+   "num": "0.3.1",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-08-06T22:15:13.346974Z",
+   "downloads": 123139
+  },
+  {
+   "num": "0.3.0",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-07-30T06:43:16.101040Z",
+   "downloads": 367921
+  },
+  {
+   "num": "0.3.0-alpha-2",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-06-13T04:18:20.791900Z",
+   "downloads": 7303
+  },
+  {
+   "num": "0.2.27",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-06-13T00:45:24.094141Z",
+   "downloads": 40384560
+  },
+  {
+   "num": "0.3.0-alpha-1",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-05-27T22:41:20.485481Z",
+   "downloads": 3161
+  },
+  {
+   "num": "0.3.0-alpha-0",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-04-22T08:00:59.844658Z",
+   "downloads": 3981
+  },
+  {
+   "num": "0.2.26",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-03-16T07:43:18.029517Z",
+   "downloads": 3325927
+  },
+  {
+   "num": "0.2.25",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-01-25T03:12:16.703908Z",
+   "downloads": 1455205
+  },
+  {
+   "num": "0.2.24",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2021-01-09T02:18:25.278607Z",
+   "downloads": 528075
+  },
+  {
+   "num": "0.2.23",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-11-17T22:15:18.302912Z",
+   "downloads": 1244641
+  },
+  {
+   "num": "0.2.22",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-26T01:27:43.364625Z",
+   "downloads": 1026504
+  },
+  {
+   "num": "0.2.21",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-21T04:10:40.144557Z",
+   "downloads": 74214
+  },
+  {
+   "num": "0.2.20",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-16T22:14:32.620512Z",
+   "downloads": 59536
+  },
+  {
+   "num": "0.2.19",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-12T06:52:45.703147Z",
+   "downloads": 141539
+  },
+  {
+   "num": "0.2.18",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-08T04:36:39.286891Z",
+   "downloads": 67861
+  },
+  {
+   "num": "0.2.17",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-09-02T01:26:37.363395Z",
+   "downloads": 92145
+  },
+  {
+   "num": "0.1.44",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2020-08-26T20:50:24.090328Z",
+   "downloads": 41371973
+  },
+  {
+   "num": "0.2.16",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-05-12T22:01:27.591382Z",
+   "downloads": 1043296
+  },
+  {
+   "num": "0.2.15",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-05-04T20:37:47.359537Z",
+   "downloads": 55649
+  },
+  {
+   "num": "0.2.14",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-05-02T18:15:25.523344Z",
+   "downloads": 14363
+  },
+  {
+   "num": "0.2.13",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-05-02T00:09:56.893175Z",
+   "downloads": 4691
+  },
+  {
+   "num": "0.2.12",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-04-30T23:03:39.625653Z",
+   "downloads": 10337
+  },
+  {
+   "num": "0.2.11",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-04-28T01:34:23.695913Z",
+   "downloads": 23243
+  },
+  {
+   "num": "0.2.10",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-04-19T23:55:44.444537Z",
+   "downloads": 31223
+  },
+  {
+   "num": "0.1.43",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2020-04-19T22:31:27.137613Z",
+   "downloads": 36984380
+  },
+  {
+   "num": "0.2.9",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-03-13T22:12:11.164005Z",
+   "downloads": 206666
+  },
+  {
+   "num": "0.2.8",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-03-12T20:51:57.841748Z",
+   "downloads": 8441
+  },
+  {
+   "num": "0.2.7",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-02-22T21:36:22.589732Z",
+   "downloads": 299845
+  },
+  {
+   "num": "0.2.6",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-01-30T03:37:18.848766Z",
+   "downloads": 94923
+  },
+  {
+   "num": "0.2.5",
+   "yanked": true,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-01-28T00:30:18.804972Z",
+   "downloads": 15219
+  },
+  {
+   "num": "0.2.4",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-01-21T07:57:16.808644Z",
+   "downloads": 16230
+  },
+  {
+   "num": "0.2.3",
+   "yanked": true,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-01-17T03:56:15.264175Z",
+   "downloads": 9560
+  },
+  {
+   "num": "0.2.2",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2020-01-08T03:27:19.481880Z",
+   "downloads": 11958
+  },
+  {
+   "num": "0.2.1",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2019-12-24T03:33:26.332431Z",
+   "downloads": 12403
+  },
+  {
+   "num": "0.2.0",
+   "yanked": false,
+   "license": "MIT OR Apache-2.0",
+   "created_at": "2019-12-19T21:12:48.635003Z",
+   "downloads": 23729
+  },
+  {
+   "num": "0.1.42",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2019-01-08T20:33:46.550386Z",
+   "downloads": 12107669
+  },
+  {
+   "num": "0.1.41",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2018-12-13T18:36:48.683294Z",
+   "downloads": 411665
+  },
+  {
+   "num": "0.1.40",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2018-05-10T19:25:59.151982Z",
+   "downloads": 2938580
+  },
+  {
+   "num": "0.1.39",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2018-01-03T18:01:27.431449Z",
+   "downloads": 1238439
+  },
+  {
+   "num": "0.1.38",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2017-07-07T14:14:37.376635Z",
+   "downloads": 1135289
+  },
+  {
+   "num": "0.1.37",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2017-04-24T20:40:09.532204Z",
+   "downloads": 560125
+  },
+  {
+   "num": "0.1.36",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2017-01-13T21:27:52.080435Z",
+   "downloads": 709415
+  },
+  {
+   "num": "0.1.35",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2016-04-01T20:00:19.575598Z",
+   "downloads": 1417008
+  },
+  {
+   "num": "0.1.34",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-11-09T17:45:03.539322Z",
+   "downloads": 481462
+  },
+  {
+   "num": "0.1.33",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-10-19T21:49:59.652777Z",
+   "downloads": 62003
+  },
+  {
+   "num": "0.1.32",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-07-29T16:19:07.338316Z",
+   "downloads": 182710
+  },
+  {
+   "num": "0.1.31",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-07-14T13:47:26.577082Z",
+   "downloads": 37772
+  },
+  {
+   "num": "0.1.30",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-06-30T16:02:04.723457Z",
+   "downloads": 25946
+  },
+  {
+   "num": "0.1.29",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-06-29T23:33:02.633102Z",
+   "downloads": 4557
+  },
+  {
+   "num": "0.1.27",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-06-29T21:12:16.178487Z",
+   "downloads": 3346
+  },
+  {
+   "num": "0.1.26",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-06-03T06:42:57.632275Z",
+   "downloads": 60377
+  },
+  {
+   "num": "0.1.25",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-04-22T14:34:10.705084Z",
+   "downloads": 81503
+  },
+  {
+   "num": "0.1.24",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-04-03T01:08:55.106623Z",
+   "downloads": 27758
+  },
+  {
+   "num": "0.1.23",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-04-01T16:55:10.851804Z",
+   "downloads": 4241
+  },
+  {
+   "num": "0.1.22",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-03-27T21:54:40.970590Z",
+   "downloads": 7212
+  },
+  {
+   "num": "0.1.21",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-03-22T17:45:58.960172Z",
+   "downloads": 9874
+  },
+  {
+   "num": "0.1.20",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-03-13T11:51:17.002343Z",
+   "downloads": 11775
+  },
+  {
+   "num": "0.1.19",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-02-26T02:47:10.352496Z",
+   "downloads": 16750
+  },
+  {
+   "num": "0.1.18",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-02-25T22:34:47.822666Z",
+   "downloads": 6080
+  },
+  {
+   "num": "0.1.17",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-02-12T00:21:14.282778Z",
+   "downloads": 15719
+  },
+  {
+   "num": "0.1.16",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-02-06T13:24:56.166858Z",
+   "downloads": 10392
+  },
+  {
+   "num": "0.1.15",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-28T15:58:42.110486Z",
+   "downloads": 6427
+  },
+  {
+   "num": "0.1.14",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-23T17:15:28.659914Z",
+   "downloads": 7161
+  },
+  {
+   "num": "0.1.13",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-23T16:26:07.464909Z",
+   "downloads": 3311
+  },
+  {
+   "num": "0.1.12",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-09T15:34:24.473586Z",
+   "downloads": 15181
+  },
+  {
+   "num": "0.1.11",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-07T16:13:25.121542Z",
+   "downloads": 3904
+  },
+  {
+   "num": "0.1.10",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-06T10:34:14.049772Z",
+   "downloads": 3855
+  },
+  {
+   "num": "0.1.9",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-04T19:10:33.773635Z",
+   "downloads": 5399
+  },
+  {
+   "num": "0.1.8",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-04T18:59:35.823968Z",
+   "downloads": 3226
+  },
+  {
+   "num": "0.1.7",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-03T20:45:17.427337Z",
+   "downloads": 3618
+  },
+  {
+   "num": "0.1.6",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2015-01-02T20:34:23.158043Z",
+   "downloads": 3563
+  },
+  {
+   "num": "0.1.5",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-12-28T02:28:28.503362Z",
+   "downloads": 5859
+  },
+  {
+   "num": "0.1.4",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-12-23T16:10:13.805585Z",
+   "downloads": 4855
+  },
+  {
+   "num": "0.1.3",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-12-16T18:35:50.423459Z",
+   "downloads": 6651
+  },
+  {
+   "num": "0.1.2",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-12-13T22:28:09.105148Z",
+   "downloads": 3638
+  },
+  {
+   "num": "0.1.1",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-12-06T22:39:44.885710Z",
+   "downloads": 5712
+  },
+  {
+   "num": "0.1.0",
+   "yanked": false,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-11-27T23:29:29.823442Z",
+   "downloads": 6991
+  },
+  {
+   "num": "0.0.3",
+   "yanked": true,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-11-20T19:16:07.224292Z",
+   "downloads": 4461
+  },
+  {
+   "num": "0.0.2",
+   "yanked": true,
+   "license": "MIT/Apache-2.0",
+   "created_at": "2014-11-19T05:46:37.340501Z",
+   "downloads": 3097
+  },
+  {
+   "num": "0.0.1",
+   "yanked": true,
+   "license": null,
+   "created_at": "2014-11-13T06:52:51.400588Z",
+   "downloads": 3168
+  }
+ ]
+}

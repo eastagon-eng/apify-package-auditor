@@ -2,39 +2,105 @@
   "title": "Package Security & License Auditor",
   "type": "object",
   "schemaVersion": 1,
-  "description": "Paste the packages an AI agent is about to install. Each one is checked against the npm/PyPI registry, the OSV.dev vulnerability database, download statistics and GitHub before it gets a SAFE / CAUTION / BLOCK verdict.",
+  "description": "Audit the dependencies an AI agent is about to install. Paste package names or a whole manifest (package.json, package-lock.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, pom.xml, Gemfile, composer.json) and every package is checked against its registry, the OSV.dev vulnerability database, download/adoption data and GitHub before it gets a SAFE / CAUTION / BLOCK verdict. 8 ecosystems: PyPI, npm, crates.io, Go, Maven, RubyGems, Packagist, NuGet.",
   "properties": {
     "packages": {
       "title": "Packages to audit",
       "type": "array",
-      "description": "1-50 packages. Use `pypi:name` / `pypi:name==1.2.3` for Python, `npm:name` / `npm:name@1.2.3` (or `npm:@scope/name@1.2.3`) for Node. A bare name uses the default ecosystem. Range selectors such as `pypi:urllib3>=1.26,<2` and `npm:express@^4.17.0` are resolved to the newest matching published release.",
+      "description": "0-200 packages. Use `pypi:name` / `pypi:name==1.2.3`, `npm:name` / `npm:name@1.2.3` (or `npm:@scope/name@1.2.3`), `cargo:serde` / `cargo:serde@1.0.200`, `go:github.com/gin-gonic/gin@v1.9.1`, `maven:org.apache.logging.log4j:log4j-core@2.14.1`, `rubygems:rails` / `gem:rails@8.0.0`, `packagist:symfony/http-kernel@6.4.0`, `nuget:Newtonsoft.Json@13.0.3`. A bare name uses the default ecosystem. Range selectors such as `pypi:urllib3>=1.26,<2`, `npm:express@^4.17.0` or `maven:org.x:y@[2.0,3.0)` are resolved to the newest matching published release. Optional when manifest_text or manifest_url is given.",
       "editor": "stringList",
-      "prefill": ["pypi:requests", "npm:express@4.19.2", "pypi:urllib3==1.26.4"],
-      "minItems": 1,
-      "maxItems": 50,
+      "prefill": [
+        "pypi:requests",
+        "npm:express@4.19.2",
+        "cargo:serde",
+        "go:github.com/gin-gonic/gin@v1.9.1",
+        "maven:org.apache.logging.log4j:log4j-core@2.14.1",
+        "rubygems:nokogiri",
+        "packagist:symfony/http-kernel@6.4.0",
+        "nuget:Newtonsoft.Json@13.0.3"
+      ],
+      "maxItems": 200,
       "items": {
         "type": "string"
       }
     },
+    "manifest_text": {
+      "title": "Manifest text (paste a dependency file)",
+      "type": "string",
+      "description": "The content of a dependency file, pasted as text. Supported: package.json, package-lock.json (v1/v2/v3), requirements.txt, pyproject.toml (PEP 621 and Poetry), Cargo.toml, go.mod, pom.xml, Gemfile, composer.json. The format is detected automatically unless manifest_format is set. When both packages and a manifest are given they are merged and de-duplicated. Max 4 MB.",
+      "editor": "textarea"
+    },
+    "manifest_url": {
+      "title": "Manifest URL (fetch a dependency file)",
+      "type": "string",
+      "description": "Public URL of a dependency file. GitHub and GitLab `blob` links are rewritten to raw file URLs automatically. Raw gist/raw.githubusercontent URLs work as-is. Fetched once per run; private/loopback/metadata hosts are refused.",
+      "editor": "textfield"
+    },
+    "manifest_format": {
+      "title": "Manifest format",
+      "type": "string",
+      "description": "Only needed when the format cannot be detected from the content or the file name.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "package.json",
+        "package-lock.json",
+        "requirements.txt",
+        "pyproject.toml",
+        "cargo.toml",
+        "go.mod",
+        "pom.xml",
+        "gemfile",
+        "composer.json"
+      ],
+      "enumTitles": [
+        "Detect automatically",
+        "package.json (npm)",
+        "package-lock.json (npm)",
+        "requirements.txt (pip)",
+        "pyproject.toml (Python)",
+        "Cargo.toml (Rust)",
+        "go.mod (Go)",
+        "pom.xml (Maven)",
+        "Gemfile (Ruby)",
+        "composer.json (PHP)"
+      ],
+      "default": "auto"
+    },
+    "include_dev_dependencies": {
+      "title": "Include dev / test dependencies",
+      "type": "boolean",
+      "description": "Manifests only: also audit devDependencies, dev/test dependency groups and test-scope POM dependencies. Turn off to check only what ships to production.",
+      "default": true
+    },
     "default_ecosystem": {
       "title": "Default ecosystem for bare names",
       "type": "string",
-      "description": "Used when an entry has no `pypi:` or `npm:` prefix.",
+      "description": "Used when a package entry has no prefix (pypi:, npm:, cargo:, go:, maven:, rubygems:, packagist:, nuget:).",
       "editor": "select",
-      "enum": ["pypi", "npm"],
-      "enumTitles": ["PyPI (Python)", "npm (Node.js)"],
+      "enum": ["pypi", "npm", "cargo", "go", "maven", "rubygems", "packagist", "nuget"],
+      "enumTitles": [
+        "PyPI (Python)",
+        "npm (Node.js)",
+        "crates.io (Rust)",
+        "Go modules",
+        "Maven Central (Java/Kotlin)",
+        "RubyGems (Ruby)",
+        "Packagist (PHP)",
+        "NuGet (.NET)"
+      ],
       "default": "pypi"
     },
     "include_download_stats": {
       "title": "Include download statistics",
       "type": "boolean",
-      "description": "Fetch weekly downloads from pypistats.org (PyPI) and api.npmjs.org (npm). Adds one request per package and improves slopsquatting detection. Disable for the fastest possible run.",
+      "description": "Fetch weekly downloads from pypistats.org (PyPI) and api.npmjs.org (npm); crates.io and Packagist publish their own counts and are always reported. Adds one request per PyPI/npm package and improves slopsquatting detection. Disable for the fastest possible run.",
       "default": true
     },
     "concurrency": {
       "title": "Packages audited in parallel",
       "type": "integer",
-      "description": "Higher is faster but friendlier to the public APIs at 3-5. Capped at 10.",
+      "description": "Higher is faster but friendlier to the public APIs at 3-5. Capped at 10. crates.io requests are additionally throttled to one per second as their API policy asks.",
       "default": 5,
       "minimum": 1,
       "maximum": 10
@@ -56,10 +122,9 @@
     "github_token": {
       "title": "GitHub token (optional)",
       "type": "string",
-      "description": "Optional fine-grained read-only token used for repository stars/archived/pushed_at. Without it the run uses GitHub's anonymous quota (60 requests/hour) and degrades gracefully to `github_status: rate_limited`. Can also be supplied through the GITHUB_TOKEN environment variable.",
+      "description": "Optional fine-grained read-only token used for repository stars/archived/pushed_at and, for Go modules, the repository license. Without it the run uses GitHub's anonymous quota (60 requests/hour) and degrades gracefully to `github_status: rate_limited`. Can also be supplied through the GITHUB_TOKEN environment variable.",
       "isSecret": true,
       "editor": "textfield"
     }
-  },
-  "required": ["packages"]
+  }
 }

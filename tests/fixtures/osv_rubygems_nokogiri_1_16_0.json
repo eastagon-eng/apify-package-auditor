@@ -1,0 +1,1089 @@
+{
+ "vulns": [
+  {
+   "id": "GHSA-353f-x4gh-cqq8",
+   "aliases": null,
+   "summary": "Nokogiri patches vendored libxml2 to resolve multiple CVEs",
+   "severity": null,
+   "database_specific": {
+    "github_reviewed_at": "2025-07-21T19:35:18Z",
+    "nvd_published_at": null,
+    "cwe_ids": [],
+    "severity": "CRITICAL",
+    "github_reviewed": true
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.18.9"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-353f-x4gh-cqq8"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-49794"
+    }
+   ],
+   "published": "2025-07-21T19:35:18Z"
+  },
+  {
+   "id": "GHSA-3w22-6jfg-527w",
+   "aliases": [
+    "CVE-2026-126064"
+   ],
+   "summary": "Nokogiri: Use-After-Free in Nokogiri when replacing an attribute value",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-11-10T20:51:19Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-3w22-6jfg-527w"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/pull/3752"
+    }
+   ],
+   "published": "2026-11-10T20:51:19Z"
+  },
+  {
+   "id": "GHSA-4p39-36wj-23h4",
+   "aliases": [
+    "CVE-2026-126063"
+   ],
+   "summary": "Nokogiri: Mutation XSS through `noscript` content in Nokogiri's HTML5 serializer",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-11-10T20:47:36Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-116",
+     "CWE-79"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.12.0"
+        },
+        {
+         "fixed": "1.19.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-4p39-36wj-23h4"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/pull/3752"
+    }
+   ],
+   "published": "2026-11-10T20:47:36Z"
+  },
+  {
+   "id": "GHSA-5prr-v3j2-97mh",
+   "aliases": [
+    "CVE-2026-57235"
+   ],
+   "summary": "Nokogiri: Possible Out-of-Bounds Read in `Nokogiri::XML::NodeSet#[]`",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed_at": "2026-06-19T16:36:42Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-125",
+     "CWE-190"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-5prr-v3j2-97mh"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:36:42Z"
+  },
+  {
+   "id": "GHSA-5v8h-3h3q-446p",
+   "aliases": [
+    "CVE-2026-57236"
+   ],
+   "summary": "Nokogiri: Possible Use-After-Free when `Nokogiri::XML::Document#encoding=` raises an exception",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed_at": "2026-06-19T16:35:58Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ],
+    "severity": "LOW",
+    "github_reviewed": true
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-5v8h-3h3q-446p"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:35:58Z"
+  },
+  {
+   "id": "GHSA-5w6v-399v-w3cc",
+   "aliases": null,
+   "summary": "Nokogiri updates packaged libxml2 to v2.13.8 to resolve CVE-2025-32414 and CVE-2025-32415",
+   "severity": null,
+   "database_specific": {
+    "github_reviewed_at": "2025-04-21T21:55:56Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-1395"
+    ],
+    "severity": "LOW",
+    "github_reviewed": true
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.18.8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-5w6v-399v-w3cc"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2025-04-21T21:55:56Z"
+  },
+  {
+   "id": "GHSA-8678-w3jw-xfc2",
+   "aliases": [
+    "CVE-2026-57234"
+   ],
+   "summary": "Nokogiri: XML::Schema on JRuby allows network requests when NONET is set, bypassing CVE-2020-26247",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:N"
+    }
+   ],
+   "database_specific": {
+    "severity": "LOW",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:36:11Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-178",
+     "CWE-184",
+     "CWE-611"
+    ]
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-8678-w3jw-xfc2"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:36:11Z"
+  },
+  {
+   "id": "GHSA-9cv2-cfxc-v4v2",
+   "aliases": [
+    "CVE-2026-57434"
+   ],
+   "summary": "Nokogiri: Null Pointer Dereference calling methods on uninitialized wrapper classes",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:36:23Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-476"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-9cv2-cfxc-v4v2"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:36:23Z"
+  },
+  {
+   "id": "GHSA-c4rq-3m3g-8wgx",
+   "aliases": [
+    "CVE-2026-79770"
+   ],
+   "summary": "Nokogiri CSS selector tokenizer has regular expression backtracking",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-1333"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-05-06T18:24:18Z",
+    "nvd_published_at": null
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-c4rq-3m3g-8wgx"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79770"
+    }
+   ],
+   "published": "2026-05-06T18:24:18Z"
+  },
+  {
+   "id": "GHSA-mrxw-mxhj-p664",
+   "aliases": null,
+   "summary": "Nokogiri updates packaged libxslt to v1.1.43 to resolve multiple CVEs",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:H"
+    }
+   ],
+   "database_specific": {
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-1395",
+     "CWE-416"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2025-03-14T18:51:37Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.18.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-mrxw-mxhj-p664"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-55549"
+    }
+   ],
+   "published": "2025-03-14T18:51:37Z"
+  },
+  {
+   "id": "GHSA-p67v-3w7g-wjg7",
+   "aliases": [
+    "CVE-2026-57437"
+   ],
+   "summary": "Nokogiri: Possible Use-After-Free when directly using `NokogirI::XML::XPathContext` beyond document lifetime",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U/U:Clear"
+    }
+   ],
+   "database_specific": {
+    "severity": "LOW",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:37:13Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ]
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-p67v-3w7g-wjg7"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:37:13Z"
+  },
+  {
+   "id": "GHSA-phwj-rprq-35pp",
+   "aliases": [
+    "CVE-2026-57435"
+   ],
+   "summary": "Nokogiri: Possible Use-After-Free when setting an attribute value via `Nokogiri::XML::Attr#value=` or `#content=`",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:37:46Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416",
+     "CWE-825"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-phwj-rprq-35pp"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:37:46Z"
+  },
+  {
+   "id": "GHSA-r95h-9x8f-r3f7",
+   "aliases": null,
+   "summary": "Nokogiri updates packaged libxml2 to v2.12.7 to resolve CVE-2024-34459",
+   "severity": null,
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2024-05-13T16:05:42Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-120"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.16.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-r95h-9x8f-r3f7"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/nokogiri/GHSA-r95h-9x8f-r3f7.yml"
+    }
+   ],
+   "published": "2024-05-13T16:05:42Z"
+  },
+  {
+   "id": "GHSA-v2fc-qm4h-8hqv",
+   "aliases": [
+    "CVE-2026-79771"
+   ],
+   "summary": "Nokogiri XSLT transform has a memory leak",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-401"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-05-06T18:27:38Z",
+    "nvd_published_at": null
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-v2fc-qm4h-8hqv"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79771"
+    }
+   ],
+   "published": "2026-05-06T18:27:38Z"
+  },
+  {
+   "id": "GHSA-v995-44v6-5fqm",
+   "aliases": [
+    "CVE-2026-126062"
+   ],
+   "summary": "JRuby: NONET is bypassed for external DTDs and entities when the systemId uses a short-form IPv4 host",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-11-10T20:52:38Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-611",
+     "CWE-918"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-v995-44v6-5fqm"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/pull/3752"
+    }
+   ],
+   "published": "2026-11-10T20:52:38Z"
+  },
+  {
+   "id": "GHSA-vvfq-8hwr-qm4m",
+   "aliases": null,
+   "summary": "Nokogiri updates packaged libxml2 to 2.13.6 to resolve CVE-2025-24928 and CVE-2024-56171",
+   "severity": null,
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2025-02-18T22:36:03Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-121",
+     "CWE-1395",
+     "CWE-416"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.18.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-vvfq-8hwr-qm4m"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/nokogiri/GHSA-vvfq-8hwr-qm4m.yml"
+    }
+   ],
+   "published": "2025-02-18T22:36:03Z"
+  },
+  {
+   "id": "GHSA-wfpw-mmfh-qq69",
+   "aliases": [
+    "CVE-2026-57438"
+   ],
+   "summary": "Nokogiri: Possible Use-After-Free in XInclude Processing",
+   "severity": null,
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:37:25Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-wfpw-mmfh-qq69"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:37:25Z"
+  },
+  {
+   "id": "GHSA-wjv4-x9w8-wm3h",
+   "aliases": [
+    "CVE-2026-57436"
+   ],
+   "summary": "Nokogiri: Possible Use-After-Free when setting `Document#root=` to an invalid node type",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:U"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-06-19T16:36:59Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ],
+    "severity": "LOW"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.19.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-wjv4-x9w8-wm3h"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/sparklemotion/nokogiri"
+    }
+   ],
+   "published": "2026-06-19T16:36:59Z"
+  },
+  {
+   "id": "GHSA-wx95-c6cv-8532",
+   "aliases": [
+    "CVE-2026-79772"
+   ],
+   "summary": "Nokogiri does not check the return value from xmlC14NExecute",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-02-18T21:57:38Z",
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-252"
+    ],
+    "severity": "MODERATE"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.5.1"
+        },
+        {
+         "fixed": "1.19.1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-wx95-c6cv-8532"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79772"
+    }
+   ],
+   "published": "2026-02-18T21:57:38Z"
+  },
+  {
+   "id": "GHSA-xc9x-jj77-9p9j",
+   "aliases": null,
+   "summary": "Nokogiri update packaged libxml2 to v2.12.5 to resolve CVE-2024-25062",
+   "severity": null,
+   "database_specific": {
+    "nvd_published_at": null,
+    "cwe_ids": [
+     "CWE-416"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2024-02-05T20:22:56Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.16.0"
+        },
+        {
+         "fixed": "1.16.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "nokogiri",
+      "ecosystem": "RubyGems",
+      "purl": "pkg:gem/nokogiri"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.15.6"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/sparklemotion/nokogiri/security/advisories/GHSA-xc9x-jj77-9p9j"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25062"
+    }
+   ],
+   "published": "2024-02-05T20:22:56Z"
+  }
+ ]
+}

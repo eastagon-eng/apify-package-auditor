@@ -1,0 +1,602 @@
+[
+ {
+  "number": "1.19.7",
+  "platform": "ruby",
+  "created_at": "2026-11-02T18:22:56.838Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 549468
+ },
+ {
+  "number": "1.19.6",
+  "platform": "ruby",
+  "created_at": "2026-11-02T07:02:19.630Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 23875
+ },
+ {
+  "number": "1.19.5",
+  "platform": "ruby",
+  "created_at": "2026-11-02T03:40:07.885Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 70550
+ },
+ {
+  "number": "1.19.4",
+  "platform": "ruby",
+  "created_at": "2026-06-18T15:18:58.041Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 2200166
+ },
+ {
+  "number": "1.19.3",
+  "platform": "ruby",
+  "created_at": "2026-04-27T21:16:23.955Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 918631
+ },
+ {
+  "number": "1.19.2",
+  "platform": "ruby",
+  "created_at": "2026-03-19T21:12:43.001Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 484684
+ },
+ {
+  "number": "1.19.1",
+  "platform": "ruby",
+  "created_at": "2026-02-16T23:31:21.075Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 774944
+ },
+ {
+  "number": "1.19.0",
+  "platform": "ruby",
+  "created_at": "2025-12-28T16:47:52.309Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 411575
+ },
+ {
+  "number": "1.18.10",
+  "platform": "ruby",
+  "created_at": "2025-09-15T01:53:57.224Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 4919498
+ },
+ {
+  "number": "1.18.9",
+  "platform": "ruby",
+  "created_at": "2025-07-21T02:32:35.233Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 2802004
+ },
+ {
+  "number": "1.18.8",
+  "platform": "ruby",
+  "created_at": "2025-04-21T19:13:25.111Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 3666788
+ },
+ {
+  "number": "1.18.7",
+  "platform": "ruby",
+  "created_at": "2025-03-31T17:48:08.364Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1014804
+ },
+ {
+  "number": "1.18.6",
+  "platform": "ruby",
+  "created_at": "2025-03-24T19:36:18.564Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 372328
+ },
+ {
+  "number": "1.18.5",
+  "platform": "ruby",
+  "created_at": "2025-03-19T14:43:15.613Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 272461
+ },
+ {
+  "number": "1.18.4",
+  "platform": "ruby",
+  "created_at": "2025-03-14T15:42:15.288Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 397622
+ },
+ {
+  "number": "1.18.3",
+  "platform": "ruby",
+  "created_at": "2025-02-18T22:20:21.587Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1058887
+ },
+ {
+  "number": "1.18.2",
+  "platform": "ruby",
+  "created_at": "2025-01-19T20:31:21.544Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 983643
+ },
+ {
+  "number": "1.18.1",
+  "platform": "ruby",
+  "created_at": "2024-12-29T22:30:14.281Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 506298
+ },
+ {
+  "number": "1.18.0",
+  "platform": "x86_64-linux-musl",
+  "created_at": "2024-12-25T16:23:28.621Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 21692
+ },
+ {
+  "number": "1.18.0.rc1",
+  "platform": "ruby",
+  "created_at": "2024-12-16T17:48:24.566Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": true,
+  "downloads_count": 1178
+ },
+ {
+  "number": "1.17.2",
+  "platform": "ruby",
+  "created_at": "2024-12-12T21:21:59.541Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 633323
+ },
+ {
+  "number": "1.17.1",
+  "platform": "ruby",
+  "created_at": "2024-12-10T14:36:31.688Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 104778
+ },
+ {
+  "number": "1.17.0",
+  "platform": "ruby",
+  "created_at": "2024-12-08T20:39:26.986Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 32564
+ },
+ {
+  "number": "1.16.8",
+  "platform": "ruby",
+  "created_at": "2024-12-02T20:17:05.638Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 2063153
+ },
+ {
+  "number": "1.16.7",
+  "platform": "ruby",
+  "created_at": "2024-07-27T19:52:37.335Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 3638363
+ },
+ {
+  "number": "1.16.6",
+  "platform": "ruby",
+  "created_at": "2024-06-13T13:46:03.709Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 682091
+ },
+ {
+  "number": "1.16.5",
+  "platform": "ruby",
+  "created_at": "2024-05-13T14:01:29.505Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 928754
+ },
+ {
+  "number": "1.16.4",
+  "platform": "ruby",
+  "created_at": "2024-04-10T18:17:54.943Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 255038
+ },
+ {
+  "number": "1.16.3",
+  "platform": "ruby",
+  "created_at": "2024-03-15T21:21:38.866Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 339025
+ },
+ {
+  "number": "1.16.2",
+  "platform": "ruby",
+  "created_at": "2024-02-04T16:52:48.859Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 801162
+ },
+ {
+  "number": "1.16.1",
+  "platform": "ruby",
+  "created_at": "2024-02-03T16:27:53.036Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 17045
+ },
+ {
+  "number": "1.16.0",
+  "platform": "ruby",
+  "created_at": "2023-12-28T00:08:37.873Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 425287
+ },
+ {
+  "number": "1.16.0.rc1",
+  "platform": "ruby",
+  "created_at": "2023-12-13T22:00:39.303Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": true,
+  "downloads_count": 13355
+ },
+ {
+  "number": "1.15.7",
+  "platform": "ruby",
+  "created_at": "2024-12-02T20:32:14.077Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1083142
+ },
+ {
+  "number": "1.15.6",
+  "platform": "ruby",
+  "created_at": "2024-03-16T13:14:14.104Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 774718
+ },
+ {
+  "number": "1.15.5",
+  "platform": "ruby",
+  "created_at": "2023-11-17T16:13:48.730Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1039424
+ },
+ {
+  "number": "1.15.4",
+  "platform": "ruby",
+  "created_at": "2023-08-11T19:25:23.359Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1864515
+ },
+ {
+  "number": "1.15.3",
+  "platform": "ruby",
+  "created_at": "2023-07-05T14:34:02.831Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 947304
+ },
+ {
+  "number": "1.15.2",
+  "platform": "ruby",
+  "created_at": "2023-05-24T13:31:23.747Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 864305
+ },
+ {
+  "number": "1.15.1",
+  "platform": "ruby",
+  "created_at": "2023-05-19T14:06:13.837Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 111925
+ },
+ {
+  "number": "1.15.0",
+  "platform": "ruby",
+  "created_at": "2023-05-15T19:57:28.433Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 124831
+ },
+ {
+  "number": "1.14.5",
+  "platform": "ruby",
+  "created_at": "2023-05-24T13:04:29.974Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 856152
+ },
+ {
+  "number": "1.14.4",
+  "platform": "ruby",
+  "created_at": "2023-05-11T18:12:02.285Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 100175
+ },
+ {
+  "number": "1.14.3",
+  "platform": "ruby",
+  "created_at": "2023-04-11T17:00:54.959Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1026047
+ },
+ {
+  "number": "1.14.2",
+  "platform": "ruby",
+  "created_at": "2023-02-13T17:41:44.941Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1053652
+ },
+ {
+  "number": "1.14.1",
+  "platform": "ruby",
+  "created_at": "2023-01-30T19:39:58.318Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 269312
+ },
+ {
+  "number": "1.14.0",
+  "platform": "ruby",
+  "created_at": "2023-01-12T21:48:54.858Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 545060
+ },
+ {
+  "number": "1.14.0.rc1",
+  "platform": "ruby",
+  "created_at": "2022-12-29T15:47:28.428Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": true,
+  "downloads_count": 7944
+ },
+ {
+  "number": "1.13.10",
+  "platform": "x86_64-darwin",
+  "created_at": "2022-12-08T02:47:24.619Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1257668
+ },
+ {
+  "number": "1.13.9",
+  "platform": "ruby",
+  "created_at": "2022-10-18T15:48:48.052Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1318582
+ },
+ {
+  "number": "1.13.8",
+  "platform": "ruby",
+  "created_at": "2022-07-23T15:50:11.772Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 2027648
+ },
+ {
+  "number": "1.13.7",
+  "platform": "ruby",
+  "created_at": "2022-07-12T14:56:39.482Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 367223
+ },
+ {
+  "number": "1.13.6",
+  "platform": "ruby",
+  "created_at": "2022-05-08T14:34:51.113Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 1399102
+ },
+ {
+  "number": "1.13.5",
+  "platform": "ruby",
+  "created_at": "2022-05-04T20:41:52.524Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 56841
+ },
+ {
+  "number": "1.13.4",
+  "platform": "ruby",
+  "created_at": "2022-04-11T20:44:35.575Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 479472
+ },
+ {
+  "number": "1.13.3",
+  "platform": "ruby",
+  "created_at": "2022-02-22T04:52:27.759Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 656079
+ },
+ {
+  "number": "1.13.2",
+  "platform": "ruby",
+  "created_at": "2022-02-21T18:52:21.960Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 39772
+ },
+ {
+  "number": "1.13.1",
+  "platform": "ruby",
+  "created_at": "2022-01-13T16:04:25.136Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 605612
+ },
+ {
+  "number": "1.13.0",
+  "platform": "ruby",
+  "created_at": "2022-01-06T20:53:48.715Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 82830
+ },
+ {
+  "number": "1.12.5",
+  "platform": "ruby",
+  "created_at": "2021-09-27T19:03:57.243Z",
+  "licenses": [
+   "MIT"
+  ],
+  "prerelease": false,
+  "downloads_count": 3374697
+ }
+]

@@ -17,6 +17,10 @@ def load_fixture(name: str) -> dict[str, Any]:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
+def load_text(name: str) -> str:
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
 def now_fixed() -> datetime:
     return datetime(2026, 12, 11, 12, 0, tzinfo=UTC)
 

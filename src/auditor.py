@@ -1,31 +1,38 @@
 """Package security, license and slopsquatting audit engine.
 
-Everything here talks to free, official JSON APIs only:
+Everything here talks to free, official APIs only:
 
-* PyPI metadata          https://pypi.org/pypi/{name}/json
-* PyPI download stats    https://pypistats.org/api/packages/{name}/recent
-* npm registry metadata  https://registry.npmjs.org/{name}
-* npm download stats     https://api.npmjs.org/downloads/point/last-week/{name}
+* PyPI metadata           https://pypi.org/pypi/{name}/json
+* PyPI download stats     https://pypistats.org/api/packages/{name}/recent
+* npm registry metadata   https://registry.npmjs.org/{name}
+* npm download stats      https://api.npmjs.org/downloads/point/last-week/{name}
+* crates.io metadata      https://crates.io/api/v1/crates/{name}
+* Go module proxy         https://proxy.golang.org/{module}/@v/list, /@latest, /@v/{v}.info
 * OSV.dev vulnerabilities https://api.osv.dev/v1/query
-* GitHub repository      https://api.github.com/repos/{owner}/{repo}  (optional token)
+* GitHub repository       https://api.github.com/repos/{owner}/{repo}  (optional token)
 
 The module is deliberately free of any Apify SDK import so it can be unit
 tested, scripted and reused outside the Actor runtime.
 """
 
+
 from __future__ import annotations
 
 import asyncio
+import json
 import math
 import os
 import random
 import re
 import time
+import tomllib
+import xml.etree.ElementTree as ET
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from ipaddress import ip_address
 from typing import Any
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 import httpx
 from packaging.licenses import (
@@ -35,10 +42,14 @@ from packaging.licenses import (
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.version import InvalidVersion, Version
 
-MAX_PACKAGES = 50
-USER_AGENT = "apify-package-auditor/0.1 (MCP package security audit actor)"
+MAX_PACKAGES = 200
+MAX_MANIFEST_BYTES = 4 * 1024 * 1024
+USER_AGENT = (
+    "apify-package-auditor/0.2 "
+    "(+https://apify.com/roselike_nicotiana/apify-package-auditor; dependency security audit actor)"
+)
 
-ECOSYSTEMS = ("pypi", "npm")
+ECOSYSTEMS = ("pypi", "npm", "cargo", "go", "maven", "rubygems", "packagist", "nuget")
 ECOSYSTEM_ALIASES = {
     "pypi": "pypi",
     "pip": "pypi",
@@ -49,8 +60,57 @@ ECOSYSTEM_ALIASES = {
     "nodejs": "npm",
     "javascript": "npm",
     "js": "npm",
+    "cargo": "cargo",
+    "crates": "cargo",
+    "crates.io": "cargo",
+    "cratesio": "cargo",
+    "rust": "cargo",
+    "go": "go",
+    "golang": "go",
+    "gomod": "go",
+    "go modules": "go",
+    "maven": "maven",
+    "mvn": "maven",
+    "java": "maven",
+    "kotlin": "maven",
+    "gradle": "maven",
+    "rubygems": "rubygems",
+    "ruby": "rubygems",
+    "gem": "rubygems",
+    "gems": "rubygems",
+    "packagist": "packagist",
+    "composer": "packagist",
+    "php": "packagist",
+    "nuget": "nuget",
+    "dotnet": "nuget",
+    "csharp": "nuget",
+    "c#": "nuget",
+    ".net": "nuget",
+    "aspnet": "nuget",
 }
-REGISTRY_LABEL = {"pypi": "PyPI", "npm": "npm"}
+REGISTRY_LABEL = {
+    "pypi": "PyPI",
+    "npm": "npm",
+    "cargo": "crates.io",
+    "go": "the Go module proxy",
+    "maven": "Maven Central",
+    "rubygems": "RubyGems",
+    "packagist": "Packagist",
+    "nuget": "NuGet",
+}
+# OSV spells several ecosystems differently from the registry API.
+OSV_ECOSYSTEM = {
+    "pypi": "PyPI",
+    "npm": "npm",
+    "cargo": "crates.io",
+    "go": "Go",
+    "maven": "Maven",
+    "rubygems": "RubyGems",
+    "packagist": "Packagist",
+    "nuget": "NuGet",
+}
+# Ecosystems whose versions are ordered by the forgiving parser (not strict semver).
+LOOSE_ECOSYSTEMS = ("maven", "rubygems", "packagist", "nuget")
 
 SEVERITY_ORDER = {"critical": 4, "high": 3, "medium": 2, "low": 1, "unknown": 0}
 
@@ -70,6 +130,83 @@ POPULAR_PACKAGES: dict[str, tuple[str, ...]] = {
         "matplotlib", "pillow", "beautifulsoup4", "scrapy", "celery", "redis",
         "psycopg2", "docker", "kubernetes", "protobuf", "grpcio", "websockets",
         "python-dotenv", "rich", "typer", "ollama", "litellm", "uvicorn",
+    ),
+    "cargo": (
+        "serde", "serde_json", "tokio", "rand", "regex", "anyhow", "thiserror",
+        "clap", "log", "env_logger", "tracing", "reqwest", "hyper", "axum",
+        "actix-web", "chrono", "itertools", "lazy_static", "once_cell", "bytes",
+        "futures", "async-trait", "parking_lot", "rayon", "crossbeam", "nom",
+        "syn", "quote", "proc-macro2", "criterion", "tempfile", "uuid", "url",
+        "indexmap", "hashbrown", "base64", "hex", "sha2", "ring", "rustls",
+        "openssl", "tower", "tracing-subscriber", "toml", "libc", "cc",
+    ),
+    "go": (
+        "github.com/gin-gonic/gin", "github.com/labstack/echo/v4", "github.com/gofiber/fiber/v2",
+        "github.com/gorilla/mux", "github.com/spf13/cobra", "github.com/spf13/viper",
+        "github.com/stretchr/testify", "github.com/sirupsen/logrus", "github.com/pkg/errors",
+        "github.com/google/uuid", "github.com/go-sql-driver/mysql", "github.com/lib/pq",
+        "github.com/jackc/pgx/v5", "github.com/redis/go-redis/v9", "gorm.io/gorm",
+        "github.com/aws/aws-sdk-go", "github.com/aws/aws-sdk-go-v2", "go.uber.org/zap",
+        "golang.org/x/crypto", "golang.org/x/net", "golang.org/x/text", "golang.org/x/sync",
+        "golang.org/x/time", "google.golang.org/grpc", "google.golang.org/protobuf",
+        "github.com/gorilla/websocket", "github.com/prometheus/client_golang",
+        "github.com/hashicorp/go-multierror", "github.com/joho/godotenv", "github.com/caarlos0/env/v10",
+        "github.com/google/go-cmp", "github.com/dustin/go-humanize", "github.com/fatih/color",
+        "github.com/mattn/go-isatty", "gopkg.in/yaml.v3", "github.com/jinzhu/gorm",
+        "github.com/golang-jwt/jwt/v5", "github.com/go-chi/chi/v5", "github.com/rs/zerolog",
+    ),
+    "maven": (
+        "org.apache.logging.log4j:log4j-core", "org.apache.logging.log4j:log4j-api",
+        "org.springframework:spring-core", "org.springframework.boot:spring-boot-starter-web",
+        "org.springframework.boot:spring-boot-starter", "com.google.guava:guava",
+        "com.google.code.gson:gson", "com.fasterxml.jackson.core:jackson-databind",
+        "org.apache.commons:commons-lang3", "commons-io:commons-io", "junit:junit",
+        "org.junit.jupiter:junit-jupiter", "org.mockito:mockito-core", "org.slf4j:slf4j-api",
+        "ch.qos.logback:logback-classic", "org.apache.httpcomponents:httpclient",
+        "org.projectlombok:lombok", "io.netty:netty-handler", "com.squareup.okhttp3:okhttp",
+        "org.jetbrains.kotlin:kotlin-stdlib", "org.hibernate.orm:hibernate-core",
+        "org.postgresql:postgresql", "mysql:mysql-connector-java", "io.projectreactor:reactor-core",
+        "org.apache.spark:spark-core_2.12", "org.scala-lang:scala-library", "com.h2database:h2",
+        "org.testng:testng", "org.apache.maven:maven-core", "org.gradle:gradle-tooling-api",
+        "io.micrometer:micrometer-core", "org.springframework.security:spring-security-core",
+        "org.apache.kafka:kafka-clients", "com.amazonaws:aws-java-sdk-s3",
+        "software.amazon.awssdk:s3", "org.openjfx:javafx-controls",
+        "org.apache.poi:poi-ooxml", "com.google.protobuf:protobuf-java",
+        "org.yaml:snakeyaml", "org.xmlunit:xmlunit-core",
+    ),
+    "rubygems": (
+        "rails", "rake", "bundler", "rack", "sinatra", "nokogiri", "puma", "sidekiq",
+        "rspec", "minitest", "thor", "json", "redis", "pg", "mysql2", "sqlite3",
+        "devise", "pundit", "rubocop", "faker", "capybara", "selenium-webdriver",
+        "aws-sdk-s3", "faraday", "httparty", "jwt", "bcrypt", "dotenv", "kaminari",
+        "carrierwave", "activeadmin", "turbo-rails", "stimulus-rails", "importmap-rails",
+        "hotwire-rails", "webpacker", "sprockets", "aasm", "wicked_pdf", "prawn",
+        "rubyzip", "concurrent-ruby", "activesupport", "activerecord", "actionpack",
+        "actioncable", "sidekiq-cron", "graphql", "dry-validation", "tzinfo",
+    ),
+    "packagist": (
+        "symfony/http-kernel", "symfony/console", "symfony/framework-bundle",
+        "symfony/yaml", "symfony/http-foundation", "laravel/framework", "laravel/tinker",
+        "guzzlehttp/guzzle", "monolog/monolog", "psr/log", "psr/http-message",
+        "doctrine/orm", "doctrine/dbal", "phpunit/phpunit", "phpmailer/phpmailer",
+        "twig/twig", "vlucas/phpdotenv", "ramsey/uuid", "nesbot/carbon", "predis/predis",
+        "aws/aws-sdk-php", "league/flysystem", "intervention/image", "spatie/laravel-permission",
+        "barryvdh/laravel-debugbar", "fakerphp/faker", "mockery/mockery", "phpseclib/phpseclib",
+        "swiftmailer/swiftmailer", "composer/composer", "symfony/process", "symfony/filesystem",
+        "symfony/event-dispatcher", "symfony/routing", "symfony/var-dumper", "livewire/livewire",
+        "inertiajs/inertia-laravel", "filament/filament", "maatwebsite/excel",
+    ),
+    "nuget": (
+        "Newtonsoft.Json", "Microsoft.Extensions.Logging", "Microsoft.Extensions.DependencyInjection",
+        "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore.Mvc", "Serilog", "AutoMapper",
+        "Dapper", "NUnit", "xunit", "Moq", "FluentAssertions", "Polly", "MediatR",
+        "RestSharp", "Swashbuckle.AspNetCore", "Microsoft.IdentityModel.JsonWebTokens",
+        "System.Text.Json", "Microsoft.Data.SqlClient", "Npgsql", "StackExchange.Redis",
+        "Hangfire", "CsvHelper", "FluentValidation", "Bogus", "Serilog.AspNetCore",
+        "Microsoft.AspNetCore.Authentication.JwtBearer", "Microsoft.NET.Test.Sdk",
+        "coverlet.collector", "Castle.Core", "RabbitMQ.Client", "Azure.Storage.Blobs",
+        "Microsoft.Graph", "Grpc.Net.Client", "protobuf-net", "AngleSharp", "SixLabors.ImageSharp",
+        "MailKit", "Quartz", "MassTransit",
     ),
     "npm": (
         "react", "react-dom", "express", "lodash", "axios", "typescript", "next",
@@ -166,23 +303,65 @@ class PackageRequest:
     name: str
     version: str | None = None
     raw: str | None = None
+    origin: str | None = None
+    scope: str | None = None
 
     @property
     def canonical_name(self) -> str:
-        if self.ecosystem == "pypi":
-            return normalize_pypi_name(self.name)
-        return self.name.lower()
+        return canonical_package_name(self.ecosystem, self.name)
 
     @property
     def key(self) -> str:
         return f"{self.ecosystem}:{self.canonical_name}@{self.version or 'latest'}"
 
 
+def canonical_package_name(ecosystem: str, name: str) -> str:
+    """Registry-aware name normalisation used for dedupe and OSV matching."""
+    text = (name or "").strip()
+    if ecosystem == "pypi":
+        return normalize_pypi_name(text)
+    if ecosystem == "go":
+        return text.rstrip("/").lower()
+    return text.lower()
+
+
+def osv_package_name(ecosystem: str, name: str) -> str:
+    """The spelling OSV expects for a package name."""
+    text = (name or "").strip()
+    if ecosystem == "pypi":
+        return normalize_pypi_name(text)
+    if ecosystem == "go":
+        return text.rstrip("/")
+    if ecosystem in {"packagist", "maven", "nuget"}:
+        return text.lower() if ecosystem == "packagist" else text
+    return text
+
+
 _NAME_RE = {
     "pypi": re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$"),
     "npm": re.compile(r"^(?:@[a-z0-9][a-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*$"),
+    "cargo": re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"),
+    "go": re.compile(r"^[A-Za-z0-9][A-Za-z0-9._~+-]*(?:/[A-Za-z0-9._~+-]+)+$"),
+    "maven": re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*:[A-Za-z0-9][A-Za-z0-9._-]*$"),
+    "rubygems": re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$"),
+    "packagist": re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"),
+    "nuget": re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$"),
 }
-_VERSION_RE = re.compile(r"^[<>=~^!*\s]{0,4}[A-Za-z0-9][A-Za-z0-9.*+!_<>=\s^~|,-]{0,79}$")
+_VERSION_RE = re.compile(r"^[<>=~^!*\s]{0,4}[A-Za-z0-9][A-Za-z0-9.*+!_<>=\s^~|,;\[\]()-]{0,119}$")
+
+
+def _normalize_cargo_requirement(value: str) -> str:
+    """Cargo's bare ``1.2`` means ``^1.2``; a full ``1.2.3`` is read as an exact pin."""
+    text = value.strip()
+    if not text or text in {"*", "latest"}:
+        return text
+    if text.startswith(("^", "~", ">", "<", "=", "!")) or "," in text or " " in text:
+        return text
+    if re.fullmatch(r"v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", text):
+        return text.lstrip("v") if text.startswith("v") else text
+    if re.fullmatch(r"v?\d+(?:\.\d+)?(?:\.(?:x|X|\*))?", text):
+        return "^" + text.lstrip("v")
+    return text
 
 _PYPI_COMPARATOR_RE = re.compile(r"^(==|>=|<=|~=|!=|>|<)\s*(.+)$")
 
@@ -218,10 +397,13 @@ def parse_package_string(text: str, default_ecosystem: str = "pypi") -> PackageR
                 raise InvalidPackage(f"cannot parse version constraint in {raw!r}")
             value, version = value[: match.start()].strip(), value[match.start():].strip()
     else:
-        # npm uses @ for versions, but scoped names also start with @
+        # every non-PyPI ecosystem uses @ before the version selector; npm
+        # scoped names also start with @, hence rfind()
         at = value.rfind("@")
         if at > 0:
             value, version = value[:at].strip(), value[at + 1:].strip() or None
+        if version is not None and ecosystem == "cargo":
+            version = _normalize_cargo_requirement(version) or None
 
     if not value:
         raise InvalidPackage(f"no package name in {raw!r}")
@@ -234,24 +416,52 @@ def parse_package_string(text: str, default_ecosystem: str = "pypi") -> PackageR
     return PackageRequest(ecosystem=ecosystem, name=value, version=version, raw=raw)
 
 
-def coerce_request(entry: Any, default_ecosystem: str = "pypi") -> PackageRequest:
+def coerce_request(
+    entry: Any,
+    default_ecosystem: str = "pypi",
+    *,
+    origin: str | None = None,
+    scope: str | None = None,
+) -> PackageRequest:
     if isinstance(entry, str):
-        return parse_package_string(entry, default_ecosystem)
+        request = parse_package_string(entry, default_ecosystem)
+        if origin or scope:
+            request = PackageRequest(
+                ecosystem=request.ecosystem,
+                name=request.name,
+                version=request.version,
+                raw=request.raw,
+                origin=origin,
+                scope=scope,
+            )
+        return request
     if isinstance(entry, Mapping):
         ecosystem_raw = str(entry.get("ecosystem") or entry.get("registry") or default_ecosystem)
         ecosystem = ECOSYSTEM_ALIASES.get(ecosystem_raw.strip().lower())
         if ecosystem is None:
-            raise InvalidPackage(f"unsupported ecosystem {ecosystem_raw!r} (use pypi or npm)")
+            raise InvalidPackage(
+                f"unsupported ecosystem {ecosystem_raw!r} (use pypi, npm, cargo, go, maven, "
+                "rubygems, packagist or nuget)"
+            )
         name = str(entry.get("name") or entry.get("package") or "").strip()
         version_value = entry.get("version")
         version = str(version_value).strip() if version_value not in (None, "") else None
+        if version is not None and ecosystem == "cargo":
+            version = _normalize_cargo_requirement(version) or None
         if not name:
             raise InvalidPackage("package object without a name")
         if not _NAME_RE[ecosystem].match(name):
             raise InvalidPackage(f"{name!r} is not a valid {REGISTRY_LABEL[ecosystem]} package name")
         if version is not None and not _VERSION_RE.match(version):
             raise InvalidPackage(f"{version!r} is not a usable version selector")
-        return PackageRequest(ecosystem=ecosystem, name=name, version=version, raw=str(entry))
+        return PackageRequest(
+            ecosystem=ecosystem,
+            name=name,
+            version=version,
+            raw=str(entry),
+            origin=origin,
+            scope=scope,
+        )
     raise InvalidPackage(f"unsupported package entry type: {type(entry).__name__}")
 
 
@@ -477,6 +687,1067 @@ def pick_highest_npm(versions: Iterable[str], selector: str) -> str | None:
     if not candidates:
         return None
     return max(candidates, key=lambda item: item[0])[1]
+
+
+# ---------------------------------------------------------------------------
+# loose version ordering + ranges for Maven, RubyGems, Packagist and NuGet
+# ---------------------------------------------------------------------------
+
+_VERSION_SPLIT_RE = re.compile(r"[.\-_+ ]+")
+_PRERELEASE_TEXT_RE = re.compile(
+    r"(?:^|[.\-_+])(alpha|beta|rc|pre|preview|dev|snapshot|nightly)(?:[.\-_]?\d+)*$", re.I
+)
+_RELEASE_WORDS = {"release", "final", "ga", "stable"}
+
+
+def loose_version_key(text: str) -> tuple[tuple[int, int, str], ...] | None:
+    """A forgiving version key: numeric chunks compare numerically, the rest
+    lexically, and a missing chunk counts as a released ``0``."""
+    value = (text or "").strip()
+    if not value:
+        return None
+    items: list[tuple[int, int, str]] = []
+    for part in _VERSION_SPLIT_RE.split(value.lower()):
+        if not part:
+            continue
+        if part in _RELEASE_WORDS:
+            # 2.0.0.RELEASE / 1.0.0.Final / 3.0-GA are plain releases
+            continue
+        match = re.match(r"^(\d+)(.*)$", part)
+        if match:
+            number, suffix = int(match.group(1)), match.group(2)
+            if not suffix or suffix in _RELEASE_WORDS:
+                items.append((1, number, ""))
+            else:
+                items.append((0, number, suffix))
+        else:
+            items.append((0, 0, part))
+    return tuple(items) or None
+
+
+@dataclass(frozen=True, slots=True)
+class LooseVersion:
+    raw: str
+    key: tuple[tuple[int, int, str], ...]
+
+    @classmethod
+    def parse(cls, text: str | None) -> LooseVersion | None:
+        key = loose_version_key(text or "")
+        return cls(str(text), key) if key else None
+
+    def _padded(self, width: int) -> tuple[Any, ...]:
+        return self.key + ((1, 0, ""),) * (width - len(self.key))
+
+    def compare(self, other: LooseVersion) -> int:
+        width = max(len(self.key), len(other.key))
+        mine, theirs = self._padded(width), other._padded(width)
+        return (mine > theirs) - (mine < theirs)
+
+    def __lt__(self, other: LooseVersion) -> bool:  # type: ignore[override]
+        return self.compare(other) < 0
+
+    def __le__(self, other: LooseVersion) -> bool:
+        return self.compare(other) <= 0
+
+    def __gt__(self, other: LooseVersion) -> bool:
+        return self.compare(other) > 0
+
+    def __ge__(self, other: LooseVersion) -> bool:
+        return self.compare(other) >= 0
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, LooseVersion) and self.compare(other) == 0
+
+    def __hash__(self) -> int:
+        return hash(self.key)
+
+
+def is_prerelease_version(text: str) -> bool:
+    return bool(_PRERELEASE_TEXT_RE.search((text or "").strip()))
+
+
+_TOKEN_RE = re.compile(r"(?:~>|\^|~|>=|<=|==|!=|>|<|=)\s*[^\s,]+|[^\s,]+")
+
+
+def _caret_upper(parts: list[int]) -> str:
+    major = parts[0]
+    minor = parts[1] if len(parts) > 1 else 0
+    if major > 0 or len(parts) == 1:
+        return f"{major + 1}.0.0"
+    if minor > 0 or len(parts) == 2:
+        return f"0.{minor + 1}.0"
+    return f"0.0.{(parts[2] if len(parts) > 2 else 0) + 1}"
+
+
+def _loose_token_ok(token: str, current: LooseVersion) -> bool:
+    token = re.sub(r"\s+", "", token)
+    if token in {"", "*", "x", "X"}:
+        return True
+    if token.startswith("~>"):
+        body = token[2:]
+        target = LooseVersion.parse(body)
+        if target is None:
+            return False
+        parts = [int(number) for number in re.findall(r"\d+", body)]
+        if not parts:
+            return True
+        upper = LooseVersion.parse(
+            f"{parts[0]}.{parts[1] + 1}.0" if len(parts) >= 3 else f"{parts[0] + 1}.0.0"
+        )
+        return current.compare(target) >= 0 and (upper is None or current.compare(upper) < 0)
+    if token.startswith("^"):
+        body = token[1:]
+        target = LooseVersion.parse(body)
+        parts = [int(number) for number in re.findall(r"\d+", body)]
+        if target is None or not parts:
+            return False
+        upper = LooseVersion.parse(_caret_upper(parts))
+        return current.compare(target) >= 0 and (upper is None or current.compare(upper) < 0)
+    if token.startswith("~"):
+        body = token[1:]
+        target = LooseVersion.parse(body)
+        parts = [int(number) for number in re.findall(r"\d+", body)]
+        if target is None or not parts:
+            return False
+        upper = LooseVersion.parse(
+            f"{parts[0]}.{parts[1] + 1}.0" if len(parts) >= 2 else f"{parts[0] + 1}.0.0"
+        )
+        return current.compare(target) >= 0 and (upper is None or current.compare(upper) < 0)
+    if "*" in token or re.search(r"[xX]$", token):
+        prefix = [part for part in re.split(r"\.", token.lstrip("v")) if part.lower() not in {"x", "*"}]
+        key = loose_version_key(".".join(prefix))
+        if key is None:
+            return True
+        return current.key[: len(key)] == key
+
+    match = re.match(r"^(>=|<=|==|!=|>|<|=)(.+)$", token)
+    if match:
+        operator, body = match.group(1), match.group(2)
+        target = LooseVersion.parse(body)
+        if target is None:
+            return False
+        comparison = current.compare(target)
+        if operator == ">=":
+            return comparison >= 0
+        if operator == "<=":
+            return comparison <= 0
+        if operator == ">":
+            return comparison > 0
+        if operator == "<":
+            return comparison < 0
+        if operator == "!=":
+            return comparison != 0
+        return comparison == 0
+
+    target = LooseVersion.parse(token)
+    return target is not None and current.compare(target) == 0
+
+
+def _bracket_range_ok(chunk: str, current: LooseVersion) -> bool:
+    low_inclusive = chunk.startswith("[")
+    high_inclusive = chunk.endswith("]")
+    inner = chunk[1:-1].strip()
+    if "," not in inner:
+        target = LooseVersion.parse(inner)
+        return target is not None and current.compare(target) == 0
+    low_text, _, high_text = inner.partition(",")
+    low_text, high_text = low_text.strip(), high_text.strip()
+    if low_text:
+        target = LooseVersion.parse(low_text)
+        if target is None:
+            return False
+        comparison = current.compare(target)
+        if comparison < 0 or (comparison == 0 and not low_inclusive):
+            return False
+    if high_text:
+        target = LooseVersion.parse(high_text)
+        if target is None:
+            return False
+        comparison = current.compare(target)
+        if comparison > 0 or (comparison == 0 and not high_inclusive):
+            return False
+    return True
+
+
+def loose_satisfies(version: str, selector: str) -> bool:
+    """Evaluate Maven/NuGet bracket ranges, Ruby ``~>``, Composer ``^ ~ *``
+    and plain comparator lists against a loose version."""
+    current = LooseVersion.parse(version)
+    if current is None:
+        return False
+    text = (selector or "").strip()
+    if text in {"", "*", "latest", "x", "X"}:
+        return True
+    if text.startswith(("[", "(")):
+        ranges = re.findall(r"[\[(]\s*[^\])]*[\])]", text)
+        if ranges:
+            return any(_bracket_range_ok(chunk, current) for chunk in ranges)
+        return False
+    for group in re.split(r"\s*\|\|?\s*", text):
+        group = group.strip()
+        if not group:
+            continue
+        tokens = _TOKEN_RE.findall(group)
+        if tokens and all(_loose_token_ok(token, current) for token in tokens):
+            return True
+    return False
+
+
+def pick_highest_loose(versions: Iterable[str], selector: str) -> str | None:
+    selector_text = (selector or "").strip()
+    allow_prerelease = is_prerelease_version(selector_text) or "*" in selector_text
+    candidates: list[tuple[LooseVersion, str]] = []
+    for raw in versions:
+        if not allow_prerelease and is_prerelease_version(raw):
+            continue
+        parsed = LooseVersion.parse(raw)
+        if parsed is None or not loose_satisfies(raw, selector_text):
+            continue
+        candidates.append((parsed, raw))
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: item[0])[1]
+
+
+# ---------------------------------------------------------------------------
+# dependency manifests
+# ---------------------------------------------------------------------------
+
+MANIFEST_FORMATS = (
+    "package.json",
+    "package-lock.json",
+    "requirements.txt",
+    "pyproject.toml",
+    "Cargo.toml",
+    "go.mod",
+    "pom.xml",
+    "Gemfile",
+    "composer.json",
+)
+
+MANIFEST_ECOSYSTEM = {
+    "package.json": "npm",
+    "package-lock.json": "npm",
+    "requirements.txt": "pypi",
+    "pyproject.toml": "pypi",
+    "Cargo.toml": "cargo",
+    "go.mod": "go",
+    "pom.xml": "maven",
+    "Gemfile": "rubygems",
+    "composer.json": "packagist",
+}
+
+_MANIFEST_ALIASES = {
+    "package.json": "package.json",
+    "packagejson": "package.json",
+    "npm": "package.json",
+    "package-lock.json": "package-lock.json",
+    "packagelock": "package-lock.json",
+    "package-lock": "package-lock.json",
+    "npm-shrinkwrap.json": "package-lock.json",
+    "shrinkwrap": "package-lock.json",
+    "lock": "package-lock.json",
+    "requirements.txt": "requirements.txt",
+    "requirements": "requirements.txt",
+    "requirements-*.txt": "requirements.txt",
+    "pip": "requirements.txt",
+    "pyproject.toml": "pyproject.toml",
+    "pyproject": "pyproject.toml",
+    "cargo.toml": "Cargo.toml",
+    "cargo": "Cargo.toml",
+    "go.mod": "go.mod",
+    "gomod": "go.mod",
+    "pom.xml": "pom.xml",
+    "pom": "pom.xml",
+    "maven": "pom.xml",
+    "gemfile": "Gemfile",
+    "gem": "Gemfile",
+    "rubygems": "Gemfile",
+    "composer.json": "composer.json",
+    "composer": "composer.json",
+    "packagist": "composer.json",
+}
+
+SCOPE_RANK = {
+    "runtime": 5,
+    "build": 4,
+    "optional": 3,
+    "peer": 2,
+    "dev": 1,
+    "indirect": 0,
+}
+
+_DEV_GROUP_RE = re.compile(
+    r"(dev|test|tests|testing|lint|linter|typing|type|docs?|ci|coverage|bench|benchmark|quality|style)",
+    re.I,
+)
+
+
+@dataclass(slots=True)
+class ManifestDependency:
+    ecosystem: str
+    name: str
+    version: str | None = None
+    scope: str = "runtime"
+    raw: str | None = None
+
+
+@dataclass(slots=True)
+class ManifestResult:
+    source: str
+    format: str | None = None
+    dependencies: list[ManifestDependency] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    skipped: list[dict[str, str]] = field(default_factory=list)
+    requested_url: str | None = None
+    url: str | None = None
+    error: str | None = None
+    size_bytes: int = 0
+
+    def to_summary(self) -> dict[str, Any]:
+        return {
+            "source": self.source,
+            "format": self.format,
+            "url": self.url,
+            "requested_url": self.requested_url,
+            "packages_read": len(self.dependencies),
+            "pscopes": {
+                scope: sum(1 for dep in self.dependencies if dep.scope == scope)
+                for scope in sorted({dep.scope for dep in self.dependencies})
+            },
+            "skipped_count": len(self.skipped),
+            "skipped": self.skipped[:50],
+            "warnings": self.warnings,
+            "error": self.error,
+        }
+
+
+class _ManifestCollector:
+    """Collects verified dependencies, de-duplicating and tracking skips."""
+
+    def __init__(self, ecosystem: str, include_dev: bool = True) -> None:
+        self.ecosystem = ecosystem
+        self.include_dev = include_dev
+        self.items: dict[str, ManifestDependency] = {}
+        self.skipped: list[dict[str, str]] = []
+
+    def skip(self, raw: str, reason: str) -> None:
+        if len(self.skipped) < 200:
+            self.skipped.append({"entry": raw.strip()[:300], "reason": reason})
+
+    def add(
+        self, name: str, version: str | None, scope: str = "runtime", raw: str | None = None
+    ) -> None:
+        name = (name or "").strip().strip('"').strip("'")
+        if not name:
+            self.skip(raw or "", "empty package name")
+            return
+        if scope == "dev" and not self.include_dev:
+            return
+        if not _NAME_RE[self.ecosystem].match(name):
+            self.skip(raw or name, f"{name!r} is not a valid {REGISTRY_LABEL[self.ecosystem]} name")
+            return
+        if version is not None:
+            version = str(version).strip().strip('"').strip("'")
+            if not version or version.lower() in {"latest", "*", "x"}:
+                version = None
+        if version is not None and self.ecosystem == "cargo":
+            version = _normalize_cargo_requirement(version) or None
+        if version is not None and not _VERSION_RE.match(version):
+            self.skip(raw or f"{name}@{version}", f"{version!r} is not a usable version selector")
+            return
+        key = f"{canonical_package_name(self.ecosystem, name)}@{version or 'latest'}"
+        existing = self.items.get(key)
+        if existing is not None:
+            if SCOPE_RANK.get(scope, 0) > SCOPE_RANK.get(existing.scope, 0):
+                existing.scope = scope
+            return
+        self.items[key] = ManifestDependency(
+            ecosystem=self.ecosystem,
+            name=name,
+            version=version,
+            scope=scope,
+            raw=raw,
+        )
+
+    def add_pypi_spec(self, spec: str, scope: str = "runtime") -> None:
+        text = spec.strip()
+        if not text:
+            return
+        try:
+            request = parse_package_string(f"pypi:{text}")
+        except InvalidPackage as exc:
+            self.skip(text, str(exc))
+            return
+        self.add(request.name, request.version, scope, raw=text)
+
+
+def detect_manifest_format(text: str, filename: str | None = None) -> str | None:
+    """Detect the manifest format from a filename hint and then the content."""
+    if filename:
+        base = unquote(filename).strip().split("?")[0].rstrip("/")
+        base = base.rsplit("/", 1)[-1]
+        lowered = base.lower()
+        if lowered in {"package-lock.json", "npm-shrinkwrap.json"}:
+            return "package-lock.json"
+        if lowered == "package.json":
+            return "package.json"
+        if lowered == "pyproject.toml":
+            return "pyproject.toml"
+        if lowered == "cargo.toml":
+            return "Cargo.toml"
+        if lowered == "cargo.lock":
+            return None
+        if lowered == "go.mod":
+            return "go.mod"
+        if lowered == "pom.xml":
+            return "pom.xml"
+        if lowered == "gemfile":
+            return "Gemfile"
+        if lowered == "composer.json":
+            return "composer.json"
+        if lowered.startswith("requirements") and lowered.endswith(".txt"):
+            return "requirements.txt"
+
+    body = (text or "").lstrip("\ufeff").strip()
+    if not body:
+        return None
+    if body.startswith("{"):
+        try:
+            data = json.loads(body)
+        except ValueError:
+            return None
+        if not isinstance(data, dict):
+            return None
+        if "lockfileVersion" in data or isinstance(data.get("packages"), dict):
+            return "package-lock.json"
+        if "require" in data or "require-dev" in data or "autoload" in data:
+            return "composer.json"
+        return "package.json"
+    if body.startswith("<"):
+        return "pom.xml"
+    if re.search(r"^\s*\[(?:project|build-system|tool\.[A-Za-z0-9_.-]+)\]", body, re.M):
+        return "pyproject.toml"
+    if re.search(
+        r"^\s*\[(?:package|workspace|dependencies|dev-dependencies|build-dependencies|"
+        r"features|target\.[^\]]*)\]",
+        body,
+        re.M,
+    ):
+        return "Cargo.toml"
+    if re.search(r"^\s*require\s*\(", body, re.M) or re.match(r"^\s*module\s+\S+", body):
+        return "go.mod"
+    if re.search(r"^\s*gem\s+['\"]", body, re.M) or re.search(r"^\s*source\s+['\"]https://rubygems\.org", body, re.M):
+        return "Gemfile"
+    return "requirements.txt"
+
+
+def _logical_lines(text: str) -> Iterable[str]:
+    buffer = ""
+    for line in (text or "").splitlines():
+        if line.rstrip().endswith("\\"):
+            buffer += line.rstrip()[:-1] + " "
+            continue
+        yield buffer + line
+        buffer = ""
+    if buffer:
+        yield buffer
+
+
+def _dev_group(name: str) -> bool:
+    return bool(_DEV_GROUP_RE.search(name or ""))
+
+
+def _parse_package_json(text: str, collector: _ManifestCollector) -> None:
+    data = json.loads(text.lstrip("\ufeff"))
+    if not isinstance(data, dict):
+        raise ValueError("package.json must contain a JSON object")
+    for section, scope in (
+        ("dependencies", "runtime"),
+        ("devDependencies", "dev"),
+        ("optionalDependencies", "optional"),
+        ("peerDependencies", "peer"),
+    ):
+        block = data.get(section)
+        if not isinstance(block, dict):
+            continue
+        if scope == "dev" and not collector.include_dev:
+            continue
+        for name, value in block.items():
+            if not isinstance(value, str):
+                collector.skip(f"{name}: {value!r}", "version is not a string")
+                continue
+            spec = value.strip()
+            raw = f"{name}@{spec}"
+            if spec.startswith("npm:"):
+                alias = spec[4:]
+                at = alias.rfind("@")
+                if at > 0:
+                    collector.add(alias[:at], alias[at + 1:], scope, raw=raw)
+                else:
+                    collector.add(alias, None, scope, raw=raw)
+                continue
+            if re.match(r"^(?:git\+|git:|github:|https?:|file:|link:|portal:|workspace:|patch:)", spec):
+                collector.skip(raw, "non-registry dependency (git, file, workspace or URL)")
+                continue
+            collector.add(name, spec or None, scope, raw=raw)
+
+
+def _lock_path_name(path: str) -> str | None:
+    marker = "node_modules/"
+    index = path.rfind(marker)
+    if index < 0:
+        return None
+    return path[index + len(marker):] or None
+
+
+def _parse_package_lock(text: str, collector: _ManifestCollector) -> None:
+    data = json.loads(text.lstrip("\ufeff"))
+    if not isinstance(data, dict):
+        raise ValueError("package-lock.json must contain a JSON object")
+    packages = data.get("packages")
+    if isinstance(packages, dict):
+        for path, document in packages.items():
+            if not path or not isinstance(document, dict):
+                continue
+            if document.get("link") or document.get("extraneous"):
+                continue
+            name = _lock_path_name(path)
+            if not name:
+                continue
+            if document.get("dev"):
+                scope = "dev"
+            elif document.get("optional"):
+                scope = "optional"
+            elif document.get("peer"):
+                scope = "peer"
+            else:
+                scope = "runtime"
+            collector.add(name, document.get("version"), scope, raw=path)
+        return
+
+    dependencies = data.get("dependencies")
+    if isinstance(dependencies, dict):
+        _walk_lock_v1(dependencies, collector)
+        return
+    raise ValueError("package-lock.json has neither a 'packages' nor a 'dependencies' section")
+
+
+def _walk_lock_v1(dependencies: Mapping[str, Any], collector: _ManifestCollector) -> None:
+    for name, document in dependencies.items():
+        if not isinstance(document, dict):
+            continue
+        scope = "dev" if document.get("dev") else "runtime"
+        if scope != "dev" or collector.include_dev:
+            collector.add(name, document.get("version"), scope, raw=name)
+        nested = document.get("dependencies")
+        if isinstance(nested, dict):
+            _walk_lock_v1(nested, collector)
+
+
+def _parse_requirements(text: str, collector: _ManifestCollector) -> None:
+    for raw_line in _logical_lines(text):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("-"):
+            option = line.split()[0]
+            collector.skip(line, f"pip option {option} is not an installable package")
+            continue
+        spec = re.sub(r"\s+#.*$", "", line).strip()
+        if not spec:
+            continue
+        if ";" in spec:
+            spec = spec.split(";", 1)[0].strip()
+        spec = re.sub(r"--hash[=\s]+\S+", "", spec).strip()
+        if not spec:
+            continue
+        if " @ " in spec:
+            collector.add(spec.split(" @ ", 1)[0], None, "runtime", raw=line)
+            continue
+        spec = re.sub(r"\[[^\]]*\]", "", spec)
+        spec = spec.replace("===", "==", 1)
+        collector.add_pypi_spec(spec, "runtime")
+
+
+def _poetry_constraint_to_pep440(value: Any) -> str | None:
+    if isinstance(value, list):
+        value = value[0] if value else None
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text in {"*", "latest"}:
+        return None
+    text = text.split("||")[0].strip()
+    if text.startswith("^") or text.startswith("~"):
+        body = text[1:]
+        parts = [int(number) for number in re.findall(r"\d+", body)]
+        if not parts:
+            return None
+        if text.startswith("^"):
+            upper = _caret_upper(parts)
+        elif len(parts) >= 2:
+            upper = f"{parts[0]}.{parts[1] + 1}.0"
+        else:
+            upper = f"{parts[0] + 1}.0.0"
+        return f">={body},<{upper}"
+    if re.fullmatch(r"\d+(?:\.\d+){0,2}(?:\.\*)?", text):
+        return f"=={text}" if text.endswith("*") else f"=={text}"
+    return text.replace(" ", ",")
+
+
+def _parse_pyproject(text: str, collector: _ManifestCollector) -> None:
+    data = tomllib.loads(text.lstrip("\ufeff"))
+    project = data.get("project") or {}
+    if isinstance(project, dict):
+        for spec in project.get("dependencies") or []:
+            if isinstance(spec, str):
+                collector.add_pypi_spec(_strip_pep508(spec), "runtime")
+        extras = project.get("optional-dependencies") or {}
+        if isinstance(extras, dict):
+            for group, specs in extras.items():
+                if not collector.include_dev and _dev_group(str(group)):
+                    continue
+                for spec in specs or []:
+                    if isinstance(spec, str):
+                        collector.add_pypi_spec(_strip_pep508(spec), "optional")
+
+    poetry = (data.get("tool") or {}).get("poetry") if isinstance(data.get("tool"), dict) else None
+    if isinstance(poetry, dict):
+        _add_poetry_table(poetry.get("dependencies"), collector, "runtime")
+        if collector.include_dev:
+            _add_poetry_table(poetry.get("dev-dependencies"), collector, "dev")
+        groups = poetry.get("group") or {}
+        if isinstance(groups, dict):
+            for group, block in groups.items():
+                if not collector.include_dev and _dev_group(str(group)):
+                    continue
+                if isinstance(block, dict):
+                    _add_poetry_table(block.get("dependencies"), collector, "dev")
+
+    if not collector.items and not collector.skipped:
+        collector.skip("pyproject.toml", "no PEP 621 or Poetry dependencies were found")
+
+
+def _strip_pep508(spec: str) -> str:
+    text = spec.strip()
+    if ";" in text:
+        text = text.split(";", 1)[0].strip()
+    text = re.sub(r"\[[^\]]*\]", "", text)
+    if " @ " in text:
+        return text.split(" @ ", 1)[0].strip()
+    return text
+
+
+def _add_poetry_table(table: Any, collector: _ManifestCollector, scope: str) -> None:
+    if not isinstance(table, dict):
+        return
+    for name, value in table.items():
+        if str(name).strip().lower() == "python":
+            continue
+        if isinstance(value, Mapping):
+            if value.get("git") or value.get("path") or value.get("url"):
+                collector.skip(f"{name} = {value}", "Poetry dependency from git/path/url, not PyPI")
+                continue
+            version = _poetry_constraint_to_pep440(value.get("version"))
+        else:
+            version = _poetry_constraint_to_pep440(value)
+        collector.add(str(name), version, scope, raw=f"{name} = {value}")
+
+
+def _parse_cargo_toml(text: str, collector: _ManifestCollector) -> None:
+    data = tomllib.loads(text.lstrip("\ufeff"))
+    workspace = data.get("workspace") or {}
+    workspace_dependencies = workspace.get("dependencies") if isinstance(workspace, dict) else None
+
+    def add_table(table: Any, scope: str) -> None:
+        if not isinstance(table, dict):
+            return
+        for name, value in table.items():
+            if str(name).strip().lower() == "cargo" and isinstance(value, str):
+                continue
+            _add_cargo_dependency(name, value, scope, collector, workspace_dependencies)
+
+    for section, scope in (
+        ("dependencies", "runtime"),
+        ("dev-dependencies", "dev"),
+        ("build-dependencies", "build"),
+    ):
+        add_table(data.get(section), scope)
+
+    targets = data.get("target")
+    if isinstance(targets, dict):
+        for block in targets.values():
+            if not isinstance(block, dict):
+                continue
+            for section, scope in (
+                ("dependencies", "runtime"),
+                ("dev-dependencies", "dev"),
+                ("build-dependencies", "build"),
+            ):
+                add_table(block.get(section), scope)
+
+
+def _add_cargo_dependency(
+    name: str,
+    value: Any,
+    scope: str,
+    collector: _ManifestCollector,
+    workspace_dependencies: Any,
+) -> None:
+    package_name = name
+    version: str | None = None
+    if isinstance(value, str):
+        version = value
+    elif isinstance(value, Mapping):
+        package_name = str(value.get("package") or name)
+        if value.get("version") is not None:
+            version = str(value["version"])
+        elif value.get("workspace") is True and isinstance(workspace_dependencies, Mapping):
+            inherited = workspace_dependencies.get(name)
+            if isinstance(inherited, Mapping):
+                version = str(inherited.get("version") or "") or None
+            elif isinstance(inherited, str):
+                version = inherited
+            if version:
+                collector.add(package_name, version, scope, raw=f"{name} (workspace)")
+            else:
+                collector.skip(f"{name} = {value}", "workspace dependency without a version")
+            return
+    else:
+        collector.skip(f"{name} = {value!r}", "unsupported Cargo dependency value")
+        return
+
+    if not version and isinstance(value, Mapping) and (value.get("git") or value.get("path") or value.get("url")):
+        collector.skip(
+            f"{name} = {value}",
+            "Cargo dependency from git/path/url without a crates.io version",
+        )
+        return
+    collector.add(package_name, version or None, scope, raw=f"{name} = {value}")
+
+
+def _parse_go_mod(text: str, collector: _ManifestCollector) -> None:
+    in_block = False
+    for line in (text or "").splitlines():
+        stripped = line.split("//", 1)[0].strip()
+        comment = line.split("//", 1)[1].strip() if "//" in line else ""
+        if not stripped:
+            continue
+        if re.match(r"^require\s*\(\s*$", stripped):
+            in_block = True
+            continue
+        if in_block and stripped == ")":
+            in_block = False
+            continue
+        if in_block:
+            spec = stripped
+        elif stripped.startswith("require "):
+            spec = stripped[len("require "):].strip()
+        else:
+            continue
+        parts = spec.replace('"', " ").split()
+        if len(parts) < 2:
+            collector.skip(line.strip(), "go.mod require without a version")
+            continue
+        module, version = parts[0], parts[1]
+        scope = "indirect" if "indirect" in comment else "runtime"
+        collector.add(module, version, scope, raw=f"{module} {version}")
+
+
+def _local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def _xml_children(element: Any, name: str) -> list[Any]:
+    return [child for child in element if _local_name(child.tag) == name]
+
+
+def _xml_value(element: Any, name: str) -> str | None:
+    for child in element:
+        if _local_name(child.tag) == name and child.text and child.text.strip():
+            return child.text.strip()
+    return None
+
+
+def _substitute_properties(value: str, properties: Mapping[str, str]) -> str:
+    def replace(match: re.Match[str]) -> str:
+        key = match.group(1).strip()
+        return properties.get(key, match.group(0))
+
+    return re.sub(r"\$\{([^}]+)\}", replace, value)
+
+
+def _parse_pom(text: str, collector: _ManifestCollector) -> None:
+    root = ET.fromstring(text.lstrip("\ufeff").strip())
+    properties: dict[str, str] = {}
+    for block in _xml_children(root, "properties"):
+        for child in block:
+            if child.text and child.text.strip():
+                properties[_local_name(child.tag)] = child.text.strip()
+    for block in _xml_children(root, "parent"):
+        for child in block:
+            if child.text and child.text.strip():
+                properties.setdefault(f"project.parent.{_local_name(child.tag)}", child.text.strip())
+
+    dependencies: list[Any] = []
+    for block in [child for child in root if _local_name(child.tag) == "dependencies"]:
+        dependencies.extend(_xml_children(block, "dependency"))
+
+    for dependency in dependencies:
+        group = _xml_value(dependency, "groupId") or ""
+        artifact = _xml_value(dependency, "artifactId") or ""
+        version = _xml_value(dependency, "version")
+        scope_value = (_xml_value(dependency, "scope") or "compile").lower()
+        optional = (_xml_value(dependency, "optional") or "").lower() == "true"
+        dep_type = (_xml_value(dependency, "type") or "jar").lower()
+        group = _substitute_properties(group, properties)
+        artifact = _substitute_properties(artifact, properties)
+        version = _substitute_properties(version, properties) if version else None
+        label = f"{group}:{artifact}:{version or ''}"
+        if "${" in group or "${" in artifact:
+            collector.skip(label, "unresolved Maven property in groupId/artifactId")
+            continue
+        if dep_type == "pom":
+            collector.skip(label, "POM/BOM import, not an installable dependency")
+            continue
+        if scope_value in {"test", "provided", "system"}:
+            dep_scope = "dev" if scope_value == "test" else "build"
+        elif optional:
+            dep_scope = "optional"
+        else:
+            dep_scope = "runtime"
+        if version is None or "${" in version:
+            collector.skip(label, "version is managed by a parent POM or property outside this file")
+            continue
+        collector.add(f"{group}:{artifact}", version, dep_scope, raw=label)
+
+
+def _parse_gemfile(text: str, collector: _ManifestCollector) -> None:
+    group_depth = 0
+    for raw_line in _logical_lines(text):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if re.match(r"^group\b.*\bdo\s*$", line):
+            group_depth += 1
+            continue
+        if line == "end" and group_depth:
+            group_depth -= 1
+            continue
+        match = re.match(r"^gem\s+([\"'])([^\"']+)\1(.*)$", line)
+        if not match:
+            continue
+        name, rest = match.group(2), match.group(3)
+        inline_group = re.search(r"group:\s*(?:\[|:)?\s*:?([A-Za-z_,:\s]+)", rest)
+        scope = "dev" if group_depth or (
+            inline_group and _dev_group(inline_group.group(1))
+        ) else "runtime"
+        if scope == "dev" and not collector.include_dev:
+            continue
+        if re.search(r"\b(?:git|github|gist|path|branch|ref|tag):", rest):
+            collector.skip(f"{name}{rest}", "Gemfile dependency fetched from git/path, not rubygems.org")
+            continue
+        specs = [
+            value
+            for value in re.findall(r",\s*[\"']([^\"']+)[\"']", rest)
+            if re.match(r"^[<>=~^!*\d]", value.strip())
+        ]
+        version = ", ".join(spec.strip() for spec in specs) or None
+        collector.add(name, version, scope, raw=f"gem {name} {rest}".strip())
+
+
+def _parse_composer_json(text: str, collector: _ManifestCollector) -> None:
+    data = json.loads(text.lstrip("\ufeff"))
+    if not isinstance(data, dict):
+        raise ValueError("composer.json must contain a JSON object")
+    for section, scope in (("require", "runtime"), ("require-dev", "dev")):
+        block = data.get(section)
+        if not isinstance(block, dict):
+            continue
+        if scope == "dev" and not collector.include_dev:
+            continue
+        for name, constraint in block.items():
+            label = f"{name}: {constraint}"
+            if not _NAME_RE["packagist"].match(str(name)):
+                collector.skip(label, "platform requirement (php, ext-*, lib-*), not a Packagist package")
+                continue
+            if not isinstance(constraint, str):
+                collector.skip(label, "constraint is not a string")
+                continue
+            value = constraint.strip()
+            if value.startswith("dev-") or "dev-" in value.replace(" ", ""):
+                collector.skip(label, "branch requirement (dev-*), which has no release to audit")
+                continue
+            collector.add(str(name), value or None, scope, raw=label)
+
+
+def parse_manifest_text(
+    text: str,
+    manifest_format: str = "auto",
+    include_dev: bool = True,
+    *,
+    source: str = "manifest_text",
+    filename: str | None = None,
+    url: str | None = None,
+    requested_url: str | None = None,
+) -> ManifestResult:
+    """Parse a dependency manifest into auditable dependencies."""
+    result = ManifestResult(
+        source=source,
+        requested_url=requested_url,
+        url=url,
+        size_bytes=len(text.encode("utf-8")) if isinstance(text, str) else 0,
+    )
+    body = (text or "").lstrip("\ufeff")
+    if not body.strip():
+        result.error = "the manifest is empty"
+        return result
+
+    requested = (manifest_format or "auto").strip()
+    if requested.lower() in {"", "auto"}:
+        detected = detect_manifest_format(body, filename=filename or url)
+    else:
+        detected = _MANIFEST_ALIASES.get(requested.lower(), requested)
+        if detected not in MANIFEST_FORMATS:
+            result.error = (
+                f"unsupported manifest_format {requested!r} (use auto, "
+                + ", ".join(MANIFEST_FORMATS)
+                + ")"
+            )
+            return result
+    if detected is None:
+        result.error = "could not detect the manifest format; set manifest_format explicitly"
+        return result
+    result.format = detected
+
+    collector = _ManifestCollector(MANIFEST_ECOSYSTEM[detected], include_dev)
+    parser = {
+        "package.json": _parse_package_json,
+        "package-lock.json": _parse_package_lock,
+        "requirements.txt": _parse_requirements,
+        "pyproject.toml": _parse_pyproject,
+        "Cargo.toml": _parse_cargo_toml,
+        "go.mod": _parse_go_mod,
+        "pom.xml": _parse_pom,
+        "Gemfile": _parse_gemfile,
+        "composer.json": _parse_composer_json,
+    }[detected]
+
+    try:
+        parser(body, collector)
+    except (ValueError, tomllib.TOMLDecodeError, ET.ParseError) as exc:
+        result.error = f"could not parse {detected}: {type(exc).__name__}: {exc}"
+        return result
+
+    result.dependencies = list(collector.items.values())
+    result.skipped = collector.skipped
+    if not result.dependencies:
+        result.warnings.append(
+            f"no dependencies were read from the {detected}"
+            + (" (see skipped entries)" if result.skipped else "")
+        )
+    return result
+
+
+def merge_package_sources(
+    packages_entries: Any,
+    default_ecosystem: str = "pypi",
+    manifests: Sequence[ManifestResult] = (),
+) -> tuple[list[PackageRequest], list[InvalidEntry], list[str], list[ManifestResult]]:
+    """Merge the explicit ``packages`` list with every manifest source.
+
+    Duplicates are removed by ecosystem/name/version selector (first wins) and
+    the whole set is capped at ``MAX_PACKAGES``.
+    """
+    requests, invalid, warnings = normalize_packages(
+        [] if packages_entries is None else packages_entries, default_ecosystem
+    )
+    by_key = {request.key: request for request in requests}
+
+    for manifest in manifests:
+        origin = manifest.source
+        if manifest.requested_url:
+            origin = f"{manifest.source}:{manifest.requested_url}"
+        for dependency in manifest.dependencies:
+            request = PackageRequest(
+                ecosystem=dependency.ecosystem,
+                name=dependency.name,
+                version=dependency.version,
+                raw=dependency.raw,
+                origin=origin,
+                scope=dependency.scope,
+            )
+            existing = by_key.get(request.key)
+            if existing is not None:
+                warnings.append(
+                    f"duplicate dependency skipped: {request.ecosystem}:{request.name}"
+                    f"@{request.version or 'latest'} (already requested)"
+                )
+                continue
+            by_key[request.key] = request
+            requests.append(request)
+
+    if len(requests) > MAX_PACKAGES:
+        warnings.append(
+            f"only the first {MAX_PACKAGES} packages were audited ({len(requests)} were provided)"
+        )
+        requests = requests[:MAX_PACKAGES]
+        by_key = {request.key: request for request in requests}
+
+    return requests, invalid, warnings, list(manifests)
+
+
+def normalize_manifest_url(url: str) -> str:
+    """Turn GitHub/GitLab ``blob`` pages into raw file URLs."""
+    text = (url or "").strip()
+    github = re.match(
+        r"^https?://(?:www\.)?github\.com/([^/]+)/([^/]+)/blob/([^?#]+)", text, re.I
+    )
+    if github:
+        return (
+            "https://raw.githubusercontent.com/"
+            f"{github.group(1)}/{github.group(2)}/{github.group(3)}"
+        )
+    gitlab = re.match(
+        r"^https?://(?:www\.)?gitlab\.com/(.+?)/-/blob/([^?#]+)", text, re.I
+    )
+    if gitlab:
+        return f"https://gitlab.com/{gitlab.group(1)}/-/raw/{gitlab.group(2)}"
+    return text
+
+
+def is_safe_manifest_url(url: str) -> tuple[bool, str | None]:
+    """Reject non-HTTP and private/loopback/link-local targets (SSRF guard)."""
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"}:
+        return False, "only http and https URLs are allowed"
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return False, "the URL has no host"
+    blocked_names = {
+        "localhost",
+        "localhost.localdomain",
+        "metadata",
+        "metadata.google.internal",
+        "instance-data",
+    }
+    if host in blocked_names or host.endswith((".local", ".internal", ".localhost", ".home.arpa")):
+        return False, "private, loopback and metadata hosts are not allowed"
+    try:
+        address = ip_address(host)
+    except ValueError:
+        return True, None
+    if (
+        address.is_private
+        or address.is_loopback
+        or address.is_link_local
+        or address.is_reserved
+        or address.is_multicast
+        or address.is_unspecified
+    ):
+        return False, "private, loopback and link-local addresses are not allowed"
+    return True, None
 
 
 # ---------------------------------------------------------------------------
@@ -780,6 +2051,9 @@ class HttpConfig:
     backoff_base: float = 0.4
     max_retry_wait: float = 5.0
     max_connections: int = 8
+    # crates.io asks clients to stay at or below one request per second.
+    crates_min_interval: float = 1.0
+    max_document_bytes: int = MAX_MANIFEST_BYTES
 
 
 @dataclass(slots=True)
@@ -826,6 +2100,8 @@ class HttpClient:
         self._github_token = github_token
         self._client: httpx.AsyncClient | None = None
         self._semaphore = asyncio.Semaphore(self.config.max_connections)
+        self._throttle_lock = asyncio.Lock()
+        self._throttle_until = 0.0
 
     async def __aenter__(self) -> HttpClient:
         self._client = httpx.AsyncClient(
@@ -884,6 +2160,64 @@ class HttpClient:
         short_timeout: bool = False,
         attempts: int | None = None,
     ) -> HttpResult:
+        return await self._request(
+            method,
+            url,
+            json_body=json_body,
+            extra_headers=extra_headers,
+            github=github,
+            anonymous=anonymous,
+            short_timeout=short_timeout,
+            attempts=attempts,
+            parse="json",
+        )
+
+    async def request_text(
+        self,
+        method: str,
+        url: str,
+        *,
+        extra_headers: Mapping[str, str] | None = None,
+        short_timeout: bool = False,
+        attempts: int | None = None,
+    ) -> HttpResult:
+        """Fetch a plain-text document (XML, TOML, go.mod, @v/list)."""
+        headers: dict[str, str] = {"Accept": "*/*"}
+        if extra_headers:
+            headers.update(extra_headers)
+        return await self._request(
+            method,
+            url,
+            extra_headers=headers,
+            short_timeout=short_timeout,
+            attempts=attempts,
+            parse="text",
+        )
+
+    async def _throttle(self, url: str) -> None:
+        host = urlparse(url).netloc.lower()
+        interval = self.config.crates_min_interval if host.endswith("crates.io") else 0.0
+        if interval <= 0:
+            return
+        async with self._throttle_lock:
+            wait = self._throttle_until - time.monotonic()
+            if wait > 0:
+                await self._sleep(wait)
+            self._throttle_until = time.monotonic() + interval
+
+    async def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        json_body: Any = None,
+        extra_headers: Mapping[str, str] | None = None,
+        github: bool = False,
+        anonymous: bool = False,
+        short_timeout: bool = False,
+        attempts: int | None = None,
+        parse: str = "json",
+    ) -> HttpResult:
         if self._client is None:
             raise RuntimeError("HttpClient must be used as an async context manager")
         max_attempts = attempts or self.config.attempts
@@ -899,6 +2233,7 @@ class HttpClient:
 
         for attempt in range(1, max_attempts + 1):
             async with self._semaphore:
+                await self._throttle(url)
                 try:
                     response = await self._client.request(
                         method,
@@ -925,6 +2260,27 @@ class HttpClient:
                     status_code = response.status_code
                     elapsed = int((time.monotonic() - started) * 1000)
                     if status_code == 200:
+                        if parse == "text" and len(response.content) > self.config.max_document_bytes:
+                            return HttpResult(
+                                status="error",
+                                http_status=status_code,
+                                url=url,
+                                error=(
+                                    "response is larger than "
+                                    f"{self.config.max_document_bytes} bytes"
+                                ),
+                                elapsed_ms=elapsed,
+                                attempts=attempt,
+                            )
+                        if parse == "text":
+                            return HttpResult(
+                                status="ok",
+                                http_status=status_code,
+                                data=response.text,
+                                url=url,
+                                elapsed_ms=elapsed,
+                                attempts=attempt,
+                            )
                         try:
                             payload = response.json()
                         except ValueError as exc:
@@ -1028,12 +2384,35 @@ class PackageMetadata:
     repository_url: str | None = None
     deprecated: str | None = None
     dist_tags: dict[str, str] = field(default_factory=dict)
+    version_licenses: dict[str, str] = field(default_factory=dict)
+    total_downloads: int | None = None
+    recent_downloads: int | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @property
     def registry_url(self) -> str:
-        if self.ecosystem == "pypi":
-            return f"https://pypi.org/project/{self.name}/"
-        return f"https://www.npmjs.com/package/{self.name}"
+        return registry_page_url(self.ecosystem, self.name)
+
+
+def registry_page_url(ecosystem: str, name: str) -> str:
+    if ecosystem == "pypi":
+        return f"https://pypi.org/project/{name}/"
+    if ecosystem == "npm":
+        return f"https://www.npmjs.com/package/{name}"
+    if ecosystem == "cargo":
+        return f"https://crates.io/crates/{name}"
+    if ecosystem == "go":
+        return f"https://pkg.go.dev/{name}"
+    if ecosystem == "maven":
+        group, _, artifact = name.partition(":")
+        return f"https://central.sonatype.com/artifact/{group}/{artifact}"
+    if ecosystem == "rubygems":
+        return f"https://rubygems.org/gems/{name}"
+    if ecosystem == "packagist":
+        return f"https://packagist.org/packages/{name}"
+    if ecosystem == "nuget":
+        return f"https://www.nuget.org/packages/{name}"
+    return f"https://www.google.com/search?q={quote(name)}+package"
 
 
 def parse_pypi_payload(name: str, payload: Mapping[str, Any]) -> PackageMetadata:
@@ -1184,9 +2563,567 @@ def parse_github_repo(url: str | None) -> tuple[str, str] | None:
 
 
 # ---------------------------------------------------------------------------
-# vulnerabilities
+# crates.io
 # ---------------------------------------------------------------------------
 
+
+def parse_cargo_payload(name: str, payload: Mapping[str, Any]) -> PackageMetadata:
+    crate = payload.get("crate") or {}
+    versions: list[str] = []
+    release_times: dict[str, datetime] = {}
+    yanked: set[str] = set()
+    licenses: dict[str, str] = {}
+
+    for entry in payload.get("versions") or []:
+        if not isinstance(entry, Mapping):
+            continue
+        number = entry.get("num")
+        if not number:
+            continue
+        number = str(number)
+        if number not in versions:
+            versions.append(number)
+        moment = parse_datetime(entry.get("created_at"))
+        if moment:
+            release_times[number] = moment
+        if entry.get("yanked"):
+            yanked.add(number)
+        license_text = entry.get("license")
+        if isinstance(license_text, str) and license_text.strip():
+            licenses[number] = license_text.strip()
+
+    latest = (
+        crate.get("max_stable_version")
+        or crate.get("max_version")
+        or crate.get("newest_version")
+        or crate.get("default_version")
+    )
+    first_release = (
+        min(release_times.values()) if release_times else parse_datetime(crate.get("created_at"))
+    )
+    latest_release = release_times.get(latest) if latest else None
+    if latest_release is None and release_times:
+        latest_release = max(release_times.values())
+    repository = crate.get("repository")
+    return PackageMetadata(
+        ecosystem="cargo",
+        name=str(crate.get("name") or name),
+        latest_version=latest,
+        versions=versions,
+        first_release_at=first_release,
+        latest_release_at=latest_release,
+        release_times=release_times,
+        yanked_versions=yanked,
+        license_raw=licenses.get(latest) or next(iter(licenses.values()), None),
+        version_licenses=licenses,
+        summary=crate.get("description") or None,
+        homepage=crate.get("homepage") or None,
+        project_urls={"repository": str(repository)} if repository else {},
+        repository_url=str(repository) if repository else None,
+        deprecated=(
+            "the whole crate is yanked on crates.io" if crate.get("yanked") else None
+        ),
+        total_downloads=crate.get("downloads") if isinstance(crate.get("downloads"), int) else None,
+        recent_downloads=crate.get("recent_downloads")
+        if isinstance(crate.get("recent_downloads"), int)
+        else None,
+        extra={"num_versions": crate.get("num_versions")},
+    )
+
+
+def parse_cargo_version_payload(payload: Mapping[str, Any]) -> dict[str, Any]:
+    version = payload.get("version") or {}
+    return {
+        "num": str(version.get("num") or "") or None,
+        "license": version.get("license") or None,
+        "created_at": parse_datetime(version.get("created_at")),
+        "yanked": bool(version.get("yanked")),
+        "repository": version.get("repository") or None,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Go module proxy
+# ---------------------------------------------------------------------------
+
+
+def escape_go_module_path(value: str) -> str:
+    """Uppercase letters become ``!`` + lowercase, per the Go module proxy spec."""
+    out: list[str] = []
+    for char in value:
+        out.append("!" + char.lower() if char.isupper() else char)
+    return "".join(out)
+
+
+def parse_go_version_list(text: str) -> list[str]:
+    versions: list[str] = []
+    for line in (text or "").splitlines():
+        value = line.strip()
+        if value and not value.startswith("#") and value not in versions:
+            versions.append(value)
+    return versions
+
+
+def parse_go_info(payload: Any) -> tuple[str | None, datetime | None]:
+    if not isinstance(payload, Mapping):
+        return None, None
+    return (
+        str(payload.get("Version") or "") or None,
+        parse_datetime(payload.get("Time")),
+    )
+
+
+def go_repository_url(module: str) -> str | None:
+    """Best-effort source repository for a module path (GitHub is preferred so
+    the repository signals and license work)."""
+    parts = module.strip("/").split("/")
+    if len(parts) >= 3 and parts[0].lower() in {"github.com", "gitlab.com"}:
+        return f"https://{parts[0].lower()}/{parts[1]}/{parts[2]}"
+    if module.startswith("golang.org/x/") and len(parts) >= 3:
+        return f"https://github.com/golang/{parts[-1]}"
+    match = re.match(r"^gopkg\.in/([^./]+)(?:\.v\d+)?$", module)
+    if match:
+        return f"https://github.com/go-{match.group(1)}/{match.group(1)}"
+    return None
+
+
+def parse_go_module(
+    module: str,
+    versions: Sequence[str],
+    latest_version: str | None,
+    latest_release_at: datetime | None,
+    release_times: Mapping[str, datetime],
+) -> PackageMetadata:
+    times = dict(release_times)
+    first_release = min(times.values()) if times else None
+    return PackageMetadata(
+        ecosystem="go",
+        name=module,
+        latest_version=latest_version,
+        versions=list(versions),
+        first_release_at=first_release,
+        latest_release_at=latest_release_at or (max(times.values()) if times else None),
+        release_times=times,
+        repository_url=go_repository_url(module),
+        summary=f"Go module {module}",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Maven Central
+# ---------------------------------------------------------------------------
+
+
+def parse_maven_metadata(text: str) -> dict[str, Any]:
+    root = ET.fromstring(text.lstrip("\ufeff").strip())
+    versions: list[str] = []
+    latest: str | None = None
+    release: str | None = None
+    last_updated: datetime | None = None
+    for child in root:
+        if _local_name(child.tag) != "versioning":
+            continue
+        for item in child:
+            tag = _local_name(item.tag)
+            if tag == "latest" and item.text:
+                latest = item.text.strip()
+            elif tag == "release" and item.text:
+                release = item.text.strip()
+            elif tag == "lastUpdated" and item.text:
+                last_updated = parse_datetime(item.text.strip())
+            elif tag == "versions":
+                for version in item:
+                    if version.text and version.text.strip():
+                        versions.append(version.text.strip())
+    return {
+        "versions": versions,
+        "latest": latest,
+        "release": release,
+        "last_updated": last_updated,
+    }
+
+
+def parse_pom_metadata(text: str) -> dict[str, Any]:
+    root = ET.fromstring(text.lstrip("\ufeff").strip())
+    meta: dict[str, Any] = {
+        "name": None,
+        "description": None,
+        "url": None,
+        "licenses": [],
+        "scm_url": None,
+        "parent": None,
+    }
+    for child in root:
+        tag = _local_name(child.tag)
+        if tag == "name" and child.text:
+            meta["name"] = child.text.strip()
+        elif tag == "description" and child.text:
+            meta["description"] = child.text.strip()
+        elif tag == "url" and child.text:
+            meta["url"] = child.text.strip()
+        elif tag == "licenses":
+            for license_element in child:
+                name = _xml_value(license_element, "name")
+                if name:
+                    meta["licenses"].append(name)
+        elif tag == "scm":
+            meta["scm_url"] = _xml_value(child, "url") or _xml_value(child, "connection")
+        elif tag == "parent":
+            meta["parent"] = {
+                "group": _xml_value(child, "groupId"),
+                "artifact": _xml_value(child, "artifactId"),
+                "version": _xml_value(child, "version"),
+            }
+    return meta
+
+
+def maven_pom_url(group: str, artifact: str, version: str) -> str:
+    group_path = group.replace(".", "/")
+    return (
+        "https://repo1.maven.org/maven2/"
+        f"{group_path}/{artifact}/{version}/{artifact}-{version}.pom"
+    )
+
+
+def maven_search_url(group: str, artifact: str) -> str:
+    return (
+        "https://search.maven.org/solrsearch/select?q="
+        + quote(f"g:{group} AND a:{artifact}")
+        + "&rows=1&wt=json"
+    )
+
+
+def scm_repository_url(value: str | None) -> str | None:
+    """Turn ``scm:git:git://github.com/o/r.git`` and friends into an https URL."""
+    if not value:
+        return None
+    text = value.strip()
+    for prefix in ("scm:git:", "scm:svn:", "scm:"):
+        if text.startswith(prefix):
+            text = text[len(prefix):]
+            break
+    text = text.strip()
+    if text.startswith("git@"):
+        host, _, path = text[4:].partition(":")
+        text = f"https://{host}/{path}"
+    if text.startswith("git://"):
+        text = "https://" + text[len("git://"):]
+    if text.startswith("ssh://"):
+        text = "https://" + text[len("ssh://"):].split("@")[-1]
+    text = re.sub(r"\.git$", "", text)
+    if not text.startswith("http"):
+        return None
+    return text
+
+
+# ---------------------------------------------------------------------------
+# RubyGems
+# ---------------------------------------------------------------------------
+
+
+def parse_rubygems_payload(
+    name: str,
+    gem_payload: Mapping[str, Any],
+    versions_payload: Sequence[Any],
+) -> PackageMetadata:
+    gem = gem_payload or {}
+    versions: list[str] = []
+    release_times: dict[str, datetime] = {}
+    licenses: dict[str, str] = {}
+    for entry in versions_payload or []:
+        if not isinstance(entry, Mapping):
+            continue
+        number = entry.get("number")
+        if not number:
+            continue
+        number = str(number)
+        if number not in versions:
+            versions.append(number)
+        moment = parse_datetime(entry.get("created_at"))
+        if moment and (number not in release_times or moment < release_times[number]):
+            release_times[number] = moment
+        license_value = entry.get("licenses")
+        if isinstance(license_value, list) and license_value:
+            licenses.setdefault(number, " OR ".join(str(item) for item in license_value))
+
+    latest = str(gem.get("version") or "") or (versions[0] if versions else None)
+    first_release = min(release_times.values()) if release_times else None
+    latest_release = release_times.get(latest) if latest else None
+    if latest_release is None and release_times:
+        latest_release = max(release_times.values())
+    license_list = gem.get("licenses") or []
+    metadata = gem.get("metadata") or {}
+    source_uri = gem.get("source_code_uri") or (
+        metadata.get("source_code_uri") if isinstance(metadata, Mapping) else None
+    )
+    repository = parse_github_repo(str(source_uri)) if source_uri else None
+    repository_url = f"https://github.com/{repository[0]}/{repository[1]}" if repository else (
+        str(source_uri) if source_uri else None
+    )
+    return PackageMetadata(
+        ecosystem="rubygems",
+        name=str(gem.get("name") or name),
+        latest_version=latest,
+        versions=versions,
+        first_release_at=first_release,
+        latest_release_at=latest_release,
+        release_times=release_times,
+        license_raw=(" OR ".join(str(item) for item in license_list) if license_list else None),
+        version_licenses=licenses,
+        summary=gem.get("info") or None,
+        homepage=gem.get("homepage_uri") or None,
+        project_urls={"source": repository_url} if repository_url else {},
+        repository_url=repository_url,
+        total_downloads=gem.get("downloads") if isinstance(gem.get("downloads"), int) else None,
+        extra={"version_downloads": gem.get("version_downloads")},
+    )
+
+
+# ---------------------------------------------------------------------------
+# Packagist
+# ---------------------------------------------------------------------------
+
+
+def parse_packagist_payload(
+    name: str,
+    p2_payload: Mapping[str, Any],
+    package_payload: Mapping[str, Any],
+) -> PackageMetadata:
+    entries: list[Any] = []
+    packages = (p2_payload or {}).get("packages") or {}
+    if isinstance(packages, Mapping):
+        for key, value in packages.items():
+            if str(key).lower() == name.lower():
+                entries = list(value or [])
+                break
+
+    # composer p2 is minified: an entry only carries fields that changed.
+    merged: list[dict[str, Any]] = []
+    current: dict[str, Any] = {}
+    for entry in entries:
+        if not isinstance(entry, Mapping):
+            continue
+        current = {**current, **entry}
+        merged.append(current)
+
+    versions: list[str] = []
+    release_times: dict[str, datetime] = {}
+    licenses: dict[str, str] = {}
+    repository: str | None = None
+    for entry in merged:
+        version = str(entry.get("version") or "")
+        if version.startswith("v") and version[1:2].isdigit():
+            # Composer keeps the tag spelling (v8.2.1); OSV and composer.json use 8.2.1.
+            version = version[1:]
+        if not version or version.startswith("dev-"):
+            continue
+        if version not in versions:
+            versions.append(version)
+        moment = parse_datetime(entry.get("time") or entry.get("published-time"))
+        if moment:
+            release_times[version] = moment
+        license_value = entry.get("license")
+        if isinstance(license_value, list) and license_value:
+            licenses.setdefault(version, " OR ".join(str(item) for item in license_value))
+        elif isinstance(license_value, str) and license_value:
+            licenses.setdefault(version, license_value)
+        if repository is None:
+            source = entry.get("source")
+            if isinstance(source, Mapping) and source.get("url"):
+                repository = str(source["url"])
+
+    package = (package_payload or {}).get("package") or {}
+    downloads = package.get("downloads") or {}
+    monthly = downloads.get("monthly") if isinstance(downloads, Mapping) else None
+    latest = versions[0] if versions else None
+    if versions:
+        parsed = [(LooseVersion.parse(version), version) for version in versions]
+        parsed = [(item, version) for item, version in parsed if item is not None]
+        if parsed:
+            latest = max(parsed, key=lambda item: item[0])[1]
+    first_release = parse_datetime(package.get("time")) or (
+        min(release_times.values()) if release_times else None
+    )
+    latest_release = release_times.get(latest) if latest else None
+    if latest_release is None and release_times:
+        latest_release = max(release_times.values())
+    abandoned = package.get("abandoned")
+    deprecated = None
+    if abandoned:
+        deprecated = (
+            f"abandoned; use {abandoned} instead" if isinstance(abandoned, str) else "abandoned by its maintainer"
+        )
+    repository_url = str(package.get("repository") or repository or "") or None
+    if repository_url:
+        repository_url = re.sub(r"\.git$", "", repository_url)
+    weekly = int(round(monthly / 30 * 7)) if isinstance(monthly, (int, float)) and monthly > 0 else None
+    return PackageMetadata(
+        ecosystem="packagist",
+        name=str(package.get("name") or name),
+        latest_version=latest,
+        versions=versions,
+        first_release_at=first_release,
+        latest_release_at=latest_release,
+        release_times=release_times,
+        license_raw=licenses.get(latest or "") or next(iter(licenses.values()), None),
+        version_licenses=licenses,
+        summary=package.get("description") or None,
+        homepage=str(package.get("repository") or "") or None,
+        project_urls={"repository": repository_url} if repository_url else {},
+        repository_url=repository_url,
+        deprecated=deprecated,
+        total_downloads=downloads.get("total")
+        if isinstance(downloads, Mapping) and isinstance(downloads.get("total"), int)
+        else None,
+        recent_downloads=weekly,
+        extra={
+            "github_stars": package.get("github_stars"),
+            "favers": package.get("favers"),
+            "monthly_downloads": monthly,
+        },
+    )
+
+
+# ---------------------------------------------------------------------------
+# NuGet
+# ---------------------------------------------------------------------------
+
+
+def nuget_registration_entries(
+    index: Mapping[str, Any] | None,
+) -> tuple[list[Mapping[str, Any]], list[str]]:
+    entries: list[Mapping[str, Any]] = []
+    pending: list[str] = []
+    for page in (index or {}).get("items") or []:
+        if not isinstance(page, Mapping):
+            continue
+        inline = page.get("items")
+        if isinstance(inline, list):
+            for item in inline:
+                catalog = (item or {}).get("catalogEntry") if isinstance(item, Mapping) else None
+                if isinstance(catalog, Mapping):
+                    entries.append(catalog)
+        elif page.get("@id"):
+            pending.append(str(page["@id"]))
+    return entries, pending
+
+
+def parse_nuget_payload(
+    name: str,
+    search_payload: Mapping[str, Any],
+    catalog_entries: Sequence[Mapping[str, Any]],
+    nuspec: Mapping[str, Any] | None = None,
+    flat_versions: Sequence[str] | None = None,
+) -> PackageMetadata:
+    data = (search_payload or {}).get("data") or []
+    item = data[0] if data and isinstance(data[0], Mapping) else {}
+    versions: list[str] = []
+    release_times: dict[str, datetime] = {}
+    licenses: dict[str, str] = {}
+    deprecated: str | None = None
+
+    for catalog in catalog_entries:
+        version = str(catalog.get("version") or "")
+        if not version:
+            continue
+        if version not in versions:
+            versions.append(version)
+        moment = parse_datetime(catalog.get("published"))
+        if moment and moment.year >= 2000:
+            release_times[version] = moment
+        expression = catalog.get("licenseExpression")
+        if expression:
+            licenses[version] = str(expression)
+        deprecation = catalog.get("deprecation")
+        if isinstance(deprecation, Mapping):
+            alternate = deprecation.get("alternatePackage") or {}
+            target = alternate.get("id") if isinstance(alternate, Mapping) else None
+            deprecated = (
+                f"deprecated; use {target} instead" if target else "deprecated by its publisher"
+            )
+
+    if flat_versions:
+        versions = [str(version) for version in flat_versions]
+    elif not versions:
+        for entry in item.get("versions") or []:
+            if isinstance(entry, Mapping) and entry.get("version"):
+                versions.append(str(entry["version"]))
+
+    latest = str(item.get("version") or "") or None
+    if versions:
+        stable = [version for version in versions if not is_prerelease_version(version)]
+        pool = [(LooseVersion.parse(version), version) for version in (stable or versions)]
+        pool = [(parsed, version) for parsed, version in pool if parsed is not None]
+        if pool:
+            latest = max(pool, key=lambda entry: entry[0])[1]
+
+    nuspec = nuspec or {}
+    license_value = nuspec.get("license") or licenses.get(latest or "")
+    repository_url = nuspec.get("repository") or None
+    first_release = min(release_times.values()) if release_times else None
+    latest_release = release_times.get(latest) if latest else None
+    if latest_release is None and release_times:
+        latest_release = max(release_times.values())
+    return PackageMetadata(
+        ecosystem="nuget",
+        name=str(item.get("id") or name),
+        latest_version=latest,
+        versions=versions,
+        first_release_at=first_release,
+        latest_release_at=latest_release,
+        release_times=release_times,
+        license_expression=license_value if license_value and " " not in str(license_value) else None,
+        license_raw=str(license_value) if license_value else None,
+        version_licenses=licenses,
+        summary=item.get("description") or nuspec.get("description") or None,
+        homepage=item.get("projectUrl") or nuspec.get("project_url") or None,
+        project_urls={"repository": repository_url} if repository_url else {},
+        repository_url=repository_url,
+        deprecated=deprecated,
+        total_downloads=item.get("totalDownloads")
+        if isinstance(item.get("totalDownloads"), int)
+        else None,
+        extra={"verified": item.get("verified")},
+    )
+
+
+def parse_nuspec(text: str) -> dict[str, Any]:
+    root = ET.fromstring(text.lstrip("\ufeff").strip())
+    metadata = None
+    for child in root:
+        if _local_name(child.tag) == "metadata":
+            metadata = child
+            break
+    if metadata is None:
+        return {}
+    license_value = None
+    license_element = None
+    repository = None
+    repository_element = None
+    for child in metadata:
+        tag = _local_name(child.tag)
+        if tag == "license":
+            license_element = child
+            license_value = (child.text or "").strip() or None
+        elif tag == "licenseUrl" and license_value is None:
+            license_value = (child.text or "").strip() or None
+        elif tag == "repository":
+            repository_element = child
+            repository = child.get("url")
+    if license_element is not None and license_element.get("type") == "expression":
+        license_value = license_value or None
+    return {
+        "license": license_value,
+        "repository": repository,
+        "description": _xml_value(metadata, "description"),
+        "project_url": _xml_value(metadata, "projectUrl"),
+        "repository_commit": repository_element.get("commit") if repository_element is not None else None,
+    }
+
+
+# ---------------------------------------------------------------------------
+# vulnerabilities
+# ---------------------------------------------------------------------------
 
 @dataclass(slots=True)
 class Vulnerability:
@@ -1196,6 +3133,10 @@ class Vulnerability:
     cvss_score: float | None = None
     summary: str | None = None
     fixed_versions: list[str] = field(default_factory=list)
+    # One entry per source record (GHSA / PYSEC / RUSTSEC ...). A merged
+    # advisory needs the highest of the per-record fixes: the lowest fix of one
+    # record may still be affected by another.
+    fixed_version_sets: list[list[str]] = field(default_factory=list)
     published: datetime | None = None
     url: str | None = None
 
@@ -1255,11 +3196,14 @@ def parse_osv_vulnerabilities(
                     severity = derived
 
         fixed: list[str] = []
+        expected_ecosystem = OSV_ECOSYSTEM.get(ecosystem, ecosystem)
         for affected in raw.get("affected") or []:
             pkg = affected.get("package") or {}
-            if str(pkg.get("ecosystem", "")).lower() != ecosystem.lower():
+            if str(pkg.get("ecosystem", "")).lower() != expected_ecosystem.lower():
                 continue
-            if normalize_pypi_name(str(pkg.get("name", ""))) != normalize_pypi_name(package_name):
+            if canonical_package_name(ecosystem, str(pkg.get("name", ""))) != canonical_package_name(
+                ecosystem, package_name
+            ):
                 continue
             for rng in affected.get("ranges") or []:
                 for event in rng.get("events") or []:
@@ -1305,8 +3249,11 @@ def parse_osv_vulnerabilities(
         scores = [m.cvss_score for m in members if m.cvss_score is not None]
         if scores:
             primary.cvss_score = max(scores)
-        fixed = sorted({version for member in members for version in member.fixed_versions})
-        primary.fixed_versions = fixed
+        fixed_sets = [
+            sorted(set(member.fixed_versions)) for member in members if member.fixed_versions
+        ]
+        primary.fixed_versions = sorted({version for chunk in fixed_sets for version in chunk})
+        primary.fixed_version_sets = fixed_sets
         aliases = {alias for member in members for alias in (*member.aliases, member.id)}
         aliases.discard(primary.id)
         primary.aliases = sorted(aliases)
@@ -1343,33 +3290,56 @@ def pick_update_target(
     """
     if not vulnerabilities:
         return None
+
     def parse(version: str):
-        return Version(version) if ecosystem == "pypi" and _is_pep440(version) else parse_semver(version)
+        if ecosystem in LOOSE_ECOSYSTEMS:
+            return LooseVersion.parse(version)
+        if ecosystem == "pypi":
+            return Version(version) if _is_pep440(version) else None
+        return parse_semver(version)
+
+    def normalise(version: str) -> str:
+        if ecosystem == "go":
+            return version[1:] if version.startswith("v") else version
+        return version
 
     current = parse(resolved_version)
     candidates: list[str] = []
     for vuln in vulnerabilities:
-        higher = []
-        for fixed in vuln.fixed_versions:
-            parsed = parse(fixed)
-            if parsed is None:
-                continue
-            if current is None or parsed > current:
-                higher.append((parsed, fixed))
-        if higher:
-            candidates.append(min(higher, key=lambda item: item[0])[1])
+        version_sets = vuln.fixed_version_sets or (
+            [vuln.fixed_versions] if vuln.fixed_versions else []
+        )
+        per_record: list[str] = []
+        for version_set in version_sets:
+            higher = []
+            for fixed in version_set:
+                parsed = parse(fixed)
+                if parsed is None:
+                    continue
+                if current is None or parsed > current:
+                    higher.append((parsed, fixed))
+            if higher:
+                per_record.append(min(higher, key=lambda item: item[0])[1])
+        if per_record:
+            # One issue can be described by several records: the highest of
+            # their fixes is the one that clears all of them.
+            candidates.append(
+                max(per_record, key=lambda value: parse(value) or current)
+            )
     if not candidates:
         return None
     parsed_candidates = [(parse(candidate), candidate) for candidate in candidates]
-    parsed_candidates = [(p, c) for p, c in parsed_candidates if p is not None]
+    parsed_candidates = [(item, candidate) for item, candidate in parsed_candidates if item is not None]
     if not parsed_candidates:
         return None
     target = max(parsed_candidates, key=lambda item: item[0])[1]
 
     if not published_versions:
         return target
-    if target in published_versions:
-        return target
+    wanted = normalise(target)
+    for published in published_versions:
+        if normalise(published) == wanted:
+            return published
     published = [(parse(version), version) for version in published_versions]
     published = [(parsed, version) for parsed, version in published if parsed is not None]
     target_parsed = parse(target)
@@ -1410,8 +3380,9 @@ class Resolution:
 def resolve_version(metadata: PackageMetadata, requested: str | None) -> Resolution:
     if not requested or requested.lower() == "latest":
         return Resolution(version=metadata.latest_version, is_latest=True)
-    if metadata.ecosystem == "npm":
-        tag = metadata.dist_tags.get(requested)
+
+    if metadata.ecosystem in {"npm", "cargo"}:
+        tag = metadata.dist_tags.get(requested) if metadata.ecosystem == "npm" else None
         if tag:
             return Resolution(version=tag, is_latest=tag == metadata.latest_version)
         if requested in metadata.versions:
@@ -1424,7 +3395,47 @@ def resolve_version(metadata: PackageMetadata, requested: str | None) -> Resolut
         return Resolution(
             version=None,
             is_latest=False,
-            error=f"no published npm version satisfies {requested!r}",
+            error=(
+                f"no published {REGISTRY_LABEL[metadata.ecosystem]} version satisfies "
+                f"{requested!r}"
+            ),
+        )
+
+    if metadata.ecosystem == "go":
+        wanted = requested.lstrip("v")
+        for version in metadata.versions:
+            if version.lstrip("v") == wanted:
+                return Resolution(
+                    version=version, is_latest=version == metadata.latest_version
+                )
+        if metadata.latest_version and metadata.latest_version.lstrip("v") == wanted:
+            return Resolution(version=metadata.latest_version, is_latest=True)
+        return Resolution(
+            version=None,
+            is_latest=False,
+            error=(
+                f"go module version {requested!r} is not published on the Go module proxy; "
+                "Go requires an exact tagged version (for example v1.9.1)"
+            ),
+        )
+
+    if metadata.ecosystem in LOOSE_ECOSYSTEMS:
+        wanted = requested.lstrip("v")
+        for version in metadata.versions:
+            if version == requested or version.lstrip("v") == wanted:
+                return Resolution(
+                    version=version, is_latest=version == metadata.latest_version
+                )
+        match = pick_highest_loose(metadata.versions, requested)
+        if match:
+            return Resolution(version=match, is_latest=match == metadata.latest_version)
+        return Resolution(
+            version=None,
+            is_latest=False,
+            error=(
+                f"no published {REGISTRY_LABEL[metadata.ecosystem]} version satisfies "
+                f"{requested!r}"
+            ),
         )
 
     # PyPI
@@ -1515,13 +3526,15 @@ def _levenshtein_within(left: str, right: str, limit: int = 2) -> int | None:
 def find_typosquat_target(name: str, ecosystem: str) -> tuple[str, int] | None:
     lowered = name.lower()
     candidates = POPULAR_PACKAGES.get(ecosystem, ())
-    if lowered in candidates:
+    lowered_candidates = {candidate.lower() for candidate in candidates}
+    if lowered in lowered_candidates:
         return None
     for candidate in candidates:
-        if lowered.replace("-", "").replace("_", "") == candidate.replace("-", "").replace("_", ""):
+        lowered_candidate = candidate.lower()
+        if lowered.replace("-", "").replace("_", "") == lowered_candidate.replace("-", "").replace("_", ""):
             continue
-        limit = 1 if len(candidate) < 8 else 2
-        distance = _levenshtein_within(lowered, candidate, limit)
+        limit = 1 if len(lowered_candidate) < 8 else 2
+        distance = _levenshtein_within(lowered, lowered_candidate, limit)
         if distance is not None and distance > 0:
             return candidate, distance
     return None
@@ -1947,22 +3960,295 @@ class PackageAuditor:
                     )
             return None, result
 
-        url = f"https://registry.npmjs.org/{quote(request.name, safe='@')}"
-        result = await self._http.request_json("GET", url)
-        if result.ok and isinstance(result.data, Mapping):
-            try:
-                return parse_npm_payload(request.name, result.data), result
-            except Exception as exc:
-                result = HttpResult(
-                    status="error",
-                    http_status=result.http_status,
-                    url=url,
-                    error=f"unparseable npm metadata: {exc}",
-                    elapsed_ms=result.elapsed_ms,
+        if request.ecosystem == "npm":
+            url = f"https://registry.npmjs.org/{quote(request.name, safe='@')}"
+            result = await self._http.request_json("GET", url)
+            if result.ok and isinstance(result.data, Mapping):
+                try:
+                    return parse_npm_payload(request.name, result.data), result
+                except Exception as exc:
+                    result = HttpResult(
+                        status="error",
+                        http_status=result.http_status,
+                        url=url,
+                        error=f"unparseable npm metadata: {exc}",
+                        elapsed_ms=result.elapsed_ms,
+                    )
+            return None, result
+
+        if request.ecosystem == "cargo":
+            url = f"https://crates.io/api/v1/crates/{quote(request.name)}"
+            result = await self._http.request_json("GET", url)
+            if result.ok and isinstance(result.data, Mapping):
+                try:
+                    return parse_cargo_payload(request.name, result.data), result
+                except Exception as exc:
+                    result = HttpResult(
+                        status="error",
+                        http_status=result.http_status,
+                        url=url,
+                        error=f"unparseable crates.io metadata: {exc}",
+                        elapsed_ms=result.elapsed_ms,
+                    )
+            return None, result
+
+        if request.ecosystem == "go":
+            return await self._fetch_go(request)
+        if request.ecosystem == "maven":
+            return await self._fetch_maven(request)
+        if request.ecosystem == "rubygems":
+            return await self._fetch_rubygems(request)
+        if request.ecosystem == "packagist":
+            return await self._fetch_packagist(request)
+        if request.ecosystem == "nuget":
+            return await self._fetch_nuget(request)
+
+        return None, HttpResult(
+            status="error",
+            error=f"unsupported ecosystem {request.ecosystem!r}",
+        )
+
+    async def _fetch_go(self, request: PackageRequest) -> tuple[PackageMetadata | None, HttpResult]:
+        escaped = escape_go_module_path(request.name)
+        list_url = f"https://proxy.golang.org/{escaped}/@v/list"
+        latest_url = f"https://proxy.golang.org/{escaped}/@latest"
+        list_result, latest_result = await asyncio.gather(
+            self._http.request_text("GET", list_url, attempts=2),
+            self._http.request_json("GET", latest_url, attempts=2),
+        )
+        if not list_result.ok and not latest_result.ok:
+            if list_result.http_status == 404 or latest_result.http_status == 404:
+                primary = HttpResult(
+                    status="not_found",
+                    http_status=404,
+                    url=list_url,
+                    error="module not found",
+                    elapsed_ms=list_result.elapsed_ms + latest_result.elapsed_ms,
                 )
-        return None, result
+            else:
+                primary = latest_result if list_result.status == "not_found" else list_result
+            return None, primary
+
+        versions = parse_go_version_list(
+            list_result.data if isinstance(list_result.data, str) else ""
+        )
+        latest_version, latest_time = parse_go_info(latest_result.data)
+        if latest_version and latest_version not in versions:
+            versions.append(latest_version)
+        release_times: dict[str, datetime] = {}
+        if latest_version and latest_time:
+            release_times[latest_version] = latest_time
+
+        earliest = self._earliest_go_version(versions)
+        if earliest:
+            info_url = (
+                f"https://proxy.golang.org/{escaped}/@v/"
+                f"{escape_go_module_path(earliest)}.info"
+            )
+            info_result = await self._http.request_json("GET", info_url, attempts=1)
+            version_at, time_at = parse_go_info(info_result.data)
+            if time_at:
+                release_times[version_at or earliest] = time_at
+
+        metadata = parse_go_module(
+            request.name,
+            versions,
+            latest_version or (versions[0] if versions else None),
+            latest_time,
+            release_times,
+        )
+        return metadata, (list_result if list_result.ok else latest_result)
+
+    @staticmethod
+    def _earliest_go_version(versions: Sequence[str]) -> str | None:
+        parsed = [(parse_semver(version), version) for version in versions]
+        parsed = [(item, version) for item, version in parsed if item is not None]
+        if not parsed:
+            return None
+        return min(parsed, key=lambda entry: entry[0])[1]
+
+    async def _fetch_maven(self, request: PackageRequest) -> tuple[PackageMetadata | None, HttpResult]:
+        group, _, artifact = request.name.partition(":")
+        group_path = group.replace(".", "/")
+        metadata_url = (
+            f"https://repo1.maven.org/maven2/{group_path}/{artifact}/maven-metadata.xml"
+        )
+        result = await self._http.request_text("GET", metadata_url)
+        if not result.ok:
+            return None, result
+        try:
+            parsed = parse_maven_metadata(result.data if isinstance(result.data, str) else "")
+        except ET.ParseError as exc:
+            return None, HttpResult(
+                status="error",
+                http_status=result.http_status,
+                url=metadata_url,
+                error=f"unparseable maven-metadata.xml: {exc}",
+                elapsed_ms=result.elapsed_ms,
+            )
+
+        versions = parsed["versions"]
+        latest = parsed["release"] or parsed["latest"] or (versions[-1] if versions else None)
+        latest_release = parsed["last_updated"]
+
+        solr_url = maven_search_url(group, artifact)
+        solr = await self._http.request_json(
+            "GET", solr_url, short_timeout=True, attempts=1
+        )
+        version_count = None
+        if solr.ok and isinstance(solr.data, Mapping):
+            docs = ((solr.data.get("response") or {}).get("docs") or [])
+            if docs and isinstance(docs[0], Mapping):
+                version_count = docs[0].get("versionCount")
+                stamp = docs[0].get("timestamp")
+                if isinstance(stamp, (int, float)) and stamp > 0:
+                    latest_release = datetime.fromtimestamp(stamp / 1000, tz=UTC)
+                if docs[0].get("latestVersion") and not latest:
+                    latest = str(docs[0]["latestVersion"])
+
+        metadata = PackageMetadata(
+            ecosystem="maven",
+            name=request.name,
+            latest_version=latest,
+            versions=versions,
+            latest_release_at=latest_release,
+            summary=None,
+            extra={"version_count": version_count, "solr_status": solr.status},
+        )
+        return metadata, result
+
+    async def _fetch_rubygems(self, request: PackageRequest) -> tuple[PackageMetadata | None, HttpResult]:
+        name = request.name
+        gem_url = f"https://rubygems.org/api/v1/gems/{quote(name)}.json"
+        versions_url = f"https://rubygems.org/api/v1/versions/{quote(name)}.json"
+        gem_result = await self._http.request_json("GET", gem_url)
+        if not gem_result.ok:
+            return None, gem_result
+        versions_result = await self._http.request_json(
+            "GET", versions_url, short_timeout=True, attempts=2
+        )
+        payload = gem_result.data if isinstance(gem_result.data, Mapping) else {}
+        versions_payload = (
+            versions_result.data
+            if versions_result.ok and isinstance(versions_result.data, list)
+            else []
+        )
+        return parse_rubygems_payload(name, payload, versions_payload), gem_result
+
+    async def _fetch_packagist(self, request: PackageRequest) -> tuple[PackageMetadata | None, HttpResult]:
+        name = request.name.lower()
+        p2_url = f"https://repo.packagist.org/p2/{quote(name, safe='/')}.json"
+        result = await self._http.request_json("GET", p2_url)
+        if not result.ok:
+            return None, result
+        full_url = f"https://packagist.org/packages/{quote(name, safe='/')}.json"
+        full = await self._http.request_json("GET", full_url, short_timeout=True, attempts=1)
+        p2_payload = result.data if isinstance(result.data, Mapping) else {}
+        full_payload = full.data if full.ok and isinstance(full.data, Mapping) else {}
+        metadata = parse_packagist_payload(name, p2_payload, full_payload)
+        if full_payload:
+            metadata.extra["downloads_source"] = "packagist.org package metadata"
+        return metadata, result
+
+    async def _fetch_nuget(self, request: PackageRequest) -> tuple[PackageMetadata | None, HttpResult]:
+        lower = request.name.lower()
+        search_url = (
+            "https://azuresearch-usnc.nuget.org/query?q=packageid:"
+            f"{quote(lower)}&prerelease=true&semVerLevel=2.0.0&take=1"
+        )
+        search = await self._http.request_json("GET", search_url)
+        if not search.ok:
+            return None, search
+        data = (search.data or {}).get("data") if isinstance(search.data, Mapping) else None
+        if not data:
+            return None, HttpResult(
+                status="not_found",
+                http_status=search.http_status,
+                url=search_url,
+                error="package not found",
+                elapsed_ms=search.elapsed_ms,
+            )
+
+        registration_url = (
+            f"https://api.nuget.org/v3/registration5-semver1/{quote(lower)}/index.json"
+        )
+        registration = await self._http.request_json(
+            "GET", registration_url, short_timeout=True, attempts=1
+        )
+        entries, pending = nuget_registration_entries(
+            registration.data if registration.ok and isinstance(registration.data, Mapping) else None
+        )
+        fetched_pages = 0
+        for page_url in pending[:3]:
+            page = await self._http.request_json("GET", page_url, attempts=1)
+            if not page.ok:
+                continue
+            page_entries, _ = nuget_registration_entries({"items": [page.data]})
+            entries.extend(page_entries)
+            fetched_pages += 1
+
+        nuspec = None
+        flat_url = f"https://api.nuget.org/v3-flatcontainer/{quote(lower)}/index.json"
+        flat = await self._http.request_json("GET", flat_url, short_timeout=True, attempts=1)
+        flat_versions = (
+            flat.data.get("versions")
+            if flat.ok and isinstance(flat.data, Mapping) and isinstance(flat.data.get("versions"), list)
+            else None
+        )
+        metadata = parse_nuget_payload(request.name, search.data, entries, nuspec, flat_versions)
+        metadata.extra["registration_status"] = registration.status
+        metadata.extra["registration_pages_fetched"] = fetched_pages
+        metadata.extra["flatcontainer_status"] = flat.status
+        return metadata, search
+
+    # -- manifests --------------------------------------------------------
+    async def fetch_manifest(
+        self,
+        url: str,
+        manifest_format: str = "auto",
+        include_dev: bool = True,
+    ) -> ManifestResult:
+        """Fetch a manifest from a public URL and parse it."""
+        result = ManifestResult(source="manifest_url", requested_url=url)
+        target = normalize_manifest_url(url)
+        safe, reason = is_safe_manifest_url(target)
+        if not safe:
+            result.error = f"refused to fetch {url}: {reason}"
+            return result
+        response = await self._http.request_text("GET", target)
+        if not response.ok:
+            detail = f" ({response.error})" if response.error else ""
+            result.error = f"could not fetch {target}: {response.status}{detail}"
+            return result
+        body = response.data if isinstance(response.data, str) else ""
+        parsed = parse_manifest_text(
+            body,
+            manifest_format,
+            include_dev,
+            source="manifest_url",
+            filename=target,
+            url=target,
+            requested_url=url,
+        )
+        if parsed.error and not body.strip():
+            parsed.error = f"{target} returned an empty document"
+        return parsed
 
     # -- supporting sources ----------------------------------------------
+    async def _fetch_deps_dev_version(
+        self, module: str, version: str | None
+    ) -> tuple[Mapping[str, Any] | None, HttpResult | None]:
+        if not version:
+            return None, None
+        url = (
+            "https://api.deps.dev/v3/systems/go/packages/"
+            f"{quote(module, safe='')}/versions/{quote(version, safe='')}"
+        )
+        result = await self._http.request_json(
+            "GET", url, short_timeout=True, attempts=1
+        )
+        data = result.data if result.ok and isinstance(result.data, Mapping) else None
+        return data, result
     async def fetch_downloads(self, metadata: PackageMetadata) -> tuple[int | None, str | None, HttpResult | None]:
         if not self._downloads_enabled:
             return None, None, None
@@ -1974,6 +4260,24 @@ class PackageAuditor:
                 if isinstance(downloads, int):
                     return downloads, "npm last-week", result
             return None, None, result
+        if metadata.ecosystem == "cargo":
+            # crates.io publishes a 90-day download count, not a weekly one.
+            if metadata.recent_downloads is None:
+                return None, None, None
+            weekly = int(round(metadata.recent_downloads / 90 * 7))
+            return weekly, "crates.io recent_downloads (90-day count, weekly estimate)", None
+        if metadata.ecosystem == "packagist":
+            if metadata.recent_downloads is None:
+                return None, None, None
+            return (
+                metadata.recent_downloads,
+                "packagist monthly downloads (weekly estimate)",
+                None,
+            )
+        if metadata.ecosystem in {"rubygems", "nuget", "maven", "go"}:
+            # These registries expose all-time counts only (or nothing at all).
+            return None, None, None
+
         url = f"https://pypistats.org/api/packages/{quote(metadata.name)}/recent"
         # pypistats allows ~100 requests/hour per IP: one attempt, then degrade.
         result = await self._http.request_json("GET", url, short_timeout=True, attempts=1)
@@ -1984,17 +4288,176 @@ class PackageAuditor:
                 return downloads, "pypistats last-week", result
         return None, None, result
 
+    async def _enrich_metadata(
+        self, metadata: PackageMetadata, version: str | None
+    ) -> list[dict[str, Any]]:
+        """Second, version-specific registry call (POM, nuspec, crate version, .info)."""
+        sources: list[dict[str, Any]] = []
+        if not version:
+            return sources
+
+        if metadata.ecosystem == "cargo":
+            if not metadata.version_licenses.get(version):
+                url = (
+                    f"https://crates.io/api/v1/crates/{quote(metadata.name)}/{quote(version)}"
+                )
+                result = await self._http.request_json("GET", url, attempts=1)
+                sources.append(_source_entry("registry_version", result))
+                if result.ok and isinstance(result.data, Mapping):
+                    info = parse_cargo_version_payload(result.data)
+                    if info["created_at"]:
+                        metadata.release_times.setdefault(version, info["created_at"])
+                    if info["license"]:
+                        metadata.version_licenses[version] = str(info["license"])
+                    if info["yanked"]:
+                        metadata.yanked_versions.add(version)
+            metadata.license_raw = metadata.version_licenses.get(version) or metadata.license_raw
+            return sources
+
+        if metadata.ecosystem == "go":
+            if version not in metadata.release_times:
+                url = (
+                    f"https://proxy.golang.org/{escape_go_module_path(metadata.name)}/@v/"
+                    f"{escape_go_module_path(version)}.info"
+                )
+                result = await self._http.request_json("GET", url, attempts=1)
+                sources.append(_source_entry("version_info", result))
+                version_at, time_at = parse_go_info(result.data)
+                if time_at:
+                    metadata.release_times[version_at or version] = time_at
+                    if metadata.first_release_at is None:
+                        metadata.first_release_at = time_at
+            return sources
+
+        if metadata.ecosystem == "maven":
+            group, _, artifact = metadata.name.partition(":")
+            pom_url = maven_pom_url(group, artifact, version)
+            pom_result = await self._http.request_text("GET", pom_url, attempts=2)
+            sources.append(_source_entry("pom", pom_result))
+            if not pom_result.ok or not isinstance(pom_result.data, str):
+                return sources
+            try:
+                pom = parse_pom_metadata(pom_result.data)
+            except ET.ParseError:
+                return sources
+            inherited = pom
+            hops = 0
+            while hops < 3 and not inherited["licenses"] and inherited.get("parent"):
+                parent = inherited["parent"] or {}
+                parent_group = parent.get("group")
+                parent_artifact = parent.get("artifact")
+                parent_version = parent.get("version")
+                if not parent_group or not parent_artifact or not parent_version:
+                    break
+                if "${" in parent_group + parent_artifact + parent_version:
+                    break
+                parent_result = await self._http.request_text(
+                    "GET", maven_pom_url(parent_group, parent_artifact, parent_version), attempts=1
+                )
+                sources.append(_source_entry("pom_parent", parent_result))
+                if not parent_result.ok or not isinstance(parent_result.data, str):
+                    break
+                try:
+                    inherited = parse_pom_metadata(parent_result.data)
+                except ET.ParseError:
+                    break
+                hops += 1
+
+            licenses = pom["licenses"] or inherited["licenses"]
+            if licenses:
+                metadata.license_raw = " OR ".join(dict.fromkeys(licenses))
+            scm = pom["scm_url"] or inherited["scm_url"]
+            repository = scm_repository_url(scm)
+            if repository:
+                metadata.repository_url = repository
+                metadata.project_urls["repository"] = repository
+            if pom["description"]:
+                metadata.summary = pom["description"]
+            if pom["url"]:
+                metadata.homepage = pom["url"]
+            if pom["name"]:
+                metadata.extra["pom_name"] = pom["name"]
+            if pom.get("parent"):
+                metadata.extra["pom_parent"] = pom["parent"]
+            return sources
+
+        if metadata.ecosystem == "nuget":
+            if version not in metadata.release_times:
+                # The registration *index* only inlines some pages; the
+                # version document always has the publish date.
+                version_url = (
+                    "https://api.nuget.org/v3/registration5-semver1/"
+                    f"{quote(metadata.name.lower())}/{quote(version.lower())}.json"
+                )
+                version_result = await self._http.request_json(
+                    "GET", version_url, short_timeout=True, attempts=1
+                )
+                sources.append(_source_entry("registry_version", version_result))
+                if version_result.ok and isinstance(version_result.data, Mapping):
+                    payload = version_result.data
+                    catalog = payload.get("catalogEntry")
+                    if not isinstance(catalog, Mapping):
+                        # A registration leaf points at the catalog document by URL.
+                        catalog = {}
+                    published = payload.get("published") or catalog.get("published")
+                    moment = parse_datetime(published)
+                    if moment and moment.year >= 2000:
+                        metadata.release_times[version] = moment
+                        if version == metadata.latest_version:
+                            metadata.latest_release_at = moment
+                    expression = catalog.get("licenseExpression")
+                    if expression:
+                        metadata.version_licenses.setdefault(version, str(expression))
+                    deprecation = catalog.get("deprecation")
+                    if isinstance(deprecation, Mapping):
+                        alternate = deprecation.get("alternatePackage") or {}
+                        target = alternate.get("id") if isinstance(alternate, Mapping) else None
+                        metadata.deprecated = (
+                            f"deprecated; use {target} instead"
+                            if target
+                            else "deprecated by its publisher"
+                        )
+
+            needs_license = not (metadata.version_licenses.get(version) or metadata.license_raw)
+            if needs_license or not metadata.repository_url:
+                lower = metadata.name.lower()
+                nuspec_url = (
+                    f"https://api.nuget.org/v3-flatcontainer/{quote(lower)}/"
+                    f"{quote(version.lower())}/{quote(lower)}.nuspec"
+                )
+                result = await self._http.request_text("GET", nuspec_url, attempts=1)
+                sources.append(_source_entry("nuspec", result))
+                if result.ok and isinstance(result.data, str):
+                    try:
+                        info = parse_nuspec(result.data)
+                    except ET.ParseError:
+                        info = {}
+                    license_value = info.get("license")
+                    if license_value:
+                        metadata.version_licenses[version] = str(license_value)
+                        metadata.license_raw = metadata.license_raw or str(license_value)
+                    if info.get("repository") and not metadata.repository_url:
+                        metadata.repository_url = str(info["repository"])
+                        metadata.project_urls["repository"] = str(info["repository"])
+                    if info.get("description") and not metadata.summary:
+                        metadata.summary = str(info["description"])
+                    if info.get("project_url") and not metadata.homepage:
+                        metadata.homepage = str(info["project_url"])
+            return sources
+
+        return sources
+
     async def fetch_vulnerabilities(
         self, metadata: PackageMetadata, version: str | None
     ) -> tuple[list[Vulnerability], HttpResult]:
         body = {
             "package": {
-                "name": metadata.name if metadata.ecosystem == "npm" else normalize_pypi_name(metadata.name),
-                "ecosystem": "PyPI" if metadata.ecosystem == "pypi" else "npm",
+                "name": osv_package_name(metadata.ecosystem, metadata.name),
+                "ecosystem": OSV_ECOSYSTEM.get(metadata.ecosystem, metadata.ecosystem),
             }
         }
         if version:
-            body["version"] = version
+            body["version"] = version.lstrip("v") if metadata.ecosystem == "go" else version
         result = await self._http.request_json(
             "POST", "https://api.osv.dev/v1/query", json_body=body
         )
@@ -2070,6 +4533,8 @@ class PackageAuditor:
             return dict(item)
 
         version = resolution.version
+        sources.extend(await self._enrich_metadata(metadata, version))
+
         downloads, downloads_source, downloads_result = await self.fetch_downloads(metadata)
         if downloads_result is not None:
             sources.append(_source_entry("downloads", downloads_result))
@@ -2080,6 +4545,20 @@ class PackageAuditor:
         github, github_result = await self.fetch_github(metadata.repository_url)
         if github_result is not None:
             sources.append(_source_entry("github", github_result))
+        if metadata.ecosystem == "go" and not metadata.license_raw:
+            # The Go module proxy carries no license: use the repository's SPDX
+            # id, or deps.dev (free, no auth) when GitHub is unavailable.
+            if github and github.get("license"):
+                metadata.license_raw = str(github["license"])
+            else:
+                fallback, deps_result = await self._fetch_deps_dev_version(
+                    metadata.name, version
+                )
+                if deps_result is not None:
+                    sources.append(_source_entry("deps_dev", deps_result))
+                licenses = (fallback or {}).get("licenses") or []
+                if licenses:
+                    metadata.license_raw = " OR ".join(str(item) for item in licenses)
 
         scoring = score_package(
             metadata=metadata,
@@ -2128,12 +4607,15 @@ class PackageAuditor:
             "adoption": {
                 "weekly_downloads": downloads,
                 "downloads_source": downloads_source,
+                "total_downloads": metadata.total_downloads,
                 "github_stars": (github or {}).get("stars"),
                 "github_forks": (github or {}).get("forks"),
             },
             "repository_url": metadata.repository_url,
             "homepage": metadata.homepage,
             "summary": metadata.summary,
+            "found_in": request.origin,
+            "dependency_scope": request.scope,
             "github": github,
             "reasons": scoring.reasons,
             "sources": sources,
@@ -2160,9 +4642,7 @@ class PackageAuditor:
                 "canonical_key": f"{request.ecosystem}:{request.canonical_name}",
                 "ecosystem": request.ecosystem,
                 "name": request.name,
-                "registry_url": f"https://pypi.org/project/{request.name}/"
-                if request.ecosystem == "pypi"
-                else f"https://www.npmjs.com/package/{request.name}",
+                "registry_url": registry_page_url(request.ecosystem, request.name),
                 "version_requested": request.version,
                 "version_resolved": None,
                 "version_latest": None,
@@ -2198,11 +4678,13 @@ class PackageAuditor:
                 "slopsquatting_risk": "high",
                 "slopsquatting_signals": ["package not found in the public registry"],
                 "maintenance": None,
-                "adoption": {"weekly_downloads": None, "downloads_source": None},
+                "adoption": {"weekly_downloads": None, "downloads_source": None, "total_downloads": None},
                 "repository_url": None,
                 "homepage": None,
                 "summary": None,
                 "github": None,
+                "found_in": request.origin,
+                "dependency_scope": request.scope,
                 "reasons": [
                     _reason("package_not_found", message, -100),
                 ],
@@ -2250,11 +4732,13 @@ class PackageAuditor:
             "slopsquatting_risk": "unknown",
             "slopsquatting_signals": [],
             "maintenance": None,
-            "adoption": {"weekly_downloads": None, "downloads_source": None},
+            "adoption": {"weekly_downloads": None, "downloads_source": None, "total_downloads": None},
             "repository_url": None,
             "homepage": None,
             "summary": None,
             "github": None,
+            "found_in": request.origin,
+            "dependency_scope": request.scope,
             "reasons": [_reason(reason_code, message, 0)],
             "sources": sources,
             "lookup_completed": False,
@@ -2321,11 +4805,13 @@ class PackageAuditor:
                 "archived": None,
                 "release_count": len(metadata.versions),
             },
-            "adoption": {"weekly_downloads": None, "downloads_source": None},
+            "adoption": {"weekly_downloads": None, "downloads_source": None, "total_downloads": None},
             "repository_url": metadata.repository_url,
             "homepage": metadata.homepage,
             "summary": metadata.summary,
             "github": None,
+            "found_in": request.origin,
+            "dependency_scope": request.scope,
             "reasons": [_reason("version_not_found", resolution.error or "version not found", -95)],
             "sources": sources,
             "lookup_completed": True,
@@ -2405,11 +4891,13 @@ def invalid_entry_item(entry: InvalidEntry, now: datetime | None = None) -> dict
         "slopsquatting_risk": "unknown",
         "slopsquatting_signals": [],
         "maintenance": None,
-        "adoption": {"weekly_downloads": None, "downloads_source": None},
+        "adoption": {"weekly_downloads": None, "downloads_source": None, "total_downloads": None},
         "repository_url": None,
         "homepage": None,
         "summary": None,
         "github": None,
+        "found_in": None,
+        "dependency_scope": None,
         "reasons": [_reason("invalid_input", entry.error, 0)],
         "raw_input": entry.raw if isinstance(entry.raw, (str, int, float, bool, type(None))) else str(entry.raw),
         "sources": [],

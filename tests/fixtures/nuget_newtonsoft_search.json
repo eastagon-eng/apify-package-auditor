@@ -1,0 +1,95 @@
+{
+ "totalHits": 1,
+ "data": [
+  {
+   "id": "Newtonsoft.Json",
+   "version": "14.0.1-beta2",
+   "description": "Json.NET is a popular high-performance JSON framework for .NET",
+   "projectUrl": "https://www.newtonsoft.com/json",
+   "totalDownloads": 10038357843,
+   "verified": true,
+   "versions": [
+    {
+     "version": "3.5.8",
+     "downloads": 5949149
+    },
+    {
+     "version": "4.0.1",
+     "downloads": 894326
+    },
+    {
+     "version": "4.0.2",
+     "downloads": 996432
+    },
+    {
+     "version": "4.0.3",
+     "downloads": 584356
+    },
+    {
+     "version": "4.0.4",
+     "downloads": 439133
+    },
+    {
+     "version": "4.0.5",
+     "downloads": 1267687
+    },
+    {
+     "version": "4.0.6",
+     "downloads": 441262
+    },
+    {
+     "version": "4.0.7",
+     "downloads": 672619
+    },
+    {
+     "version": "4.0.8",
+     "downloads": 1223246
+    },
+    {
+     "version": "4.5.1",
+     "downloads": 2765077
+    },
+    {
+     "version": "4.5.2",
+     "downloads": 402200
+    },
+    {
+     "version": "4.5.3",
+     "downloads": 452446
+    },
+    {
+     "version": "4.5.4",
+     "downloads": 539275
+    },
+    {
+     "version": "4.5.5",
+     "downloads": 527103
+    },
+    {
+     "version": "4.5.6",
+     "downloads": 10391295
+    },
+    {
+     "version": "4.5.7",
+     "downloads": 875519
+    },
+    {
+     "version": "4.5.8",
+     "downloads": 870588
+    },
+    {
+     "version": "4.5.9",
+     "downloads": 965028
+    },
+    {
+     "version": "4.5.10",
+     "downloads": 964378
+    },
+    {
+     "version": "4.5.11",
+     "downloads": 16995327
+    }
+   ]
+  }
+ ]
+}

@@ -111,7 +111,7 @@ def test_local_run_fails_the_gate_but_still_writes_results(tmp_path: Path) -> No
 
 
 def test_local_run_does_not_charge_for_invalid_input(tmp_path: Path) -> None:
-    actor_input = {"packages": ["pypi:", "maven:com.example:thing"]}
+    actor_input = {"packages": ["pypi:", "npm:bad/name"]}
     process, items, charges, summary = run_actor(tmp_path, actor_input)
 
     assert process.returncode == 0, process.stderr[-3000:]
@@ -121,3 +121,64 @@ def test_local_run_does_not_charge_for_invalid_input(tmp_path: Path) -> None:
     assert not [charge for charge in charges if charge["event_name"] == "package-audited"]
     assert summary["billing"]["charged_events"] == 0
     assert len(summary["invalid_entries"]) == 2
+
+
+def test_local_run_reads_a_manifest_and_merges_packages(tmp_path: Path) -> None:
+    actor_input = {
+        "packages": ["npm:lodash@4.17.21"],
+        "manifest_text": (
+            '{"dependencies": {"express": "^5.0.0"},'
+            ' "devDependencies": {"left-pad": "^1.3.0"}}'
+        ),
+        "include_dev_dependencies": False,
+        "concurrency": 3,
+    }
+    process, items, charges, summary = run_actor(tmp_path, actor_input)
+
+    assert process.returncode == 0, process.stderr[-3000:]
+    assert {item["name"] for item in items} == {"lodash", "express"}
+    assert len([item for item in items if item["charged"]]) == 2
+    manifests = summary["manifests"]
+    assert len(manifests) == 1
+    assert manifests[0]["format"] == "package.json"
+    assert manifests[0]["packages_read"] == 1
+    assert summary["ecosystems"] == {"npm": 2}
+    express = next(item for item in items if item["name"] == "express")
+    assert express["found_in"] == "manifest_text"
+    assert express["dependency_scope"] == "runtime"
+
+
+def test_local_run_covers_extra_ecosystems(tmp_path: Path) -> None:
+    actor_input = {
+        "packages": [
+            "cargo:serde",
+            "go:github.com/gin-gonic/gin@v1.9.1",
+            "maven:org.apache.logging.log4j:log4j-core@2.14.1",
+            "rubygems:nokogiri@1.16.0",
+            "packagist:monolog/monolog",
+            "nuget:Newtonsoft.Json@13.0.3",
+        ],
+        "concurrency": 3,
+    }
+    process, items, charges, summary = run_actor(tmp_path, actor_input)
+
+    assert process.returncode == 0, process.stderr[-3000:]
+    assert len(items) == 6
+    ecosystems = {item["ecosystem"] for item in items}
+    assert ecosystems == {"cargo", "go", "maven", "rubygems", "packagist", "nuget"}
+    by_eco = {item["ecosystem"]: item for item in items}
+    assert by_eco["maven"]["verdict"] == "BLOCK"
+    assert by_eco["cargo"]["license_category"] == "permissive"
+    assert by_eco["go"]["version_resolved"] == "v1.9.1"
+    assert by_eco["nuget"]["license_spdx"] == "MIT"
+    assert by_eco["packagist"]["verdict"] in {"SAFE", "CAUTION"}
+    assert by_eco["rubygems"]["vulnerability_summary"]["total"] >= 1
+    assert all(item["verdict"] != "UNKNOWN" for item in items)
+    assert summary["ecosystems"] == {
+        "cargo": 1,
+        "go": 1,
+        "maven": 1,
+        "rubygems": 1,
+        "packagist": 1,
+        "nuget": 1,
+    }

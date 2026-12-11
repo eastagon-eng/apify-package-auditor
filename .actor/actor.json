@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "package-security-license-auditor",
-  "title": "Package Security & License Auditor for AI agents (npm, PyPI, OSV, slopsquatting)",
-  "description": "Audit npm and PyPI packages before install: does the package exist, is it a slopsquatted or hallucinated name, which CVEs affect this exact version, is the license safe for commercial use, and is it maintained. Returns SAFE / CAUTION / BLOCK with a 0-100 score, per-package reasons and a recommended fix version. MCP-ready for Claude Code, Cursor, Codex and any agent that installs dependencies.",
-  "version": "0.1",
+  "title": "Package Security & License Auditor for AI agents (npm, PyPI, Cargo, Go, Maven, RubyGems, Packagist, NuGet)",
+  "description": "Audit packages or a whole dependency manifest before install: does the package exist, is it a slopsquatted or hallucinated name, which CVEs affect this exact version, is the license safe for commercial use, and is it maintained. Reads package.json, package-lock.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, pom.xml, Gemfile and composer.json across 8 ecosystems. Returns SAFE / CAUTION / BLOCK with a 0-100 score, per-package reasons and a recommended fix version. MCP-ready for Claude Code, Cursor, Codex and any agent that installs dependencies.",
+  "version": "0.2",
   "buildTag": "latest",
   "meta": {
     "templateId": "python-start",

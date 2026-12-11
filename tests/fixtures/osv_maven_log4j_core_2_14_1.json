@@ -1,0 +1,1026 @@
+{
+ "vulns": [
+  {
+   "id": "GHSA-3pxv-7cmr-fjr4",
+   "aliases": [
+    "CVE-2026-34480"
+   ],
+   "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"
+    }
+   ],
+   "database_specific": {
+    "nvd_published_at": "2026-04-10T16:16:31Z",
+    "cwe_ids": [
+     "CWE-116"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-04-10T21:16:41Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0-alpha1"
+        },
+        {
+         "fixed": "2.25.4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "3.0.0-alpha1"
+        },
+        {
+         "last_affected": "3.0.0-beta3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34480"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/apache/logging-log4j2/pull/4077"
+    }
+   ],
+   "published": "2026-04-10T18:31:17Z"
+  },
+  {
+   "id": "GHSA-6hg6-v5c8-fphq",
+   "aliases": [
+    "CVE-2026-34477"
+   ],
+   "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-04-14T00:11:55Z",
+    "nvd_published_at": "2026-04-10T16:16:30Z",
+    "cwe_ids": [
+     "CWE-297"
+    ],
+    "severity": "MODERATE"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.12.0"
+        },
+        {
+         "fixed": "2.25.4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "3.0.0-alpha1"
+        },
+        {
+         "last_affected": "3.0.0-beta3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34477"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/apache/logging-log4j2/pull/4075"
+    }
+   ],
+   "published": "2026-04-10T18:31:17Z"
+  },
+  {
+   "id": "GHSA-7rjr-3q55-vv33",
+   "aliases": [
+    "CVE-2021-45046"
+   ],
+   "summary": "Incomplete fix for Apache Log4j vulnerability",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-502",
+     "CWE-917"
+    ],
+    "severity": "CRITICAL",
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-12-14T17:55:00Z",
+    "nvd_published_at": "2021-12-14T19:15:00Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.13.0"
+        },
+        {
+         "fixed": "2.16.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.4.0"
+        },
+        {
+         "fixed": "2.12.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.9.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.10.8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.11.0"
+        },
+        {
+         "fixed": "1.11.11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.3.1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+    },
+    {
+     "type": "WEB",
+     "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+    }
+   ],
+   "published": "2021-12-14T18:01:28Z"
+  },
+  {
+   "id": "GHSA-8489-44mv-ggj8",
+   "aliases": [
+    "CVE-2021-44832"
+   ],
+   "summary": "Improper Input Validation and Injection in Apache Log4j2",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-12-28T21:14:19Z",
+    "nvd_published_at": "2021-12-28T20:15:00Z",
+    "cwe_ids": [
+     "CWE-20",
+     "CWE-74"
+    ],
+    "severity": "MODERATE"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0-beta7"
+        },
+        {
+         "fixed": "2.3.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.4"
+        },
+        {
+         "fixed": "2.12.4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.13.0"
+        },
+        {
+         "fixed": "2.17.1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.9.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.10.9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.11.0"
+        },
+        {
+         "fixed": "1.11.13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.14"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44832"
+    },
+    {
+     "type": "WEB",
+     "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-784507.pdf"
+    }
+   ],
+   "published": "2022-01-04T16:14:20Z"
+  },
+  {
+   "id": "GHSA-h383-gmxw-35v2",
+   "aliases": [
+    "CVE-2026-34479"
+   ],
+   "summary": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-116"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-04-14T00:10:59Z",
+    "nvd_published_at": "2026-04-10T16:16:31Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.7"
+        },
+        {
+         "fixed": "2.25.4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "3.0.0-beta1"
+        },
+        {
+         "last_affected": "3.0.0-beta2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34479"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/apache/logging-log4j2/pull/4078"
+    }
+   ],
+   "published": "2026-04-10T18:31:18Z"
+  },
+  {
+   "id": "GHSA-jfh8-c2jp-5v3q",
+   "aliases": [
+    "CVE-2021-44228"
+   ],
+   "summary": "Remote code injection in Log4j",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+    }
+   ],
+   "database_specific": {
+    "nvd_published_at": "2021-12-10T10:15:00Z",
+    "cwe_ids": [
+     "CWE-20",
+     "CWE-400",
+     "CWE-502",
+     "CWE-917"
+    ],
+    "severity": "CRITICAL",
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-12-10T00:40:41Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.13.0"
+        },
+        {
+         "fixed": "2.15.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0-beta9"
+        },
+        {
+         "fixed": "2.3.1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.4"
+        },
+        {
+         "fixed": "2.12.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "com.guicedee.services:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/com.guicedee.services/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "1.2.1.2-jre17"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.xbib.elasticsearch:log4j",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.xbib.elasticsearch/log4j"
+     },
+     "ranges": []
+    },
+    {
+     "package": {
+      "name": "uk.co.nichesolutions.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/uk.co.nichesolutions.logging.log4j/log4j-core"
+     },
+     "ranges": []
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.9.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.10.8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.11.0"
+        },
+        {
+         "fixed": "1.11.10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.11"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/apache/logging-log4j2/pull/608"
+    }
+   ],
+   "published": "2021-12-10T00:40:56Z"
+  },
+  {
+   "id": "GHSA-p6xc-xr62-6r2g",
+   "aliases": [
+    "CVE-2021-45105"
+   ],
+   "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H"
+    }
+   ],
+   "database_specific": {
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-12-18T17:59:37Z",
+    "nvd_published_at": "2021-12-18T12:15:00Z",
+    "cwe_ids": [
+     "CWE-20",
+     "CWE-674"
+    ]
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.4.0"
+        },
+        {
+         "fixed": "2.12.3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.13.0"
+        },
+        {
+         "fixed": "2.17.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.3.1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.8.0"
+        },
+        {
+         "fixed": "1.9.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.0"
+        },
+        {
+         "fixed": "1.10.9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.11.0"
+        },
+        {
+         "fixed": "1.11.12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "org.ops4j.pax.logging:pax-logging-log4j2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.13"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45105"
+    },
+    {
+     "type": "WEB",
+     "url": "https://www.zerodayinitiative.com/advisories/ZDI-21-1541"
+    }
+   ],
+   "published": "2021-12-18T18:00:07Z"
+  },
+  {
+   "id": "GHSA-vc5p-v9hr-52mj",
+   "aliases": [
+    "CVE-2025-68161"
+   ],
+   "summary": "Apache Log4j does not verify the TLS hostname in its Socket Appender",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-297"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2025-12-19T22:08:02Z",
+    "nvd_published_at": "2025-12-18T21:15:57Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0-beta9"
+        },
+        {
+         "fixed": "2.25.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/apache/logging-log4j2/pull/4002"
+    }
+   ],
+   "published": "2025-12-18T21:31:44Z"
+  }
+ ]
+}

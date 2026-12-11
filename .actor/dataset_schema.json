@@ -9,16 +9,16 @@
       },
       "ecosystem": {
         "type": ["string", "null"],
-        "enum": ["pypi", "npm", null],
+        "enum": ["pypi", "npm", "cargo", "go", "maven", "rubygems", "packagist", "nuget", null],
         "description": "Package ecosystem. `null` for an entry that could not be parsed."
       },
       "name": {
         "type": ["string", "null"],
-        "description": "Package name as published in the registry."
+        "description": "Package name as published in the registry (`group:artifact` for Maven, `vendor/package` for Packagist, the module path for Go)."
       },
       "registry_url": {
         "type": ["string", "null"],
-        "description": "Human-readable registry page (pypi.org/project/... or npmjs.com/package/...)."
+        "description": "Human-readable registry page (pypi.org/project/..., npmjs.com/package/..., crates.io/crates/..., pkg.go.dev/..., central.sonatype.com/artifact/..., rubygems.org/gems/..., packagist.org/packages/..., nuget.org/packages/...)."
       },
       "version_requested": {
         "type": ["string", "null"],
@@ -139,10 +139,11 @@
       },
       "adoption": {
         "type": "object",
-        "description": "Download and repository popularity signals.",
+        "description": "Download and repository popularity signals. `weekly_downloads` is a real weekly count on npm and PyPI, and a weekly estimate derived from crates.io's 90-day count or Packagist's monthly count. RubyGems, NuGet, Go and Maven publish no time-windowed counts, so only `total_downloads` is filled there.",
         "properties": {
           "weekly_downloads": {"type": ["integer", "null"]},
           "downloads_source": {"type": ["string", "null"]},
+          "total_downloads": {"type": ["integer", "null"]},
           "github_stars": {"type": ["integer", "null"]},
           "github_forks": {"type": ["integer", "null"]}
         }
@@ -163,6 +164,14 @@
         "type": ["object", "null"],
         "description": "GitHub repository state, or `{\"github_status\": \"rate_limited\"}` when the anonymous quota was exhausted."
       },
+      "found_in": {
+        "type": ["string", "null"],
+        "description": "Where the package was found: `packages` for the explicit list, `manifest_text` or `manifest_url:<url>` for a manifest."
+      },
+      "dependency_scope": {
+        "type": ["string", "null"],
+        "description": "Manifest scope: runtime, dev, optional, peer, build or indirect."
+      },
       "reasons": {
         "type": "array",
         "description": "Every scoring signal, most damaging first. Each has a machine-readable `code`, a human `message` and a negative `impact` on the score.",
@@ -177,7 +186,7 @@
       },
       "sources": {
         "type": "array",
-        "description": "Per-source lookup result (registry, downloads, osv, github) with HTTP status and latency."
+        "description": "Per-source lookup result (registry, pom/nuspec/version metadata, downloads, osv, github) with HTTP status and latency."
       },
       "lookup_completed": {
         "type": "boolean",

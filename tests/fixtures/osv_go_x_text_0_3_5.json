@@ -1,0 +1,298 @@
+{
+ "vulns": [
+  {
+   "id": "GHSA-69ch-w2m2-3vjp",
+   "aliases": [
+    "CVE-2022-32149",
+    "GO-2022-1059"
+   ],
+   "summary": "golang.org/x/text/language Denial of service via crafted Accept-Language header",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-772"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2022-10-28T20:11:26Z",
+    "nvd_published_at": "2022-10-14T15:15:00Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.3.8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32149"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/golang/go/issues/56152"
+    }
+   ],
+   "published": "2022-10-14T19:00:40Z"
+  },
+  {
+   "id": "GHSA-ppp9-7jff-5vj2",
+   "aliases": [
+    "CVE-2021-38561",
+    "GO-2021-0113"
+   ],
+   "summary": "golang.org/x/text/language Out-of-bounds Read vulnerability",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2023-01-09T20:02:12Z",
+    "nvd_published_at": "2022-12-26T06:15:00Z",
+    "cwe_ids": [
+     "CWE-125"
+    ],
+    "severity": "HIGH"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.3.7"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-38561"
+    },
+    {
+     "type": "WEB",
+     "url": "https://deps.dev/advisory/OSV/GO-2021-0113"
+    }
+   ],
+   "published": "2022-12-26T06:30:22Z"
+  },
+  {
+   "id": "GO-2021-0113",
+   "aliases": [
+    "CVE-2021-38561",
+    "GHSA-ppp9-7jff-5vj2"
+   ],
+   "summary": "Out-of-bounds read in golang.org/x/text/language",
+   "severity": null,
+   "database_specific": {
+    "review_status": "REVIEWED",
+    "url": "https://pkg.go.dev/vuln/GO-2021-0113"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.3.7"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "FIX",
+     "url": "https://go.dev/cl/340830"
+    },
+    {
+     "type": "FIX",
+     "url": "https://go.googlesource.com/text/+/383b2e75a7a4198c42f8f87833eefb772868a56f"
+    }
+   ],
+   "published": "2021-10-06T17:51:21Z"
+  },
+  {
+   "id": "GO-2022-1059",
+   "aliases": [
+    "CVE-2022-32149",
+    "GHSA-69ch-w2m2-3vjp"
+   ],
+   "summary": "Denial of service via crafted Accept-Language header in golang.org/x/text/language",
+   "severity": null,
+   "database_specific": {
+    "review_status": "REVIEWED",
+    "url": "https://pkg.go.dev/vuln/GO-2022-1059"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.3.8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "REPORT",
+     "url": "https://go.dev/issue/56152"
+    },
+    {
+     "type": "FIX",
+     "url": "https://go.dev/cl/442235"
+    }
+   ],
+   "published": "2022-10-11T18:16:24Z"
+  },
+  {
+   "id": "GO-2026-5970",
+   "aliases": [
+    "CVE-2026-56852"
+   ],
+   "summary": "Infinite loop on invalid input in golang.org/x/text",
+   "severity": null,
+   "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-5970",
+    "review_status": "REVIEWED"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.39.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "REPORT",
+     "url": "https://go.dev/issue/80142"
+    },
+    {
+     "type": "FIX",
+     "url": "https://go.dev/cl/794100"
+    }
+   ],
+   "published": "2026-07-14T17:29:56Z"
+  },
+  {
+   "id": "GO-2026-6629",
+   "aliases": [
+    "CVE-2026-56851"
+   ],
+   "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text",
+   "severity": null,
+   "database_specific": {
+    "review_status": "REVIEWED",
+    "url": "https://pkg.go.dev/vuln/GO-2026-6629"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "golang.org/x/text",
+      "ecosystem": "Go",
+      "purl": "pkg:golang/golang.org/x/text"
+     },
+     "ranges": [
+      {
+       "type": "SEMVER",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.41.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "FIX",
+     "url": "https://go.dev/cl/793360"
+    },
+    {
+     "type": "REPORT",
+     "url": "https://go.dev/issue/80112"
+    }
+   ],
+   "published": "2026-10-07T14:09:43Z"
+  }
+ ]
+}

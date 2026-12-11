@@ -1,0 +1,52 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 1,
+  "params": {
+   "q": "g:org.apache.logging.log4j AND a:log4j-core",
+   "core": "",
+   "indent": "off",
+   "spellcheck": "true",
+   "fl": "id,g,a,latestVersion,p,ec,repositoryId,text,timestamp,versionCount",
+   "start": "",
+   "spellcheck.count": "5",
+   "sort": "score desc,timestamp desc,g asc,a asc",
+   "rows": "1",
+   "wt": "json",
+   "version": "2.2"
+  }
+ },
+ "response": {
+  "numFound": 1,
+  "start": 0,
+  "docs": [
+   {
+    "id": "org.apache.logging.log4j:log4j-core",
+    "g": "org.apache.logging.log4j",
+    "a": "log4j-core",
+    "latestVersion": "3.0.0-beta3",
+    "repositoryId": "central",
+    "p": "jar",
+    "timestamp": 1731131670000,
+    "versionCount": 76,
+    "text": [
+     "org.apache.logging.log4j",
+     "log4j-core",
+     "-sources.jar",
+     "-cyclonedx.xml",
+     ".pom",
+     ".jar"
+    ],
+    "ec": [
+     "-sources.jar",
+     "-cyclonedx.xml",
+     ".pom",
+     ".jar"
+    ]
+   }
+  ]
+ },
+ "spellcheck": {
+  "suggestions": []
+ }
+}

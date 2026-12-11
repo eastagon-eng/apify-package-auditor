@@ -1,0 +1,309 @@
+{
+ "count": 2,
+ "items": [
+  {
+   "@id": "https://api.nuget.org/v3/registration5-semver1/newtonsoft.json/index.json#page/3.5.8/12.0.1-beta2",
+   "count": 64,
+   "lower": "3.5.8",
+   "upper": "12.0.1-beta2",
+   "items": [
+    {
+     "catalogEntry": {
+      "version": "9.0.2-beta2",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "http://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "10.0.1-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "http://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "10.0.1",
+      "published": "2017-03-20T07:18:50.84+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "http://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "10.0.2",
+      "published": "2017-04-02T06:37:50.91+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "http://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "10.0.3",
+      "published": "2017-06-18T02:10:29.603+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "11.0.1-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "11.0.1-beta2",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "11.0.1-beta3",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "11.0.1",
+      "published": "2018-02-17T20:59:20.773+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "11.0.2",
+      "published": "2018-03-24T20:18:14.76+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "12.0.1-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "",
+      "licenseUrl": "https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "12.0.1-beta2",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/12.0.1-beta2/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    }
+   ]
+  },
+  {
+   "@id": "https://api.nuget.org/v3/registration5-semver1/newtonsoft.json/index.json#page/12.0.1/14.0.1-beta2",
+   "count": 22,
+   "lower": "12.0.1",
+   "upper": "14.0.1-beta2",
+   "items": [
+    {
+     "catalogEntry": {
+      "version": "13.0.1",
+      "published": "2021-03-22T20:10:49.407+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.1/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.2-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.2-beta1/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.2-beta2",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.2-beta2/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.2-beta3",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.2-beta3/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.2",
+      "published": "2022-11-24T03:02:39.5+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.2/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.3-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.3-beta1/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.3",
+      "published": "2023-03-08T07:42:54.647+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.3/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.4-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.4-beta1/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.4",
+      "published": "2025-09-16T08:13:09.313+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.4/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "13.0.5-beta1",
+      "published": "1900-01-01T00:00:00+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.5-beta1/license",
+      "listed": false,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "14.0.1-beta1",
+      "published": "2026-09-21T06:44:49.787+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/14.0.1-beta1/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    },
+    {
+     "catalogEntry": {
+      "version": "14.0.1-beta2",
+      "published": "2026-09-21T10:12:19.923+00:00",
+      "licenseExpression": "MIT",
+      "licenseUrl": "https://www.nuget.org/packages/Newtonsoft.Json/14.0.1-beta2/license",
+      "listed": true,
+      "deprecation": null,
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "description": "Json.NET is a popular high-performance JSON framework for .NET"
+     }
+    }
+   ]
+  }
+ ]
+}

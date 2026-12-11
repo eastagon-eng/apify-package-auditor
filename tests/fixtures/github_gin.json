@@ -1,0 +1,20 @@
+{
+ "full_name": "gin-gonic/gin",
+ "stargazers_count": 89778,
+ "forks_count": 8856,
+ "open_issues_count": 850,
+ "archived": false,
+ "disabled": false,
+ "pushed_at": "2026-11-28T07:49:37Z",
+ "created_at": "2014-06-16T23:57:25Z",
+ "default_branch": "master",
+ "license": {
+  "key": "mit",
+  "name": "MIT License",
+  "spdx_id": "MIT",
+  "url": "https://api.github.com/licenses/mit",
+  "node_id": "MDc6TGljZW5zZTEz"
+ },
+ "html_url": "https://github.com/gin-gonic/gin",
+ "description": "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40 times faster—thanks to httprouter. Gin is designed for building REST APIs, web applications, and microservices."
+}

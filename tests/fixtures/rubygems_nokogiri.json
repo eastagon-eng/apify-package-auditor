@@ -1,0 +1,21 @@
+{
+ "name": "nokogiri",
+ "version": "1.19.7",
+ "downloads": 1320238749,
+ "version_downloads": 549485,
+ "licenses": [
+  "MIT"
+ ],
+ "source_code_uri": "https://github.com/sparklemotion/nokogiri",
+ "homepage_uri": "https://nokogiri.org",
+ "info": "Nokogiri (鋸) makes it easy and painless to work with XML and HTML from Ruby. It provides a\nsensible, easy-to-understand API for reading, writing, modifying, and querying documents. It is\nfast and standards-compliant by relying on native parsers like libxml2, libgumbo, or xerces.\n",
+ "metadata": {
+  "homepage_uri": "https://nokogiri.org",
+  "changelog_uri": "https://nokogiri.org/CHANGELOG.html",
+  "bug_tracker_uri": "https://github.com/sparklemotion/nokogiri/issues",
+  "source_code_uri": "https://github.com/sparklemotion/nokogiri",
+  "documentation_uri": "https://nokogiri.org/rdoc/index.html",
+  "rubygems_mfa_required": "true"
+ },
+ "created_at": null
+}

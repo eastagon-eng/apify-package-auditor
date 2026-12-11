@@ -16,7 +16,13 @@ import os
 
 import pytest
 
-from src.auditor import HttpConfig, PackageAuditor, PackageRequest
+from src.auditor import (
+    HttpConfig,
+    PackageAuditor,
+    PackageRequest,
+    merge_package_sources,
+    parse_manifest_text,
+)
 
 pytestmark = pytest.mark.skipif(
     os.environ.get("RUN_NETWORK_TESTS") != "1",
@@ -88,7 +94,9 @@ def test_live_npm_express_and_scoped_package() -> None:
             PackageRequest("npm", "@types/node", "^20.0.0"),
         ]
     )
-    express, types_node = items
+    by_name = {item["name"]: item for item in items}
+    express = by_name["express"]
+    types_node = by_name["@types/node"]
     assert express["version_resolved"] == express["version_latest"]
     assert express["license_category"] == "permissive"
     assert express["adoption"]["weekly_downloads"] is None or (
@@ -106,3 +114,133 @@ def test_live_agpl_package_is_never_safe() -> None:
     if item["license_category"] == "copyleft_strong":
         assert item["verdict"] == "CAUTION"
         assert "license review" in item["recommended_action"]
+
+
+def test_live_cargo_serde() -> None:
+    item = run_audit([PackageRequest("cargo", "serde")])[0]
+    assert item["ecosystem"] == "cargo"
+    assert item["verdict"] in {"SAFE", "CAUTION"}
+    assert item["version_resolved"] == item["version_latest"]
+    assert item["license_category"] == "permissive"
+    assert item["adoption"]["weekly_downloads"] and item["adoption"]["weekly_downloads"] > 1_000_000
+    assert statuses(item)["registry"] == "ok"
+    assert statuses(item)["osv"] == "ok"
+
+
+def test_live_go_module() -> None:
+    item = run_audit([PackageRequest("go", "github.com/gin-gonic/gin", "v1.9.1")])[0]
+    assert item["ecosystem"] == "go"
+    assert item["version_resolved"] == "v1.9.1"
+    # The module proxy has no license: it comes from GitHub, which may be
+    # rate-limited on a shared IP (then the license is unknown, never guessed).
+    assert item["license_category"] in {"permissive", "unknown"}
+    assert statuses(item)["registry"] == "ok"
+    assert item["repository_url"] == "https://github.com/gin-gonic/gin"
+    assert item["verdict"] in {"SAFE", "CAUTION", "BLOCK"}
+
+
+def test_live_go_module_with_advisories() -> None:
+    item = run_audit([PackageRequest("go", "golang.org/x/text", "v0.3.5")])[0]
+    assert item["version_resolved"] == "v0.3.5"
+    assert item["vulnerability_summary"]["total"] >= 3
+    assert item["verdict"] in {"CAUTION", "BLOCK"}
+    fixed = item["vulnerability_summary"]["recommended_fix_version"]
+    assert fixed is not None and (fixed.startswith("v") or fixed[0].isdigit())
+
+
+def test_live_maven_log4j_2_14_1_is_blocked() -> None:
+    item = run_audit(
+        [PackageRequest("maven", "org.apache.logging.log4j:log4j-core", "2.14.1")]
+    )[0]
+    assert item["ecosystem"] == "maven"
+    assert item["version_resolved"] == "2.14.1"
+    assert item["verdict"] == "BLOCK"
+    assert item["vulnerability_summary"]["critical"] >= 1
+    assert item["license_category"] == "permissive"
+    assert item["license_spdx"] == "Apache-2.0"
+    assert statuses(item)["pom"] == "ok"
+
+
+def test_live_rubygems_nokogiri_1_16_0() -> None:
+    item = run_audit([PackageRequest("rubygems", "nokogiri", "1.16.0")])[0]
+    assert item["ecosystem"] == "rubygems"
+    assert item["version_resolved"] == "1.16.0"
+    assert item["license_category"] == "permissive"
+    assert item["vulnerability_summary"]["total"] >= 5
+    assert item["verdict"] == "BLOCK"
+
+
+def test_live_packagist_monolog() -> None:
+    item = run_audit([PackageRequest("packagist", "monolog/monolog")])[0]
+    assert item["ecosystem"] == "packagist"
+    assert item["version_resolved"] == item["version_latest"]
+    assert item["license"] == "MIT"
+    assert item["verdict"] in {"SAFE", "CAUTION"}
+    assert item["adoption"]["total_downloads"] and item["adoption"]["total_downloads"] > 1_000_000
+
+
+def test_live_nuget_newtonsoft() -> None:
+    item = run_audit([PackageRequest("nuget", "Newtonsoft.Json", "13.0.3")])[0]
+    assert item["ecosystem"] == "nuget"
+    assert item["version_resolved"] == "13.0.3"
+    assert item["license_category"] == "permissive"
+    assert item["license_spdx"] == "MIT"
+    assert item["adoption"]["total_downloads"] and item["adoption"]["total_downloads"] > 1_000_000_000
+    assert item["verdict"] in {"SAFE", "CAUTION"}
+
+
+def test_live_missing_packages_in_every_ecosystem_are_blocked() -> None:
+    items = run_audit(
+        [
+            PackageRequest("cargo", "definitely-not-a-crate-xyz"),
+            PackageRequest("go", "example.com/not/a/module"),
+            PackageRequest("maven", "org.example:not-a-real-artifact"),
+            PackageRequest("rubygems", "definitely-not-a-gem-xyz"),
+            PackageRequest("packagist", "vendor/not-a-real-package"),
+            PackageRequest("nuget", "Not.A.Real.Package.Xyz.99999"),
+        ]
+    )
+    for item in items:
+        assert item["verdict"] == "BLOCK", item["verdict_summary"]
+        assert item["reasons"][0]["code"] in {"package_not_found", "registry_unreachable"}
+        assert item["charged"] is True
+
+
+def test_live_manifest_text_is_parsed_and_audited() -> None:
+    manifest = (
+        '{"dependencies": {"express": "^5.0.0"}, '
+        '"devDependencies": {"left-pad": "^1.3.0"}}'
+    )
+    result = parse_manifest_text(manifest, "auto", include_dev=False)
+    assert result.format == "package.json"
+    assert [dependency.name for dependency in result.dependencies] == ["express"]
+
+    requests, invalid, warnings, manifests = merge_package_sources(
+        ["npm:lodash"], "pypi", [result]
+    )
+    assert invalid == [] and len(manifests) == 1
+    items = run_audit(requests)
+    found = {item["name"]: item for item in items}
+    assert set(found) == {"express", "lodash"}
+    assert found["express"]["found_in"] == "manifest_text"
+    assert found["lodash"]["found_in"] is None
+    for item in items:
+        assert item["verdict"] in {"SAFE", "CAUTION", "BLOCK"}
+        assert item["version_resolved"]
+
+
+def test_live_manifest_url_from_github_blob() -> None:
+    async def run() -> object:
+        async with PackageAuditor(
+            config=HttpConfig(attempts=3, backoff_base=0.2),
+            github_token=os.environ.get("GITHUB_TOKEN"),
+        ) as auditor:
+            return await auditor.fetch_manifest(
+                "https://github.com/mochajs/mocha/blob/main/package-lock.json"
+            )
+
+    result = asyncio.run(run())
+    assert result.error is None, result.error
+    assert result.format == "package-lock.json"
+    assert len(result.dependencies) > 10
+    assert result.url.startswith("https://raw.githubusercontent.com/")

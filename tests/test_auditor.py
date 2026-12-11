@@ -123,13 +123,13 @@ def test_object_entries_are_supported() -> None:
 
 def test_normalize_dedupes_and_caps() -> None:
     entries = ["pypi:requests", "pypi:Requests", "npm:express"] + [
-        f"pypi:pkg-{index}" for index in range(60)
+        f"pypi:pkg-{index}" for index in range(250)
     ]
     requests, invalid, warnings = normalize_packages(entries)
-    assert len(requests) == 50
+    assert len(requests) == 200
     assert invalid == []
     assert any("duplicate" in warning for warning in warnings)
-    assert any("first 50" in warning for warning in warnings)
+    assert any("first 200" in warning for warning in warnings)
 
 
 # ---------------------------------------------------------------------------

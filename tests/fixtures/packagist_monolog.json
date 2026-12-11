@@ -1,0 +1,16 @@
+{
+ "package": {
+  "name": "monolog/monolog",
+  "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
+  "time": "2011-09-27T00:35:19+00:00",
+  "downloads": {
+   "total": 1159660285,
+   "monthly": 41178326,
+   "daily": 1390923
+  },
+  "github_stars": 21394,
+  "favers": 22265,
+  "repository": "https://github.com/Seldaek/monolog",
+  "abandoned": null
+ }
+}
