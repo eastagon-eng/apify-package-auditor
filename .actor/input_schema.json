@@ -1,0 +1,65 @@
+{
+  "title": "Package Security & License Auditor",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Paste the packages an AI agent is about to install. Each one is checked against the npm/PyPI registry, the OSV.dev vulnerability database, download statistics and GitHub before it gets a SAFE / CAUTION / BLOCK verdict.",
+  "properties": {
+    "packages": {
+      "title": "Packages to audit",
+      "type": "array",
+      "description": "1-50 packages. Use `pypi:name` / `pypi:name==1.2.3` for Python, `npm:name` / `npm:name@1.2.3` (or `npm:@scope/name@1.2.3`) for Node. A bare name uses the default ecosystem. Range selectors such as `pypi:urllib3>=1.26,<2` and `npm:express@^4.17.0` are resolved to the newest matching published release.",
+      "editor": "stringList",
+      "prefill": ["pypi:requests", "npm:express@4.19.2", "pypi:urllib3==1.26.4"],
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_ecosystem": {
+      "title": "Default ecosystem for bare names",
+      "type": "string",
+      "description": "Used when an entry has no `pypi:` or `npm:` prefix.",
+      "editor": "select",
+      "enum": ["pypi", "npm"],
+      "enumTitles": ["PyPI (Python)", "npm (Node.js)"],
+      "default": "pypi"
+    },
+    "include_download_stats": {
+      "title": "Include download statistics",
+      "type": "boolean",
+      "description": "Fetch weekly downloads from pypistats.org (PyPI) and api.npmjs.org (npm). Adds one request per package and improves slopsquatting detection. Disable for the fastest possible run.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Packages audited in parallel",
+      "type": "integer",
+      "description": "Higher is faster but friendlier to the public APIs at 3-5. Capped at 10.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "fail_on_verdict": {
+      "title": "Fail the run (CI gate) when a verdict is at least",
+      "type": "string",
+      "description": "Set `block` to fail the run when any package is BLOCK, `caution` to also fail on CAUTION, `unknown` to fail when any lookup could not be completed. The dataset is always written first, so failing still gives you the full report.",
+      "editor": "select",
+      "enum": ["none", "block", "caution", "unknown"],
+      "enumTitles": [
+        "Never fail (report only)",
+        "Fail on BLOCK",
+        "Fail on CAUTION or BLOCK",
+        "Fail on CAUTION, BLOCK or UNKNOWN"
+      ],
+      "default": "none"
+    },
+    "github_token": {
+      "title": "GitHub token (optional)",
+      "type": "string",
+      "description": "Optional fine-grained read-only token used for repository stars/archived/pushed_at. Without it the run uses GitHub's anonymous quota (60 requests/hour) and degrades gracefully to `github_status: rate_limited`. Can also be supplied through the GITHUB_TOKEN environment variable.",
+      "isSecret": true,
+      "editor": "textfield"
+    }
+  },
+  "required": ["packages"]
+}

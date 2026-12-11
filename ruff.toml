@@ -1,0 +1,16 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+ignore = [
+    # External APIs are best-effort by design: a broken payload must degrade a
+    # single package's verdict, never kill the batch.
+    "BLE001",
+    "B008",
+    # explicit if/else reads better than a one-line ternary for CVSS and semver math
+    "SIM108",
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E501"]

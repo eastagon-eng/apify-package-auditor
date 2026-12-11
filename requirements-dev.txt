@@ -1,0 +1,5 @@
+# Development and CI only — the Actor image installs requirements.txt.
+-r requirements.txt
+pytest>=8
+jsonschema>=4.21
+ruff>=0.6

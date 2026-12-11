@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "actorChargeEvents": {
+    "package-audited": {
+      "eventTitle": "Package audited",
+      "eventDescription": "Charged once per package whose registry lookup completed and produced a verdict (including BLOCK verdicts and packages that do not exist). Network failures, timeouts, rate limits and invalid input entries are never charged.",
+      "eventPriceUsd": 0.01
+    }
+  }
+}

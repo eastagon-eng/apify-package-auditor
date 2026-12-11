@@ -1,0 +1,9 @@
+.venv/
+.local-run/
+storage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+verification/*.json
+*.log
+.DS_Store

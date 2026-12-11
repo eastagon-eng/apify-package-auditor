@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of the Package Security & License Auditor",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audit results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

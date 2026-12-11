@@ -1,0 +1,1278 @@
+{
+ "vulns": [
+  {
+   "id": "GHSA-2xpw-w6gg-jr37",
+   "aliases": [
+    "CVE-2025-66471",
+    "PYSEC-2026-1994"
+   ],
+   "summary": "urllib3 streaming API improperly handles highly compressed data",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2025-12-05T18:15:54Z",
+    "nvd_published_at": "2025-12-05T17:16:04Z",
+    "cwe_ids": [
+     "CWE-409"
+    ],
+    "severity": "HIGH"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.0"
+        },
+        {
+         "fixed": "2.6.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-2xpw-w6gg-jr37"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66471"
+    }
+   ],
+   "published": "2025-12-05T18:15:54Z"
+  },
+  {
+   "id": "GHSA-34jh-p97f-mpxf",
+   "aliases": [
+    "CVE-2024-37891",
+    "PYSEC-2026-1995"
+   ],
+   "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-669"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2024-06-17T21:37:20Z",
+    "nvd_published_at": "2024-06-17T20:15:13Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37891"
+    }
+   ],
+   "published": "2024-06-17T21:37:20Z"
+  },
+  {
+   "id": "GHSA-38jv-5279-wg99",
+   "aliases": [
+    "CVE-2026-21441",
+    "PYSEC-2026-1996"
+   ],
+   "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-01-07T19:18:14Z",
+    "nvd_published_at": "2026-01-07T22:15:44Z",
+    "cwe_ids": [
+     "CWE-409"
+    ],
+    "severity": "HIGH"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.22"
+        },
+        {
+         "fixed": "2.6.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21441"
+    }
+   ],
+   "published": "2026-01-07T19:18:14Z"
+  },
+  {
+   "id": "GHSA-8988-9cw3-xx77",
+   "aliases": [
+    "CVE-2026-97687",
+    "PYSEC-2026-4175"
+   ],
+   "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-09-30T14:46:04Z",
+    "nvd_published_at": "2026-09-29T16:17:18Z",
+    "cwe_ids": [
+     "CWE-295",
+     "CWE-440"
+    ]
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.26.0"
+        },
+        {
+         "fixed": "2.8.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-8988-9cw3-xx77"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97687"
+    }
+   ],
+   "published": "2026-09-30T14:46:04Z"
+  },
+  {
+   "id": "GHSA-g4mx-q9vg-27p4",
+   "aliases": [
+    "CVE-2023-45803",
+    "PYSEC-2023-212"
+   ],
+   "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-200"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2023-10-17T20:15:25Z",
+    "nvd_published_at": "2023-10-17T20:15:10Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.18"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45803"
+    }
+   ],
+   "published": "2023-10-17T20:15:25Z"
+  },
+  {
+   "id": "GHSA-gm62-xv2j-4w53",
+   "aliases": [
+    "CVE-2025-66418",
+    "PYSEC-2026-1998"
+   ],
+   "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed_at": "2025-12-05T18:15:19Z",
+    "nvd_published_at": "2025-12-05T16:15:51Z",
+    "cwe_ids": [
+     "CWE-770"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.24"
+        },
+        {
+         "fixed": "2.6.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-gm62-xv2j-4w53"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66418"
+    }
+   ],
+   "published": "2025-12-05T18:15:19Z"
+  },
+  {
+   "id": "GHSA-pq67-6m6q-mj2v",
+   "aliases": [
+    "CVE-2025-50181",
+    "PYSEC-2026-1999"
+   ],
+   "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2025-06-18T17:50:00Z",
+    "nvd_published_at": "2025-06-19T01:15:24Z",
+    "cwe_ids": [
+     "CWE-601"
+    ],
+    "severity": "MODERATE"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.5.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-pq67-6m6q-mj2v"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-50181"
+    }
+   ],
+   "published": "2025-06-18T17:50:00Z"
+  },
+  {
+   "id": "GHSA-q2q7-5pp4-w6pg",
+   "aliases": [
+    "CVE-2021-33503",
+    "PYSEC-2021-108"
+   ],
+   "summary": "Catastrophic backtracking in URL authority parser when passed URL containing many @ characters",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-05-28T22:09:12Z",
+    "nvd_published_at": "2021-06-29T11:15:00Z",
+    "cwe_ids": [
+     "CWE-400"
+    ],
+    "severity": "HIGH"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.25.4"
+        },
+        {
+         "fixed": "1.26.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-q2q7-5pp4-w6pg"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-33503"
+    }
+   ],
+   "published": "2021-06-01T21:19:32Z"
+  },
+  {
+   "id": "GHSA-qccp-gfcp-xxvc",
+   "aliases": [
+    "CVE-2026-44431",
+    "PYSEC-2026-141"
+   ],
+   "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-05-11T14:51:20Z",
+    "nvd_published_at": "2026-05-13T16:16:57Z",
+    "cwe_ids": [
+     "CWE-200"
+    ]
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.23"
+        },
+        {
+         "fixed": "2.7.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44431"
+    }
+   ],
+   "published": "2026-05-11T14:51:20Z"
+  },
+  {
+   "id": "GHSA-v845-jxx5-vc9f",
+   "aliases": [
+    "CVE-2023-43804",
+    "PYSEC-2023-192"
+   ],
+   "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": {
+    "nvd_published_at": "2023-10-04T17:15:10Z",
+    "cwe_ids": [
+     "CWE-200"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": true,
+    "github_reviewed_at": "2023-10-02T23:27:05Z"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.17"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-v845-jxx5-vc9f"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-43804"
+    }
+   ],
+   "published": "2023-10-02T23:27:05Z"
+  },
+  {
+   "id": "GHSA-vxq7-64xx-v4gw",
+   "aliases": [
+    "CVE-2026-97689",
+    "PYSEC-2026-4177"
+   ],
+   "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "github_reviewed_at": "2026-09-30T14:46:18Z",
+    "nvd_published_at": "2026-09-29T16:17:18Z",
+    "cwe_ids": [
+     "CWE-770"
+    ],
+    "severity": "HIGH"
+   },
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.3"
+        },
+        {
+         "fixed": "2.8.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97689"
+    }
+   ],
+   "published": "2026-09-30T14:46:18Z"
+  },
+  {
+   "id": "PYSEC-2021-108",
+   "aliases": [
+    "CVE-2021-33503",
+    "GHSA-q2q7-5pp4-w6pg"
+   ],
+   "summary": null,
+   "severity": null,
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "GIT",
+       "events": [
+        {
+         "introduced": "5b047b645f5f93900d5e2fc31230848c25eb1f5f"
+        },
+        {
+         "fixed": "2d4a3fee6de2fa45eb82169361918f759269b4ec"
+        }
+       ]
+      },
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.25.4"
+        },
+        {
+         "fixed": "1.26.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-q2q7-5pp4-w6pg"
+    },
+    {
+     "type": "FIX",
+     "url": "https://github.com/urllib3/urllib3/commit/2d4a3fee6de2fa45eb82169361918f759269b4ec"
+    }
+   ],
+   "published": "2021-06-29T11:15:00Z"
+  },
+  {
+   "id": "PYSEC-2023-192",
+   "aliases": [
+    "CVE-2023-43804",
+    "GHSA-v845-jxx5-vc9f"
+   ],
+   "summary": null,
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "GIT",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "644124ecd0b6e417c527191f866daa05a5a2056d"
+        },
+        {
+         "fixed": "01220354d389cd05474713f8c982d05c9b17aafb"
+        }
+       ]
+      },
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.6"
+        },
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.17"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "FIX",
+     "url": "https://github.com/urllib3/urllib3/commit/644124ecd0b6e417c527191f866daa05a5a2056d"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-v845-jxx5-vc9f"
+    }
+   ],
+   "published": "2023-10-04T17:15:00Z"
+  },
+  {
+   "id": "PYSEC-2023-212",
+   "aliases": [
+    "CVE-2023-45803",
+    "GHSA-g4mx-q9vg-27p4"
+   ],
+   "summary": null,
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "GIT",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "4e98d57809dacab1cbe625fddeec1a290c478ea9"
+        }
+       ]
+      },
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.0.7"
+        },
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.18"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4"
+    },
+    {
+     "type": "WEB",
+     "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-get"
+    }
+   ],
+   "published": "2023-10-17T20:15:00Z"
+  },
+  {
+   "id": "PYSEC-2026-141",
+   "aliases": [
+    "CVE-2026-44431",
+    "GHSA-qccp-gfcp-xxvc"
+   ],
+   "summary": null,
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.23"
+        },
+        {
+         "fixed": "2.7.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc"
+    }
+   ],
+   "published": "2026-05-13T16:16:57.150Z"
+  },
+  {
+   "id": "PYSEC-2026-1994",
+   "aliases": [
+    "CVE-2025-66471",
+    "GHSA-2xpw-w6gg-jr37"
+   ],
+   "summary": "urllib3 streaming API improperly handles highly compressed data",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.0"
+        },
+        {
+         "fixed": "2.6.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-2xpw-w6gg-jr37"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66471"
+    }
+   ],
+   "published": "2026-07-07T16:03:12.332335Z"
+  },
+  {
+   "id": "PYSEC-2026-1995",
+   "aliases": [
+    "CVE-2024-37891",
+    "GHSA-34jh-p97f-mpxf"
+   ],
+   "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.26.19"
+        },
+        {
+         "introduced": "2.0.0"
+        },
+        {
+         "fixed": "2.2.2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37891"
+    }
+   ],
+   "published": "2026-07-07T14:34:34.848392Z"
+  },
+  {
+   "id": "PYSEC-2026-1996",
+   "aliases": [
+    "CVE-2026-21441",
+    "GHSA-38jv-5279-wg99"
+   ],
+   "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.22"
+        },
+        {
+         "fixed": "2.6.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21441"
+    }
+   ],
+   "published": "2026-07-07T16:03:16.841533Z"
+  },
+  {
+   "id": "PYSEC-2026-1998",
+   "aliases": [
+    "CVE-2025-66418",
+    "GHSA-gm62-xv2j-4w53"
+   ],
+   "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.24"
+        },
+        {
+         "fixed": "2.6.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-gm62-xv2j-4w53"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66418"
+    }
+   ],
+   "published": "2026-07-07T16:03:12.278581Z"
+  },
+  {
+   "id": "PYSEC-2026-1999",
+   "aliases": [
+    "CVE-2025-50181",
+    "GHSA-pq67-6m6q-mj2v"
+   ],
+   "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.5.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-pq67-6m6q-mj2v"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-50181"
+    }
+   ],
+   "published": "2026-07-07T16:02:55.519678Z"
+  },
+  {
+   "id": "PYSEC-2026-4175",
+   "aliases": [
+    "CVE-2026-97687",
+    "GHSA-8988-9cw3-xx77"
+   ],
+   "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.26.0"
+        },
+        {
+         "fixed": "2.8.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-8988-9cw3-xx77"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97687"
+    }
+   ],
+   "published": "2026-10-01T16:38:40.937127Z"
+  },
+  {
+   "id": "PYSEC-2026-4177",
+   "aliases": [
+    "CVE-2026-97689",
+    "GHSA-vxq7-64xx-v4gw"
+   ],
+   "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+    }
+   ],
+   "database_specific": null,
+   "affected": [
+    {
+     "package": {
+      "name": "urllib3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/urllib3"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.10.3"
+        },
+        {
+         "fixed": "2.8.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97689"
+    }
+   ],
+   "published": "2026-10-01T16:38:41.098900Z"
+  }
+ ]
+}

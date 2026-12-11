@@ -1,0 +1,249 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "canonical_key": {
+        "type": ["string", "null"],
+        "description": "Stable key of the audited package, e.g. `pypi:requests` or `npm:express`."
+      },
+      "ecosystem": {
+        "type": ["string", "null"],
+        "enum": ["pypi", "npm", null],
+        "description": "Package ecosystem. `null` for an entry that could not be parsed."
+      },
+      "name": {
+        "type": ["string", "null"],
+        "description": "Package name as published in the registry."
+      },
+      "registry_url": {
+        "type": ["string", "null"],
+        "description": "Human-readable registry page (pypi.org/project/... or npmjs.com/package/...)."
+      },
+      "version_requested": {
+        "type": ["string", "null"],
+        "description": "Version or range the caller asked for, `null` for the latest release."
+      },
+      "version_resolved": {
+        "type": ["string", "null"],
+        "description": "Exact version that was audited after resolving the requested selector."
+      },
+      "version_latest": {
+        "type": ["string", "null"],
+        "description": "Latest version published in the registry at audit time."
+      },
+      "is_latest": {
+        "type": "boolean",
+        "description": "Whether the audited version is the current latest release."
+      },
+      "verdict": {
+        "type": "string",
+        "enum": ["SAFE", "CAUTION", "BLOCK", "UNKNOWN"],
+        "description": "Install decision. UNKNOWN means the lookup could not be completed (network failure, timeout, rate limit) and the package was not billed."
+      },
+      "score": {
+        "type": ["integer", "null"],
+        "description": "0-100 risk score. SAFE >= 78, CAUTION 45-77, BLOCK < 45. `null` when no verdict was reached."
+      },
+      "verdict_summary": {
+        "type": "string",
+        "description": "One-sentence, LLM-friendly summary of the verdict and the main reason."
+      },
+      "recommended_action": {
+        "type": "string",
+        "description": "What an agent should do next: install, review the license, upgrade to a fixed version, or refuse."
+      },
+      "license": {
+        "type": ["string", "null"],
+        "description": "License identifier (SPDX where it could be normalized)."
+      },
+      "license_spdx": {
+        "type": ["string", "null"],
+        "description": "Normalized SPDX identifier, when the registry metadata mapped cleanly."
+      },
+      "license_category": {
+        "type": "string",
+        "enum": ["permissive", "copyleft_weak", "copyleft_strong", "unknown"],
+        "description": "Commercial-use risk class. `copyleft_strong` (AGPL/GPL/SSPL) means source disclosure obligations for distributed or hosted derivatives."
+      },
+      "license_risk": {
+        "type": "string",
+        "enum": ["low", "medium", "high", "unknown"],
+        "description": "Risk label derived from license_category."
+      },
+      "license_source": {
+        "type": ["string", "null"],
+        "description": "Where the license came from: `expression`, `text` (license field) or `classifier` (PyPI classifiers)."
+      },
+      "license_note": {
+        "type": ["string", "null"],
+        "description": "Extra context such as dual-licensing or an unrecognized license string."
+      },
+      "vulnerabilities": {
+        "type": "array",
+        "description": "Known advisories affecting this exact version, deduplicated across GHSA/CVE/PYSEC aliases.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "aliases": {"type": "array", "items": {"type": "string"}},
+            "severity": {"type": "string", "enum": ["critical", "high", "medium", "low", "unknown"]},
+            "cvss_score": {"type": ["number", "null"]},
+            "summary": {"type": ["string", "null"]},
+            "fixed_versions": {"type": "array", "items": {"type": "string"}},
+            "published": {"type": ["string", "null"]},
+            "url": {"type": ["string", "null"]}
+          }
+        }
+      },
+      "vulnerability_summary": {
+        "type": ["object", "null"],
+        "description": "Counts by severity plus the recommended fix version.",
+        "properties": {
+          "total": {"type": "integer"},
+          "critical": {"type": "integer"},
+          "high": {"type": "integer"},
+          "medium": {"type": "integer"},
+          "low": {"type": "integer"},
+          "unknown": {"type": "integer"},
+          "highest_severity": {"type": ["string", "null"]},
+          "fix_available": {"type": "boolean"},
+          "recommended_fix_version": {"type": ["string", "null"]}
+        }
+      },
+      "slopsquatting_risk": {
+        "type": "string",
+        "enum": ["low", "medium", "high", "unknown"],
+        "description": "Likelihood that the name is a squid-squatted clone or an LLM hallucination: missing from the registry, just published, almost no downloads, or one typo away from a popular package."
+      },
+      "slopsquatting_signals": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Plain-language evidence behind slopsquatting_risk."
+      },
+      "maintenance": {
+        "type": ["object", "null"],
+        "description": "Release cadence and lifecycle flags.",
+        "properties": {
+          "first_release_at": {"type": ["string", "null"]},
+          "latest_release_at": {"type": ["string", "null"]},
+          "version_release_at": {"type": ["string", "null"]},
+          "package_age_days": {"type": ["integer", "null"]},
+          "days_since_release": {"type": ["integer", "null"]},
+          "deprecated": {"type": "boolean"},
+          "deprecation_message": {"type": ["string", "null"]},
+          "yanked": {"type": "boolean"},
+          "archived": {"type": ["boolean", "null"]},
+          "release_count": {"type": "integer"}
+        }
+      },
+      "adoption": {
+        "type": "object",
+        "description": "Download and repository popularity signals.",
+        "properties": {
+          "weekly_downloads": {"type": ["integer", "null"]},
+          "downloads_source": {"type": ["string", "null"]},
+          "github_stars": {"type": ["integer", "null"]},
+          "github_forks": {"type": ["integer", "null"]}
+        }
+      },
+      "repository_url": {
+        "type": ["string", "null"],
+        "description": "Source repository declared by the package."
+      },
+      "homepage": {
+        "type": ["string", "null"],
+        "description": "Project homepage declared by the package."
+      },
+      "summary": {
+        "type": ["string", "null"],
+        "description": "Package description from the registry."
+      },
+      "github": {
+        "type": ["object", "null"],
+        "description": "GitHub repository state, or `{\"github_status\": \"rate_limited\"}` when the anonymous quota was exhausted."
+      },
+      "reasons": {
+        "type": "array",
+        "description": "Every scoring signal, most damaging first. Each has a machine-readable `code`, a human `message` and a negative `impact` on the score.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {"type": "string"},
+            "message": {"type": "string"},
+            "impact": {"type": "integer"}
+          }
+        }
+      },
+      "sources": {
+        "type": "array",
+        "description": "Per-source lookup result (registry, downloads, osv, github) with HTTP status and latency."
+      },
+      "lookup_completed": {
+        "type": "boolean",
+        "description": "True when the registry answered and a verdict was produced."
+      },
+      "charged": {
+        "type": "boolean",
+        "description": "True when this package consumed one `package-audited` event."
+      },
+      "raw_input": {
+        "type": ["string", "null"],
+        "description": "The original entry, present only for invalid input."
+      },
+      "audited_at": {
+        "type": "string",
+        "description": "UTC timestamp of the audit."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Audit verdicts",
+      "description": "One row per package: the install decision and the evidence an agent needs.",
+      "transformation": {
+        "fields": [
+          "verdict",
+          "score",
+          "ecosystem",
+          "name",
+          "version_resolved",
+          "license",
+          "license_category",
+          "slopsquatting_risk",
+          "vulnerability_summary",
+          "recommended_action"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    },
+    "evidence": {
+      "title": "Evidence detail",
+      "description": "Full provenance: reasons, advisories, adoption, maintenance and per-source status.",
+      "transformation": {
+        "fields": [
+          "ecosystem",
+          "name",
+          "version_requested",
+          "version_resolved",
+          "version_latest",
+          "verdict",
+          "verdict_summary",
+          "reasons",
+          "vulnerabilities",
+          "maintenance",
+          "adoption",
+          "repository_url",
+          "sources",
+          "charged",
+          "audited_at"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

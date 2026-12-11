@@ -1,0 +1,1214 @@
+{
+ "info": {
+  "name": "urllib3",
+  "version": "2.8.0",
+  "license": null,
+  "license_expression": "MIT",
+  "classifiers": [
+   "Environment :: Web Environment",
+   "Intended Audience :: Developers",
+   "Operating System :: OS Independent",
+   "Programming Language :: Python",
+   "Programming Language :: Python :: 3",
+   "Programming Language :: Python :: 3 :: Only",
+   "Programming Language :: Python :: 3.10",
+   "Programming Language :: Python :: 3.11",
+   "Programming Language :: Python :: 3.12",
+   "Programming Language :: Python :: 3.13",
+   "Programming Language :: Python :: 3.14",
+   "Programming Language :: Python :: 3.15",
+   "Programming Language :: Python :: Free Threading :: 2 - Beta",
+   "Programming Language :: Python :: Implementation :: CPython",
+   "Programming Language :: Python :: Implementation :: PyPy",
+   "Topic :: Internet :: WWW/HTTP",
+   "Topic :: Software Development :: Libraries"
+  ],
+  "summary": "HTTP library with thread-safe connection pooling, file post, and more.",
+  "home_page": null,
+  "project_urls": {
+   "Changelog": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+   "Code": "https://github.com/urllib3/urllib3",
+   "Documentation": "https://urllib3.readthedocs.io",
+   "Issue tracker": "https://github.com/urllib3/urllib3/issues",
+   "Security policy": "https://urllib3.readthedocs.io/en/latest/security.html"
+  },
+  "author": null,
+  "requires_python": ">=3.10"
+ },
+ "releases": {
+  "0.2": [
+   {
+    "filename": "urllib3-0.3.tar.gz",
+    "upload_time_iso_8601": "2009-12-11T08:47:22.568398Z",
+    "yanked": false
+   }
+  ],
+  "0.3": [],
+  "0.3.1": [],
+  "0.4.0": [],
+  "0.4.1": [],
+  "1.0": [
+   {
+    "filename": "urllib3-1.0.tar.gz",
+    "upload_time_iso_8601": "2011-10-09T23:46:31.199700Z",
+    "yanked": false
+   }
+  ],
+  "1.0.1": [
+   {
+    "filename": "urllib3-1.0.1.tar.gz",
+    "upload_time_iso_8601": "2011-10-11T03:58:44.524926Z",
+    "yanked": false
+   }
+  ],
+  "1.0.2": [
+   {
+    "filename": "urllib3-1.0.2.tar.gz",
+    "upload_time_iso_8601": "2011-11-04T19:22:58.280641Z",
+    "yanked": false
+   }
+  ],
+  "1.1": [
+   {
+    "filename": "urllib3-1.1.tar.gz",
+    "upload_time_iso_8601": "2012-01-07T23:43:51.070702Z",
+    "yanked": false
+   }
+  ],
+  "1.10": [
+   {
+    "filename": "urllib3-1.10-py2-none-any.whl",
+    "upload_time_iso_8601": "2014-12-14T21:26:11.100386Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.10.tar.gz",
+    "upload_time_iso_8601": "2014-12-14T21:26:13.396621Z",
+    "yanked": false
+   }
+  ],
+  "1.10.1": [
+   {
+    "filename": "urllib3-1.10.1-py2-none-any.whl",
+    "upload_time_iso_8601": "2015-02-11T02:48:59.009260Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.10.1.tar.gz",
+    "upload_time_iso_8601": "2015-02-11T02:49:01.324139Z",
+    "yanked": false
+   }
+  ],
+  "1.10.2": [
+   {
+    "filename": "urllib3-1.10.2-py2-none-any.whl",
+    "upload_time_iso_8601": "2015-02-25T23:19:45.146810Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.10.2.tar.gz",
+    "upload_time_iso_8601": "2015-02-25T23:19:48.193873Z",
+    "yanked": false
+   }
+  ],
+  "1.10.3": [
+   {
+    "filename": "urllib3-1.10.3-py2-none-any.whl",
+    "upload_time_iso_8601": "2015-04-21T20:06:21.348338Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.10.3.tar.gz",
+    "upload_time_iso_8601": "2015-04-21T20:06:25.506331Z",
+    "yanked": false
+   }
+  ],
+  "1.10.4": [
+   {
+    "filename": "urllib3-1.10.4-py2-none-any.whl",
+    "upload_time_iso_8601": "2015-05-03T14:14:22.508478Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.10.4.tar.gz",
+    "upload_time_iso_8601": "2015-05-03T14:14:24.922681Z",
+    "yanked": false
+   }
+  ],
+  "1.11": [
+   {
+    "filename": "urllib3-1.11-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2015-07-21T13:43:35.993648Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.11.tar.gz",
+    "upload_time_iso_8601": "2015-07-21T13:43:42.589468Z",
+    "yanked": false
+   }
+  ],
+  "1.12": [
+   {
+    "filename": "urllib3-1.12-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2015-09-06T18:41:26.812162Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.12.tar.gz",
+    "upload_time_iso_8601": "2015-09-06T18:41:30.612548Z",
+    "yanked": false
+   }
+  ],
+  "1.13": [
+   {
+    "filename": "urllib3-1.13-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2015-12-14T21:11:21.239752Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.13.tar.gz",
+    "upload_time_iso_8601": "2015-12-14T21:11:26.678631Z",
+    "yanked": false
+   }
+  ],
+  "1.13.1": [
+   {
+    "filename": "urllib3-1.13.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2015-12-18T22:48:34.394175Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.13.1.tar.gz",
+    "upload_time_iso_8601": "2015-12-18T22:48:40.386438Z",
+    "yanked": false
+   }
+  ],
+  "1.14": [
+   {
+    "filename": "urllib3-1.14-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2015-12-29T20:28:31.702905Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.14.tar.gz",
+    "upload_time_iso_8601": "2015-12-29T20:28:40.455552Z",
+    "yanked": false
+   }
+  ],
+  "1.15": [
+   {
+    "filename": "urllib3-1.15-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-04-06T19:17:18.644224Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.15.tar.gz",
+    "upload_time_iso_8601": "2016-04-06T19:17:31.326716Z",
+    "yanked": false
+   }
+  ],
+  "1.15.1": [
+   {
+    "filename": "urllib3-1.15.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-04-11T17:26:25.079831Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.15.1.tar.gz",
+    "upload_time_iso_8601": "2016-04-11T17:26:40.369525Z",
+    "yanked": false
+   }
+  ],
+  "1.16": [
+   {
+    "filename": "urllib3-1.16-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-06-11T20:34:52.194000Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.16.tar.gz",
+    "upload_time_iso_8601": "2016-06-11T20:34:59.039643Z",
+    "yanked": false
+   }
+  ],
+  "1.17": [
+   {
+    "filename": "urllib3-1.17-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-09-06T14:41:20.111888Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.17.tar.gz",
+    "upload_time_iso_8601": "2016-09-06T14:41:23.436850Z",
+    "yanked": false
+   }
+  ],
+  "1.18": [
+   {
+    "filename": "urllib3-1.18-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-09-26T08:50:34.527893Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.18.tar.gz",
+    "upload_time_iso_8601": "2016-09-26T08:50:39.699498Z",
+    "yanked": false
+   }
+  ],
+  "1.18.1": [
+   {
+    "filename": "urllib3-1.18.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-10-27T11:25:19.068958Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.18.1.tar.gz",
+    "upload_time_iso_8601": "2016-10-27T11:25:22.654313Z",
+    "yanked": false
+   }
+  ],
+  "1.19": [
+   {
+    "filename": "urllib3-1.19-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-11-03T15:19:26.452868Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.19.tar.gz",
+    "upload_time_iso_8601": "2016-11-03T15:19:30.072184Z",
+    "yanked": false
+   }
+  ],
+  "1.19.1": [
+   {
+    "filename": "urllib3-1.19.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2016-11-16T10:13:26.129970Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.19.1.tar.gz",
+    "upload_time_iso_8601": "2016-11-16T10:13:29.235152Z",
+    "yanked": false
+   }
+  ],
+  "1.2": [
+   {
+    "filename": "urllib3-1.2.tar.gz",
+    "upload_time_iso_8601": "2012-01-30T00:57:13.964196Z",
+    "yanked": false
+   }
+  ],
+  "1.2.1": [
+   {
+    "filename": "urllib3-1.2.1.tar.gz",
+    "upload_time_iso_8601": "2012-02-05T21:13:40.482888Z",
+    "yanked": false
+   }
+  ],
+  "1.2.2": [
+   {
+    "filename": "urllib3-1.2.2.tar.gz",
+    "upload_time_iso_8601": "2012-02-06T17:01:47.094955Z",
+    "yanked": false
+   }
+  ],
+  "1.20": [
+   {
+    "filename": "urllib3-1.20-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2017-01-19T09:53:40.055432Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.20.tar.gz",
+    "upload_time_iso_8601": "2017-01-19T09:53:41.904200Z",
+    "yanked": false
+   }
+  ],
+  "1.21": [
+   {
+    "filename": "urllib3-1.21-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2017-04-25T11:12:26.297307Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.21.tar.gz",
+    "upload_time_iso_8601": "2017-04-25T11:12:28.442838Z",
+    "yanked": false
+   }
+  ],
+  "1.21.1": [
+   {
+    "filename": "urllib3-1.21.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2017-05-02T10:58:32.257089Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.21.1.tar.gz",
+    "upload_time_iso_8601": "2017-05-02T10:58:34.160525Z",
+    "yanked": false
+   }
+  ],
+  "1.22": [
+   {
+    "filename": "urllib3-1.22-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2017-07-20T09:05:46.173764Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.22.tar.gz",
+    "upload_time_iso_8601": "2017-07-20T09:05:48.756394Z",
+    "yanked": false
+   }
+  ],
+  "1.23": [
+   {
+    "filename": "urllib3-1.23-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2018-06-05T03:25:49.484152Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.23.tar.gz",
+    "upload_time_iso_8601": "2018-06-05T03:25:50.981384Z",
+    "yanked": false
+   }
+  ],
+  "1.24": [
+   {
+    "filename": "urllib3-1.24-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2018-10-16T17:54:20.238264Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.24.tar.gz",
+    "upload_time_iso_8601": "2018-10-16T17:54:21.801481Z",
+    "yanked": false
+   }
+  ],
+  "1.24.1": [
+   {
+    "filename": "urllib3-1.24.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2018-11-02T19:11:17.872837Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.24.1.tar.gz",
+    "upload_time_iso_8601": "2018-11-02T19:11:20.091788Z",
+    "yanked": false
+   }
+  ],
+  "1.24.2": [
+   {
+    "filename": "urllib3-1.24.2-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-04-17T17:49:45.870917Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.24.2.tar.gz",
+    "upload_time_iso_8601": "2019-04-17T17:49:47.786569Z",
+    "yanked": false
+   }
+  ],
+  "1.24.3": [
+   {
+    "filename": "urllib3-1.24.3-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-05-02T15:37:44.733782Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.24.3.tar.gz",
+    "upload_time_iso_8601": "2019-05-02T15:37:46.730807Z",
+    "yanked": false
+   }
+  ],
+  "1.25": [
+   {
+    "filename": "urllib3-1.25-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-04-22T14:06:44.695797Z",
+    "yanked": true
+   },
+   {
+    "filename": "urllib3-1.25.tar.gz",
+    "upload_time_iso_8601": "2019-04-22T14:06:46.595819Z",
+    "yanked": true
+   }
+  ],
+  "1.25.1": [
+   {
+    "filename": "urllib3-1.25.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-04-24T17:05:21.930238Z",
+    "yanked": true
+   },
+   {
+    "filename": "urllib3-1.25.1.tar.gz",
+    "upload_time_iso_8601": "2019-04-24T17:05:23.849422Z",
+    "yanked": true
+   }
+  ],
+  "1.25.10": [
+   {
+    "filename": "urllib3-1.25.10-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-07-22T15:47:32.468071Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.10.tar.gz",
+    "upload_time_iso_8601": "2020-07-22T15:47:34.482849Z",
+    "yanked": false
+   }
+  ],
+  "1.25.11": [
+   {
+    "filename": "urllib3-1.25.11-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-10-19T14:17:20.705902Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.11.tar.gz",
+    "upload_time_iso_8601": "2020-10-19T14:17:23.830781Z",
+    "yanked": false
+   }
+  ],
+  "1.25.2": [
+   {
+    "filename": "urllib3-1.25.2-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-04-29T13:11:29.948679Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.2.tar.gz",
+    "upload_time_iso_8601": "2019-04-29T13:11:36.130435Z",
+    "yanked": false
+   }
+  ],
+  "1.25.3": [
+   {
+    "filename": "urllib3-1.25.3-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-05-23T19:01:44.733909Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.3.tar.gz",
+    "upload_time_iso_8601": "2019-05-23T19:01:47.801705Z",
+    "yanked": false
+   }
+  ],
+  "1.25.4": [
+   {
+    "filename": "urllib3-1.25.4-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-09-19T14:49:01.357839Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.4.tar.gz",
+    "upload_time_iso_8601": "2019-09-19T14:49:05.166965Z",
+    "yanked": false
+   }
+  ],
+  "1.25.5": [
+   {
+    "filename": "urllib3-1.25.5-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-09-20T01:35:54.545482Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.5.tar.gz",
+    "upload_time_iso_8601": "2019-09-20T01:35:57.102124Z",
+    "yanked": false
+   }
+  ],
+  "1.25.6": [
+   {
+    "filename": "urllib3-1.25.6-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-09-24T14:35:10.080723Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.6.tar.gz",
+    "upload_time_iso_8601": "2019-09-24T14:35:13.667918Z",
+    "yanked": false
+   }
+  ],
+  "1.25.7": [
+   {
+    "filename": "urllib3-1.25.7-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2019-11-11T15:10:09.598264Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.7.tar.gz",
+    "upload_time_iso_8601": "2019-11-11T15:10:12.487536Z",
+    "yanked": false
+   }
+  ],
+  "1.25.8": [
+   {
+    "filename": "urllib3-1.25.8-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-01-21T20:41:23.910305Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.8.tar.gz",
+    "upload_time_iso_8601": "2020-01-21T20:41:26.688970Z",
+    "yanked": false
+   }
+  ],
+  "1.25.9": [
+   {
+    "filename": "urllib3-1.25.9-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-04-16T15:44:06.147024Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.25.9.tar.gz",
+    "upload_time_iso_8601": "2020-04-16T15:44:08.049585Z",
+    "yanked": false
+   }
+  ],
+  "1.26.0": [
+   {
+    "filename": "urllib3-1.26.0-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-11-10T20:08:59.430953Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.0.tar.gz",
+    "upload_time_iso_8601": "2020-11-10T20:09:01.671792Z",
+    "yanked": false
+   }
+  ],
+  "1.26.1": [
+   {
+    "filename": "urllib3-1.26.1-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-11-11T20:29:26.721844Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.1.tar.gz",
+    "upload_time_iso_8601": "2020-11-11T20:29:28.986151Z",
+    "yanked": false
+   }
+  ],
+  "1.26.10": [
+   {
+    "filename": "urllib3-1.26.10-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-07-07T15:12:47.549599Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.10.tar.gz",
+    "upload_time_iso_8601": "2022-07-07T15:12:50.060066Z",
+    "yanked": false
+   }
+  ],
+  "1.26.11": [
+   {
+    "filename": "urllib3-1.26.11-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-07-25T13:02:21.294138Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.11.tar.gz",
+    "upload_time_iso_8601": "2022-07-25T13:02:23.766403Z",
+    "yanked": false
+   }
+  ],
+  "1.26.12": [
+   {
+    "filename": "urllib3-1.26.12-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-08-22T13:27:19.719799Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.12.tar.gz",
+    "upload_time_iso_8601": "2022-08-22T13:27:23.256890Z",
+    "yanked": false
+   }
+  ],
+  "1.26.13": [
+   {
+    "filename": "urllib3-1.26.13-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-11-23T22:34:29.785874Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.13.tar.gz",
+    "upload_time_iso_8601": "2022-11-23T22:34:32.145005Z",
+    "yanked": false
+   }
+  ],
+  "1.26.14": [
+   {
+    "filename": "urllib3-1.26.14-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2023-01-11T13:04:57.170894Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.14.tar.gz",
+    "upload_time_iso_8601": "2023-01-11T13:04:59.366590Z",
+    "yanked": false
+   }
+  ],
+  "1.26.15": [
+   {
+    "filename": "urllib3-1.26.15-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2023-03-11T00:01:39.031079Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.15.tar.gz",
+    "upload_time_iso_8601": "2023-03-11T00:01:41.302016Z",
+    "yanked": false
+   }
+  ],
+  "1.26.16": [
+   {
+    "filename": "urllib3-1.26.16-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2023-05-23T12:18:41.548302Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.16.tar.gz",
+    "upload_time_iso_8601": "2023-05-23T12:18:43.917400Z",
+    "yanked": false
+   }
+  ],
+  "1.26.17": [
+   {
+    "filename": "urllib3-1.26.17-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2023-10-02T17:22:28.101314Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.17.tar.gz",
+    "upload_time_iso_8601": "2023-10-02T17:22:30.961276Z",
+    "yanked": false
+   }
+  ],
+  "1.26.18": [
+   {
+    "filename": "urllib3-1.26.18-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2023-10-17T17:47:01.725249Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.18.tar.gz",
+    "upload_time_iso_8601": "2023-10-17T17:47:03.986854Z",
+    "yanked": false
+   }
+  ],
+  "1.26.19": [
+   {
+    "filename": "urllib3-1.26.19-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2024-06-17T14:53:31.589461Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.19.tar.gz",
+    "upload_time_iso_8601": "2024-06-17T14:53:34.424917Z",
+    "yanked": false
+   }
+  ],
+  "1.26.2": [
+   {
+    "filename": "urllib3-1.26.2-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2020-11-12T22:16:52.922247Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.2.tar.gz",
+    "upload_time_iso_8601": "2020-11-12T22:16:55.083906Z",
+    "yanked": false
+   }
+  ],
+  "1.26.20": [
+   {
+    "filename": "urllib3-1.26.20-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2024-08-29T15:43:08.921610Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.20.tar.gz",
+    "upload_time_iso_8601": "2024-08-29T15:43:11.370856Z",
+    "yanked": false
+   }
+  ],
+  "1.26.3": [
+   {
+    "filename": "urllib3-1.26.3-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2021-01-26T18:58:16.089040Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.3.tar.gz",
+    "upload_time_iso_8601": "2021-01-26T18:58:18.493032Z",
+    "yanked": false
+   }
+  ],
+  "1.26.4": [
+   {
+    "filename": "urllib3-1.26.4-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2021-03-15T15:04:35.709960Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.4.tar.gz",
+    "upload_time_iso_8601": "2021-03-15T15:04:37.697553Z",
+    "yanked": false
+   }
+  ],
+  "1.26.5": [
+   {
+    "filename": "urllib3-1.26.5-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2021-05-26T17:02:33.236908Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.5.tar.gz",
+    "upload_time_iso_8601": "2021-05-26T17:02:35.597930Z",
+    "yanked": false
+   }
+  ],
+  "1.26.6": [
+   {
+    "filename": "urllib3-1.26.6-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2021-06-25T13:24:15.310981Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.6.tar.gz",
+    "upload_time_iso_8601": "2021-06-25T13:24:17.834300Z",
+    "yanked": false
+   }
+  ],
+  "1.26.7": [
+   {
+    "filename": "urllib3-1.26.7-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2021-09-22T18:01:15.930956Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.7.tar.gz",
+    "upload_time_iso_8601": "2021-09-22T18:01:18.331115Z",
+    "yanked": false
+   }
+  ],
+  "1.26.8": [
+   {
+    "filename": "urllib3-1.26.8-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-01-07T15:56:31.276636Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.8.tar.gz",
+    "upload_time_iso_8601": "2022-01-07T15:56:33.962493Z",
+    "yanked": false
+   }
+  ],
+  "1.26.9": [
+   {
+    "filename": "urllib3-1.26.9-py2.py3-none-any.whl",
+    "upload_time_iso_8601": "2022-03-16T13:28:16.026094Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.26.9.tar.gz",
+    "upload_time_iso_8601": "2022-03-16T13:28:19.197657Z",
+    "yanked": false
+   }
+  ],
+  "1.3": [
+   {
+    "filename": "urllib3-1.3.tar.gz",
+    "upload_time_iso_8601": "2012-03-25T20:22:58.044500Z",
+    "yanked": false
+   }
+  ],
+  "1.4": [
+   {
+    "filename": "urllib3-1.4.tar.gz",
+    "upload_time_iso_8601": "2012-06-16T22:51:41.530000Z",
+    "yanked": false
+   }
+  ],
+  "1.5": [
+   {
+    "filename": "urllib3-1.5.tar.gz",
+    "upload_time_iso_8601": "2012-08-02T19:16:31.279742Z",
+    "yanked": false
+   }
+  ],
+  "1.6": [
+   {
+    "filename": "urllib3-1.6.tar.gz",
+    "upload_time_iso_8601": "2013-04-25T18:49:52.781288Z",
+    "yanked": false
+   }
+  ],
+  "1.7": [
+   {
+    "filename": "urllib3-1.7.tar.gz",
+    "upload_time_iso_8601": "2013-08-14T21:45:48.951595Z",
+    "yanked": false
+   }
+  ],
+  "1.7.1": [
+   {
+    "filename": "urllib3-1.7.1.tar.gz",
+    "upload_time_iso_8601": "2013-09-25T16:06:42.410128Z",
+    "yanked": false
+   }
+  ],
+  "1.8": [
+   {
+    "filename": "urllib3-1.8.tar.gz",
+    "upload_time_iso_8601": "2014-03-06T00:25:58.959231Z",
+    "yanked": false
+   }
+  ],
+  "1.8.2": [
+   {
+    "filename": "urllib3-1.8.2.tar.gz",
+    "upload_time_iso_8601": "2014-04-18T06:40:18.697627Z",
+    "yanked": false
+   }
+  ],
+  "1.8.3": [
+   {
+    "filename": "urllib3-1.8.3.tar.gz",
+    "upload_time_iso_8601": "2014-06-24T18:22:57.275523Z",
+    "yanked": false
+   }
+  ],
+  "1.9": [
+   {
+    "filename": "urllib3-1.9.tar.gz",
+    "upload_time_iso_8601": "2014-07-07T20:57:43.349467Z",
+    "yanked": false
+   }
+  ],
+  "1.9.1": [
+   {
+    "filename": "urllib3-1.9.1-py2-none-any.whl",
+    "upload_time_iso_8601": "2014-12-14T21:23:45.751049Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-1.9.1.tar.gz",
+    "upload_time_iso_8601": "2014-09-13T18:24:32.828661Z",
+    "yanked": false
+   }
+  ],
+  "2.0.0": [
+   {
+    "filename": "urllib3-2.0.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-04-26T17:21:22.577020Z",
+    "yanked": true
+   },
+   {
+    "filename": "urllib3-2.0.0.tar.gz",
+    "upload_time_iso_8601": "2023-04-26T17:21:24.316827Z",
+    "yanked": true
+   }
+  ],
+  "2.0.0a1": [
+   {
+    "filename": "urllib3-2.0.0a1-py3-none-any.whl",
+    "upload_time_iso_8601": "2022-11-15T15:43:16.231069Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.0a1.tar.gz",
+    "upload_time_iso_8601": "2022-11-15T15:43:18.289578Z",
+    "yanked": false
+   }
+  ],
+  "2.0.0a2": [
+   {
+    "filename": "urllib3-2.0.0a2-py3-none-any.whl",
+    "upload_time_iso_8601": "2022-11-23T22:50:07.947024Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.0a2.tar.gz",
+    "upload_time_iso_8601": "2022-11-23T22:50:09.342416Z",
+    "yanked": false
+   }
+  ],
+  "2.0.0a3": [
+   {
+    "filename": "urllib3-2.0.0a3-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-01-11T13:04:31.223908Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.0a3.tar.gz",
+    "upload_time_iso_8601": "2023-01-11T13:04:32.885499Z",
+    "yanked": false
+   }
+  ],
+  "2.0.0a4": [
+   {
+    "filename": "urllib3-2.0.0a4-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-04-25T18:57:08.634678Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.0a4.tar.gz",
+    "upload_time_iso_8601": "2023-04-25T18:57:10.315008Z",
+    "yanked": false
+   }
+  ],
+  "2.0.1": [
+   {
+    "filename": "urllib3-2.0.1-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-04-30T09:00:04.268953Z",
+    "yanked": true
+   },
+   {
+    "filename": "urllib3-2.0.1.tar.gz",
+    "upload_time_iso_8601": "2023-04-30T09:00:06.358784Z",
+    "yanked": true
+   }
+  ],
+  "2.0.2": [
+   {
+    "filename": "urllib3-2.0.2-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-05-03T22:37:13.760873Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.2.tar.gz",
+    "upload_time_iso_8601": "2023-05-03T22:37:15.733635Z",
+    "yanked": false
+   }
+  ],
+  "2.0.3": [
+   {
+    "filename": "urllib3-2.0.3-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-06-07T10:59:09.651459Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.3.tar.gz",
+    "upload_time_iso_8601": "2023-06-07T10:59:13.325611Z",
+    "yanked": false
+   }
+  ],
+  "2.0.4": [
+   {
+    "filename": "urllib3-2.0.4-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-07-19T15:51:22.189776Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.4.tar.gz",
+    "upload_time_iso_8601": "2023-07-19T15:51:23.984567Z",
+    "yanked": false
+   }
+  ],
+  "2.0.5": [
+   {
+    "filename": "urllib3-2.0.5-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-09-20T07:30:33.595386Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.5.tar.gz",
+    "upload_time_iso_8601": "2023-09-20T07:30:34.935182Z",
+    "yanked": false
+   }
+  ],
+  "2.0.6": [
+   {
+    "filename": "urllib3-2.0.6-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-10-02T17:22:34.932865Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.6.tar.gz",
+    "upload_time_iso_8601": "2023-10-02T17:22:36.876270Z",
+    "yanked": false
+   }
+  ],
+  "2.0.7": [
+   {
+    "filename": "urllib3-2.0.7-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-10-17T17:46:48.538593Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.0.7.tar.gz",
+    "upload_time_iso_8601": "2023-10-17T17:46:50.542277Z",
+    "yanked": false
+   }
+  ],
+  "2.1.0": [
+   {
+    "filename": "urllib3-2.1.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2023-11-13T12:29:42.719227Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.1.0.tar.gz",
+    "upload_time_iso_8601": "2023-11-13T12:29:45.049388Z",
+    "yanked": false
+   }
+  ],
+  "2.2.0": [
+   {
+    "filename": "urllib3-2.2.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2024-01-30T15:18:04.978871Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.2.0.tar.gz",
+    "upload_time_iso_8601": "2024-01-30T15:18:07.629435Z",
+    "yanked": false
+   }
+  ],
+  "2.2.1": [
+   {
+    "filename": "urllib3-2.2.1-py3-none-any.whl",
+    "upload_time_iso_8601": "2024-02-18T03:55:54.704486Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.2.1.tar.gz",
+    "upload_time_iso_8601": "2024-02-18T03:55:57.539422Z",
+    "yanked": false
+   }
+  ],
+  "2.2.2": [
+   {
+    "filename": "urllib3-2.2.2-py3-none-any.whl",
+    "upload_time_iso_8601": "2024-06-17T13:40:07.795777Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.2.2.tar.gz",
+    "upload_time_iso_8601": "2024-06-17T13:40:11.401496Z",
+    "yanked": false
+   }
+  ],
+  "2.2.3": [
+   {
+    "filename": "urllib3-2.2.3-py3-none-any.whl",
+    "upload_time_iso_8601": "2024-09-12T10:52:16.589559Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.2.3.tar.gz",
+    "upload_time_iso_8601": "2024-09-12T10:52:18.401902Z",
+    "yanked": false
+   }
+  ],
+  "2.3.0": [
+   {
+    "filename": "urllib3-2.3.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2024-12-22T07:47:28.074156Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.3.0.tar.gz",
+    "upload_time_iso_8601": "2024-12-22T07:47:30.032123Z",
+    "yanked": false
+   }
+  ],
+  "2.4.0": [
+   {
+    "filename": "urllib3-2.4.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2025-04-10T15:23:37.377011Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.4.0.tar.gz",
+    "upload_time_iso_8601": "2025-04-10T15:23:39.232724Z",
+    "yanked": false
+   }
+  ],
+  "2.5.0": [
+   {
+    "filename": "urllib3-2.5.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2025-06-18T14:07:40.390656Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.5.0.tar.gz",
+    "upload_time_iso_8601": "2025-06-18T14:07:41.644872Z",
+    "yanked": false
+   }
+  ],
+  "2.6.0": [
+   {
+    "filename": "urllib3-2.6.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2025-12-05T15:08:45.983238Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.6.0.tar.gz",
+    "upload_time_iso_8601": "2025-12-05T15:08:47.885766Z",
+    "yanked": false
+   }
+  ],
+  "2.6.1": [
+   {
+    "filename": "urllib3-2.6.1-py3-none-any.whl",
+    "upload_time_iso_8601": "2025-12-08T15:25:25.510965Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.6.1.tar.gz",
+    "upload_time_iso_8601": "2025-12-08T15:25:26.773282Z",
+    "yanked": false
+   }
+  ],
+  "2.6.2": [
+   {
+    "filename": "urllib3-2.6.2-py3-none-any.whl",
+    "upload_time_iso_8601": "2025-12-11T15:56:38.584804Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.6.2.tar.gz",
+    "upload_time_iso_8601": "2025-12-11T15:56:40.252555Z",
+    "yanked": false
+   }
+  ],
+  "2.6.3": [
+   {
+    "filename": "urllib3-2.6.3-py3-none-any.whl",
+    "upload_time_iso_8601": "2026-01-07T16:24:42.685091Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.6.3.tar.gz",
+    "upload_time_iso_8601": "2026-01-07T16:24:43.925891Z",
+    "yanked": false
+   }
+  ],
+  "2.7.0": [
+   {
+    "filename": "urllib3-2.7.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2026-05-07T16:13:17.151740Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.7.0.tar.gz",
+    "upload_time_iso_8601": "2026-05-07T16:13:18.596909Z",
+    "yanked": false
+   }
+  ],
+  "2.8.0": [
+   {
+    "filename": "urllib3-2.8.0-py3-none-any.whl",
+    "upload_time_iso_8601": "2026-09-15T19:29:34.577402Z",
+    "yanked": false
+   },
+   {
+    "filename": "urllib3-2.8.0.tar.gz",
+    "upload_time_iso_8601": "2026-09-15T19:29:36.253420Z",
+    "yanked": false
+   }
+  ]
+ }
+}

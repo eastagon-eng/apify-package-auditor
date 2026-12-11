@@ -1,0 +1,13 @@
+.venv/
+.local-run/
+storage/
+tests/
+verification/
+scripts/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+*.log
+.DS_Store
